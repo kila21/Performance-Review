@@ -1,0 +1,18 @@
+[
+  {"ID": "syntax", "title": "Syntax", "sortOrder": 1},
+  {"ID": "arrays", "title": "Arrays", "sortOrder": 2},
+  {"ID": "functions", "title": "Functions", "sortOrder": 3},
+  {"ID": "scope-closure", "title": "Scope & closure", "sortOrder": 4},
+  {"ID": "async-behavior", "title": "Async behavior", "sortOrder": 5},
+  {"ID": "data-types", "title": "Data types", "sortOrder": 6},
+  {"ID": "expressions-operators", "title": "Expressions & operators", "sortOrder": 7},
+  {"ID": "objects", "title": "Objects", "sortOrder": 8},
+  {"ID": "error-handling", "title": "Error handling", "sortOrder": 9},
+  {"ID": "misc", "title": "Misc", "sortOrder": 10},
+  {"ID": "dom", "title": "DOM", "sortOrder": 11},
+  {"ID": "event-handling", "title": "Event handling", "sortOrder": 12},
+  {"ID": "networking", "title": "Networking", "sortOrder": 13},
+  {"ID": "client-storage", "title": "Client-side data storage", "sortOrder": 14},
+  {"ID": "web-apis", "title": "Web APIs / interfaces", "sortOrder": 15},
+  {"ID": "browser-misc", "title": "Misc (browser)", "sortOrder": 16}
+]
