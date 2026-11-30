@@ -34,27 +34,29 @@ The counts are from 2026-11-25. A *pending* question has no verified public sour
 | TS → JS | `ui5-tooling-transpile` (Babel, on the fly) |
 | Live reload | `ui5-middleware-livereload` |
 | Checks | `tsc --noEmit`, ESLint with `typescript-eslint`, `@ui5/linter` |
-| Data | Static JSON files in `webapp/model/data/` (no backend) |
+| Data | Static JSON files in `app/performance-review/webapp/model/data/` (no backend) |
 
 ## Getting started
 
 Prerequisites: Node.js (a current LTS release) and npm.
 
 ```sh
-npm install        # installs UI5 Tooling, TypeScript, linters, ...
+npm install        # installs UI5 Tooling, TypeScript, linters, ... (npm workspaces: root + app/performance-review)
 npm start          # dev server on http://localhost:8080, opens index.html
 ```
 
 ## Commands
 
+Run these from the repo root. The npm scripts forward to the app workspace `app/performance-review`.
+
 | Command | What it does |
 |---------|--------------|
 | `npm start` | `ui5 serve --port 8080 -o index.html`: dev server with on-the-fly TypeScript transpiling and live reload |
-| `npm run build` | `ui5 build --clean-dest`: production build into `dist/` |
+| `npm run build` | `ui5 build --clean-dest`: production build into `app/performance-review/dist/` |
 | `npm run ts-typecheck` | `tsc --noEmit`: type check only |
-| `npm run lint` | `eslint webapp` |
+| `npm run lint` | `eslint webapp` (in the app workspace) |
 | `npm run ui5lint` | UI5 linter (deprecated APIs, manifest and view issues) |
-| `node scripts/check-links.js webapp/model/data/<subject>` | checks every URL in a subject's data |
+| `node scripts/check-links.js app/performance-review/webapp/model/data/<subject>` | checks every URL in a subject's data |
 | `node scripts/check-examples.js <topic.json>` | runs the JavaScript examples of a topic file and prints their output |
 
 ## Project layout
@@ -62,36 +64,27 @@ npm start          # dev server on http://localhost:8080, opens index.html
 ```
 .claude/rules/     rules for writing content (sources, data format)
 docs/              source skill matrices (.docx), one per subject
-guide/             how the project was built and how it works  ← start here
+steps.md           roadmap: move to CAP, own OData service, login, BTP deployment
 scripts/           link checker and example runner
-webapp/            the UI5 app
-  controller/      page controllers (TypeScript)
-  view/            XML views
-  model/           data loading, search, formatters
-    data/          all content as JSON, one folder per subject
-  control/         one custom control (search suggestion row)
-  css/ i18n/       styles and UI texts
+package.json       workspace root; scripts forward to the app
+app/performance-review/
+  package.json     UI5 app scripts and dev dependencies
+  ui5.yaml tsconfig.json eslint.config.mjs
+  webapp/          the UI5 app
+    controller/    page controllers (TypeScript)
+    view/          XML views
+    model/         data loading, search, formatters
+      data/        all content as JSON, one folder per subject
+    control/       one custom control (search suggestion row)
+    css/ i18n/     styles and UI texts
 ```
-
-## Guide
-
-The [`guide/`](guide/) folder explains the whole project, from the first command to the finished app. Read it in this order:
-
-1. [Init project](guide/01-init-project.md): the commands that create the project from an empty folder, and what each one creates.
-2. [Tooling and config](guide/02-tooling-and-config.md): `package.json`, `ui5.yaml`, `tsconfig.json`, ESLint, `manifest.json` and `index.html`, key by key.
-3. [Folder structure](guide/03-folder-structure.md): every folder and file, with what it is for.
-4. [Architecture](guide/04-architecture.md): how the app starts, routing, models and data flow.
-5. [Code walkthrough](guide/05-code-walkthrough.md): every controller, view, model file and control explained.
-6. [Content data](guide/06-content-data.md): how subjects, topics and questions are stored as JSON, and how to add a subject.
-7. [Content workflow](guide/07-content-workflow.md): how answers are sourced and checked, and the two scripts.
-8. [History](guide/08-history.md): the commits from the first one to now, grouped into phases.
 
 ## Glossary
 
 - **UI5 Tooling**: SAP's CLI (`ui5`) that serves, builds and links the UI5 framework libraries. It is configured in `ui5.yaml`.
-- **Component**: the entry class of a UI5 app (`webapp/Component.ts`). It reads `manifest.json` and starts the router.
+- **Component**: the entry class of a UI5 app (`app/performance-review/webapp/Component.ts`). It reads `manifest.json` and starts the router.
 - **manifest.json** (app descriptor): declares the app ID, libraries, models, routes and CSS.
-- **XML view**: the declarative UI of a page (`webapp/view/*.view.xml`). Each view has a controller.
+- **XML view**: the declarative UI of a page (`app/performance-review/webapp/view/*.view.xml`). Each view has a controller.
 - **JSONModel**: a UI5 model that holds plain JSON. Views bind to it with `{modelName>/path}`.
 - **Router**: maps the URL hash (`#/odata/v2-batch/what-is-batch`) to views (targets).
-- **i18n**: the UI texts in `webapp/i18n/i18n.properties`, used in views as `{i18n>key}`.
+- **i18n**: the UI texts in `app/performance-review/webapp/i18n/i18n.properties`, used in views as `{i18n>key}`.

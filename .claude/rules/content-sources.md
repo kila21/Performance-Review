@@ -16,4 +16,4 @@ The app is interview prep the user must be able to trust, so every answer is bas
   3. To find pages, use the search endpoint `https://help.sap.com/http.svc/elasticsearch?q=<terms>&product=<product>&area=content&language=en-US&state=PRODUCTION`.
   If the API fails, fall back to the SAP-docs GitHub file.
 - If no allowed source covers a topic, add a placeholder question (`"pending": true` plus `resources`) instead of answering it.
-- Run `node scripts/check-links.js webapp/model/data/<subject>` after every data change. It must report 0 broken.
+- Run `node scripts/check-links.js app/performance-review/webapp/model/data/<subject>` after every data change. It must report 0 broken.

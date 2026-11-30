@@ -6,7 +6,7 @@
  * question "sources" and "resources" in the topic files) and lists broken ones.
  *
  * Usage: node scripts/check-links.js [path-to-subject-folder]
- *        (default: webapp/model/data/btp)
+ *        (default: app/performance-review/webapp/model/data/btp)
  *
  * - help.sap.com is a JavaScript app that answers HTTP 200 for any path, so a 200
  *   proves nothing there. For https://help.sap.com/docs/<product>/<deliverable>/<topic>.html
@@ -195,7 +195,7 @@ async function runPool(items, worker) {
 // ---------------------------------------------------------------------------
 
 async function main() {
-  const dir = path.resolve(process.argv[2] || path.join(__dirname, '..', 'webapp', 'model', 'data', 'btp'));
+  const dir = path.resolve(process.argv[2] || path.join(__dirname, '..', 'app', 'performance-review', 'webapp', 'model', 'data', 'btp'));
   const uses = collectUrls(dir);
   const urls = [...uses.keys()];
   console.log(`Checking ${urls.length} unique URLs in ${path.relative(process.cwd(), dir) || dir} ...`);

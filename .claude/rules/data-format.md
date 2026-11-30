@@ -1,10 +1,10 @@
 # Data format
 
-All content lives in `webapp/model/data/` and is loaded by `webapp/model/DataRepository.ts`.
+All content lives in `app/performance-review/webapp/model/data/` and is loaded by `app/performance-review/webapp/model/DataRepository.ts`.
 
 ## Adding a subject
-1. Add `{ "id": "<subject>", "title": "<Title>" }` to `webapp/model/data/subjects.json`.
-2. Create `webapp/model/data/<subject>/index.json` and one JSON file per topic.
+1. Add `{ "id": "<subject>", "title": "<Title>" }` to `app/performance-review/webapp/model/data/subjects.json`.
+2. Create `app/performance-review/webapp/model/data/<subject>/index.json` and one JSON file per topic.
 3. Cover only the levels the user asks for. So far that is Elementary and Basic from the subject's `docs/*.docx` matrix.
 
 ## index.json
@@ -64,7 +64,7 @@ All content lives in `webapp/model/data/` and is loaded by `webapp/model/DataRep
 - In OData examples, use the versioned demo services: `https://services.odata.org/V2/OData/OData.svc` and `/V2/Northwind/Northwind.svc` for V2, `/V4/...` for V4. The unversioned `services.odata.org/OData/OData.svc` serves OData V3. Examples that claim to show a demo service must match its live `$metadata`.
 
 ## Writing descriptions
-`description` is plain text. `proseHtml` in `webapp/model/Formatter.ts` bolds the first sentence, splits the rest into short paragraphs and marks code-like tokens (`Edm.String`, `camelCase`, `fn()`) as inline code. Because of that:
+`description` is plain text. `proseHtml` in `app/performance-review/webapp/model/Formatter.ts` bolds the first sentence, splits the rest into short paragraphs and marks code-like tokens (`Edm.String`, `camelCase`, `fn()`) as inline code. Because of that:
 - Write a clear first sentence. It becomes the bold lead.
 - Sentences are split on `. ` before a capital letter, so avoid `e.g.` or `i.e.` followed by a capital letter.
 - Don't use Markdown or HTML. It is shown as escaped text.
