@@ -41,21 +41,22 @@ The counts are from 2026-11-25. A *pending* question has no verified public sour
 Prerequisites: Node.js (a current LTS release) and npm.
 
 ```sh
-npm install        # installs UI5 Tooling, TypeScript, linters, ... (npm workspaces: root + app/performance-review)
-npm start          # dev server on http://localhost:8080, opens index.html
+npm install        # installs CAP, UI5 Tooling, TypeScript, linters, ... (npm workspaces: root + app/*)
+npm start          # cds watch on http://localhost:4004, opens the launchpad with the JavaScript tile
 ```
 
 ## Commands
 
-Run these from the repo root. The npm scripts forward to the app workspace `app/performance-review`.
+The root `package.json` only starts the whole project. Each app keeps its own scripts in `app/<app>/package.json`; run them in the app folder or from the root with `-w <app>` (e.g. `npm run lint -w javascript`).
 
 | Command | What it does |
 |---------|--------------|
-| `npm start` | `ui5 serve --port 8080 -o index.html`: dev server with on-the-fly TypeScript transpiling and live reload |
-| `npm run build` | `ui5 build --clean-dest`: production build into `app/performance-review/dist/` |
-| `npm run ts-typecheck` | `tsc --noEmit`: type check only |
-| `npm run lint` | `eslint webapp` (in the app workspace) |
-| `npm run ui5lint` | UI5 linter (deprecated APIs, manifest and view issues) |
+| `npm start` (root) | `cds watch --open index.html` on http://localhost:4004: launchpad sandbox at `/`, JavaScript app at `/javascript`, OData V4 service at `/odata/v4/javascript` (apps are served through `cds-plugin-ui5`) |
+| `npm start -w javascript` | the JavaScript app alone with `ui5 serve` (no OData service behind it) |
+| `npm run build -w javascript` | `ui5 build --clean-dest` into `app/javascript/dist/` |
+| `npm run ts-typecheck -w javascript` | `tsc --noEmit` |
+| `npm run lint -w javascript` | `eslint webapp` |
+| `npm run ui5lint -w javascript` | UI5 linter (deprecated APIs, manifest and view issues) |
 | `node scripts/check-links.js app/performance-review/webapp/model/data/<subject>` | checks every URL in a subject's data |
 | `node scripts/check-examples.js <topic.json>` | runs the JavaScript examples of a topic file and prints their output |
 
@@ -66,8 +67,25 @@ Run these from the repo root. The npm scripts forward to the app workspace `app/
 docs/              source skill matrices (.docx), one per subject
 steps.md           roadmap: move to CAP, own OData service, login, BTP deployment
 scripts/           link checker and example runner
-package.json       workspace root; scripts forward to the app
-app/performance-review/
+package.json       workspace root and CAP project; `npm start` runs everything
+db/                CAP data models, one folder per subject
+  javascript/      namespace javascript
+    schema.cds     Topics, Questions, Answers, Examples, Sources (+ Level enum)
+    data/          initial data: javascript-Topics.json, javascript-Questions.json
+srv/               CAP services
+  javascript-service.cds   read-only JavaScriptService at /odata/v4/javascript
+app/
+  index.html       local Fiori launchpad (sap.ushell sandbox from the UI5 CDN), served at /
+  fioriSandboxAppConfig.json   the launchpad tiles (one per app)
+app/javascript/    JavaScript app: list/detail on OData V4, mounted at /javascript
+  package.json ui5.yaml tsconfig.json eslint.config.mjs
+  webapp/
+    manifest.json  OData V4 model, FlexibleColumnLayout routing, launchpad inbound JavaScript-display
+    Component.ts
+    view/ controller/   App (layout), List (questions grouped by topic), Detail
+    model/formatter.ts  level text and colour
+    i18n/
+app/performance-review/   old app, set aside
   package.json     UI5 app scripts and dev dependencies
   ui5.yaml tsconfig.json eslint.config.mjs
   webapp/          the UI5 app

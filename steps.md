@@ -1,6 +1,18 @@
-# Performance Review: list of changes to make (not started)
+# Performance Review: list of changes to make
 
-A to-do list only. Nothing here is being implemented now.
+## Current direction (2026-11-30)
+One app per doc, built from scratch on our own CAP OData service. `app/performance-review` is set aside (it may become a quiz app later). The sections below are the original roadmap and are partly replaced by this.
+
+**JavaScript app**
+- [x] CAP initialised at the repo root (TypeScript, SQLite, `@sap/cds` 9).
+- [x] `db/javascript/schema.cds` (one folder per subject under `db/`): namespace `javascript`; `Topics`, `Questions` (topic, level, title), and the answer split off into `Answers`, `Examples`, `Sources` so the list never loads it. `Level` enum: elementary, basic, advanced, expert.
+- [x] `srv/javascript-service.cds`: read-only `JavaScriptService` at `/odata/v4/javascript`.
+- [x] `db/javascript/data/javascript-Topics.json` + `javascript-Questions.json`: all 16 topics of `docs/JavaScript.docx` with 196 questions (126 basic, 45 advanced, 25 expert; titles and levels only, no answers yet).
+- [ ] Answers, examples and sources for the Syntax questions (decide the allowed JavaScript sources first, add them to `.claude/rules/content-sources.md`).
+- [x] `app/javascript` initialised: UI5 TypeScript app on the OData V4 model, `FlexibleColumnLayout` with a list (questions grouped by topic, with level) and a detail column (title, topic, level).
+- [x] Local launchpad (FLP sandbox) at `app/index.html` with a JavaScript tile (intent `JavaScript-display`), served by `cds watch` with `cds-plugin-ui5`.
+- [ ] Detail page: answer, key points, examples and sources (once answers exist).
+- [ ] Data source URI is absolute (`/odata/v4/javascript/`); make it relative for the BTP approuter.
 
 ## 1. Front-end performance (current static app)
 - [ ] Load `sap.ui.codeeditor` lazily: `lazy: true` in `webapp/manifest.json`, remove it from `data-sap-ui-libs` in `webapp/index.html`, background `Lib.load` in `Component.ts`. Only the question page uses it.
@@ -15,7 +27,7 @@ A to-do list only. Nothing here is being implemented now.
 - [ ] TypeScript for CAP (`cds add typescript`).
 - [ ] Keep the JSON files as the authoring source, moved to `content/<subject>/`, so the content rules and `check-links.js` / `check-examples.js` keep working.
 - [ ] New script `scripts/build-db-data.js`: `content/*.json` → CAP initial data in `db/data/`.
-- [ ] `npm start` → `cds watch` serving both the UI5 app (`cds-plugin-ui5`) and the services on one port.
+- [x] `npm start` → `cds watch` serving the launchpad, the UI5 apps (`cds-plugin-ui5`) and the services on one port.
 
 ## 3. Our own OData service (replace the JSON files with OData)
 - [ ] CDS model in `db/schema.cds`: `Subjects` → `Groups` → `Topics` → `Questions` as compositions; rich answer parts (`keyPoints`, `examples`, `notes`, `termLists`, `responses`, `versionDiff`, `assignment`, `sources`, `resources`) as CDS arrayed/structured types, matching today's JSON.

@@ -1,0 +1,36 @@
+<mvc:View
+  controllerName="javascript.controller.List"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page id="listPage" title="{i18n>listTitle}">
+    <List
+      id="questionList"
+      growing="true"
+      growingThreshold="50"
+      growingScrollToLoad="true"
+      noDataText="{i18n>listNoData}"
+      items="{
+        path: '/Questions',
+        parameters: {
+          $select: ['ID', 'title', 'level'],
+          $expand: { topic: { $select: ['ID', 'title', 'sortOrder'] } }
+        },
+        sorter: [
+          { path: 'topic/sortOrder', group: '.groupByTopic' },
+          { path: 'ID' }
+        ],
+        templateShareable: false
+      }">
+      <ObjectListItem
+        title="{title}"
+        type="Navigation"
+        press=".onQuestionPress">
+        <firstStatus>
+          <ObjectStatus
+            text="{path: 'level', formatter: '.formatter.levelText'}"
+            state="{path: 'level', formatter: '.formatter.levelState'}" />
+        </firstStatus>
+      </ObjectListItem>
+    </List>
+  </Page>
+</mvc:View>

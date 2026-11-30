@@ -1,0 +1,9 @@
+{
+  "tiles": [
+    {
+      "semanticObject": "JavaScript",
+      "action": "display",
+      "rootPath": "/javascript/"
+    }
+  ]
+}

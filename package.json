@@ -7,12 +7,7 @@
     "app/*"
   ],
   "scripts": {
-    "start": "npm run start -w performance-review-app",
-    "build": "npm run build -w performance-review-app",
-    "ts-typecheck": "npm run ts-typecheck -w performance-review-app",
-    "lint": "npm run lint -w performance-review-app",
-    "ui5lint": "npm run ui5lint -w performance-review-app",
-    "watch": "cds watch"
+    "start": "cds watch --open index.html"
   },
   "repository": {
     "type": "git",
@@ -30,6 +25,7 @@
     "@cap-js/cds-types": "^0.14.0",
     "@cap-js/sqlite": "^2",
     "@types/node": "^22.0.0",
+    "cds-plugin-ui5": "^0.17.5",
     "tsx": "^4",
     "typescript": "^5"
   },
