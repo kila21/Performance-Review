@@ -11,7 +11,8 @@
     "build": "npm run build -w performance-review-app",
     "ts-typecheck": "npm run ts-typecheck -w performance-review-app",
     "lint": "npm run lint -w performance-review-app",
-    "ui5lint": "npm run ui5lint -w performance-review-app"
+    "ui5lint": "npm run ui5lint -w performance-review-app",
+    "watch": "cds watch"
   },
   "repository": {
     "type": "git",
@@ -23,5 +24,19 @@
   "bugs": {
     "url": "https://github.com/kila21/Performance-Review/issues"
   },
-  "homepage": "https://github.com/kila21/Performance-Review#readme"
+  "homepage": "https://github.com/kila21/Performance-Review#readme",
+  "devDependencies": {
+    "@cap-js/cds-typer": ">=0.1",
+    "@cap-js/cds-types": "^0.14.0",
+    "@cap-js/sqlite": "^2",
+    "@types/node": "^22.0.0",
+    "tsx": "^4",
+    "typescript": "^5"
+  },
+  "imports": {
+    "#cds-models/*": "./@cds-models/*/index.js"
+  },
+  "dependencies": {
+    "@sap/cds": "^9.9.4"
+  }
 }
