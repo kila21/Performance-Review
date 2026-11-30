@@ -1,8 +1,0 @@
-<mvc:View
-  controllerName="javascript.controller.App"
-  xmlns:mvc="sap.ui.core.mvc"
-  xmlns:f="sap.f"
-  displayBlock="true"
-  height="100%">
-  <f:FlexibleColumnLayout id="layout" layout="{appView>/layout}" />
-</mvc:View>

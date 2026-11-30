@@ -56,16 +56,17 @@
       "cozy": true
     },
     "rootView": {
-      "viewName": "javascript.view.App",
+      "viewName": "sap.fe.core.rootView.Fcl",
       "type": "XML",
-      "id": "app"
+      "id": "appRootView"
     },
     "dependencies": {
       "minUI5Version": "1.154.0",
       "libs": {
         "sap.m": {},
+        "sap.ui.core": {},
         "sap.f": {},
-        "sap.ui.core": {}
+        "sap.fe.templates": {}
       }
     },
     "models": {
@@ -77,42 +78,77 @@
       },
       "": {
         "dataSource": "mainService",
+        "preload": true,
         "settings": {
           "operationMode": "Server",
-          "autoExpandSelect": true
+          "autoExpandSelect": true,
+          "earlyRequests": true
         }
       }
     },
     "routing": {
       "config": {
         "routerClass": "sap.f.routing.Router",
-        "type": "View",
-        "viewType": "XML",
-        "path": "javascript.view",
-        "controlId": "layout"
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        }
       },
       "routes": [
         {
-          "name": "list",
-          "pattern": "",
-          "target": ["list"]
+          "name": "QuestionsList",
+          "pattern": ":?query:",
+          "target": ["QuestionsList"]
         },
         {
-          "name": "detail",
-          "pattern": "questions/{questionId}",
-          "target": ["list", "detail"]
+          "name": "QuestionsObjectPage",
+          "pattern": "Questions({key}):?query:",
+          "target": ["QuestionsList", "QuestionsObjectPage"]
         }
       ],
       "targets": {
-        "list": {
-          "name": "List",
-          "id": "list",
-          "controlAggregation": "beginColumnPages"
+        "QuestionsList": {
+          "type": "Component",
+          "id": "QuestionsList",
+          "name": "sap.fe.templates.ListReport",
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": "",
+          "options": {
+            "settings": {
+              "contextPath": "/Questions",
+              "variantManagement": "Page",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Questions": {
+                  "detail": {
+                    "route": "QuestionsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": true
+                  }
+                }
+              }
+            }
+          }
         },
-        "detail": {
-          "name": "Detail",
-          "id": "detail",
-          "controlAggregation": "midColumnPages"
+        "QuestionsObjectPage": {
+          "type": "Component",
+          "id": "QuestionsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/Questions({key})",
+          "options": {
+            "settings": {
+              "contextPath": "/Questions",
+              "editableHeaderContent": false
+            }
+          }
         }
       }
     }

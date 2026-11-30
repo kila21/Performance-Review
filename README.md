@@ -70,22 +70,22 @@ scripts/           link checker and example runner
 package.json       workspace root and CAP project; `npm start` runs everything
 db/                CAP data models, one folder per subject
   javascript/      namespace javascript
-    schema.cds     Topics, Questions, Answers, Examples, Sources (+ Level enum)
-    data/          initial data: javascript-Topics.json, javascript-Questions.json
+    schema.cds     Topics, Levels (code list), Questions, Answers, Examples, Sources
+    data/          initial data: javascript-Topics.json, javascript-Levels.json, javascript-Questions.json
 srv/               CAP services
-  javascript-service.cds   read-only JavaScriptService at /odata/v4/javascript
+  javascript-service.cds   read-only JavaScriptService at /odata/v4/javascript (search on title via @cds.search)
+_i18n/i18n.properties     labels used in the CDS annotations ({i18n>key})
 app/
   index.html       local Fiori launchpad (sap.ushell sandbox from the UI5 CDN), served at /
   fioriSandboxAppConfig.json   the launchpad tiles (one per app)
-app/javascript/    JavaScript app: list/detail on OData V4, mounted at /javascript
+  services.cds     loads every app's annotations.cds into the CAP model
+app/javascript/    JavaScript app: Fiori elements List Report + Object Page, mounted at /javascript
+  annotations.cds  the UI: filter bar, table columns, sort order, object page header and sections
   package.json ui5.yaml tsconfig.json eslint.config.mjs
   webapp/
-    manifest.json  OData V4 model, FlexibleColumnLayout routing, launchpad inbound JavaScript-display
-    Component.ts
-    view/ controller/   App (layout), List (table, filters, server-side paging), Detail
-    model/const.ts      shared constants: levels (values, texts, colors, filter options) and route names
-    model/formatter.ts  level text and colour (uses const.ts)
-    i18n/
+    manifest.json  OData V4 model, Fiori elements routing in a FlexibleColumnLayout, launchpad inbound JavaScript-display
+    Component.ts   extends sap.fe.core.AppComponent (no own views or controllers)
+    i18n/          app title and description
 app/performance-review/   old app, set aside
   package.json     UI5 app scripts and dev dependencies
   ui5.yaml tsconfig.json eslint.config.mjs
@@ -101,7 +101,10 @@ app/performance-review/   old app, set aside
 ## Glossary
 
 - **UI5 Tooling**: SAP's CLI (`ui5`) that serves, builds and links the UI5 framework libraries. It is configured in `ui5.yaml`.
-- **Component**: the entry class of a UI5 app (`app/performance-review/webapp/Component.ts`). It reads `manifest.json` and starts the router.
+- **Fiori elements** (`sap.fe`): SAP's UI templates that build whole pages (List Report, Object Page) from OData metadata and annotations. The JavaScript app is built this way.
+- **Annotations**: `@UI.*` / `@Common.*` terms in CDS (`app/javascript/annotations.cds`) that tell Fiori elements what to show: `UI.LineItem` = table columns, `UI.SelectionFields` = filters, `UI.HeaderInfo` / `UI.Facets` = object page.
+- **Code list**: a small entity with `code` + `name` (`sap.common.CodeList`), used for values like the level, so the UI shows a name, a dropdown and a color (`criticality`).
+- **Component**: the entry class of a UI5 app. It reads `manifest.json` and starts the router.
 - **manifest.json** (app descriptor): declares the app ID, libraries, models, routes and CSS.
 - **XML view**: the declarative UI of a page (`app/performance-review/webapp/view/*.view.xml`). Each view has a controller.
 - **JSONModel**: a UI5 model that holds plain JSON. Views bind to it with `{modelName>/path}`.
