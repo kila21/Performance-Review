@@ -82,8 +82,9 @@ app/javascript/    JavaScript app: list/detail on OData V4, mounted at /javascri
   webapp/
     manifest.json  OData V4 model, FlexibleColumnLayout routing, launchpad inbound JavaScript-display
     Component.ts
-    view/ controller/   App (layout), List (questions grouped by topic), Detail
-    model/formatter.ts  level text and colour
+    view/ controller/   App (layout), List (table, filters, server-side paging), Detail
+    model/const.ts      shared constants: levels (values, texts, colors, filter options) and route names
+    model/formatter.ts  level text and colour (uses const.ts)
     i18n/
 app/performance-review/   old app, set aside
   package.json     UI5 app scripts and dev dependencies
