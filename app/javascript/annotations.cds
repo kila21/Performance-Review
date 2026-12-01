@@ -9,35 +9,38 @@ using JavaScriptService as service from '../../srv/javascript-service';
 // Questions: List Report (filter bar + table)
 // ---------------------------------------------------------------------------
 annotate service.Questions with @(
-  // Filter bar: Topic and Level dropdowns (search comes from @cds.search in the service)
+  Common.SemanticKey    : [title],
+
   UI.SelectionFields    : [
     topic_ID,
     level_code
   ],
 
-  // Table columns. Importance decides what stays when the list gets narrow (detail open):
-  // Medium columns are dropped before High ones.
   UI.LineItem           : [
     {
-      Value              : title,
-      Label              : '{i18n>Question}',
-      ![@UI.Importance]  : #High
+      Value                 : title,
+      Label                 : '{i18n>Question}',
+      ![@UI.Importance]     : #High,
+      ![@HTML5.CssDefaults] : {width: 'auto'}
     },
     {
-      Value              : topic_ID,
-      Label              : '{i18n>Topic}',
-      ![@UI.Importance]  : #Medium
+      Value                 : topic_ID,
+      Label                 : '{i18n>Topic}',
+      ![@UI.Importance]     : #Medium,
+      ![@HTML5.CssDefaults] : {width: '14rem'}
     },
     {
-      Value              : level_code,
-      Label              : '{i18n>Level}',
-      Criticality        : level.criticality,
-      ![@UI.Importance]  : #High
+      Value                    : level_code,
+      Label                    : '{i18n>Level}',
+      Criticality              : level.criticality,
+      CriticalityRepresentation: #WithoutIcon,
+      ![@UI.Importance]        : #High,
+      ![@HTML5.CssDefaults] : {width: '8rem'}
     }
   ],
 
-  // Default order: topics in doc order, then question ID
   UI.PresentationVariant: {
+    MaxItems      : 20,
     SortOrder     : [
       {Property: topicSortOrder},
       {Property: ID}
@@ -45,9 +48,6 @@ annotate service.Questions with @(
     Visualizations: ['@UI.LineItem']
   },
 
-  // ---------------------------------------------------------------------------
-  // Questions: Object Page
-  // ---------------------------------------------------------------------------
   UI.HeaderInfo         : {
     TypeName      : '{i18n>Question}',
     TypeNamePlural: '{i18n>Questions}',
@@ -56,9 +56,10 @@ annotate service.Questions with @(
   },
 
   UI.DataPoint #Level   : {
-    Value      : level_code,
-    Title      : '{i18n>Level}',
-    Criticality: level.criticality
+    Value                    : level_code,
+    Title                    : '{i18n>Level}',
+    Criticality              : level.criticality,
+    CriticalityRepresentation: #WithoutIcon
   },
 
   UI.FieldGroup #Topic  : {Data: [{
@@ -106,7 +107,6 @@ annotate service.Questions with @(
   ]
 );
 
-// Field labels, texts and value helps (dropdowns in the filter bar)
 annotate service.Questions with {
   ID             @title: '{i18n>Question}'  @UI.Hidden;
   title          @title: '{i18n>Question}';
@@ -153,7 +153,6 @@ annotate service.Questions with {
   );
 };
 
-// Code lists used by the dropdowns: show the name, not the key
 annotate service.Topics with {
   ID @(
     title                 : '{i18n>Topic}',
