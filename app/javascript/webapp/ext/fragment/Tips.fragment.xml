@@ -4,10 +4,10 @@
 -->
 <core:FragmentDefinition
   xmlns="sap.m"
-  xmlns:core="sap.ui.core"
-  core:require="{ fmt: 'javascript/ext/formatter' }">
+  xmlns:core="sap.ui.core">
   <VBox
     class="jsSection"
+    core:require="{ fmt: 'javascript/ext/formatter' }"
     items="{ path: 'tips', sorter: { path: 'position' }, templateShareable: false }">
     <MessageStrip
       text="{ path: 'text', formatter: 'fmt.inline' }"

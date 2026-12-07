@@ -376,5 +376,875 @@
     "position": 4,
     "title": "MDN: Loops and iteration",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 1,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 2,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 1,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 2,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 3,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 1,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 2,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 1,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 2,
+    "title": "MDN: Array() constructor",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Array"
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 3,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 4,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 1,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 2,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 3,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-length",
+    "position": 1,
+    "title": "MDN: Array: length",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length"
+  },
+  {
+    "question_ID": "array-length",
+    "position": 2,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-length",
+    "position": 3,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "array-length",
+    "position": 4,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 1,
+    "title": "MDN: Array.prototype.push()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 2,
+    "title": "MDN: Array.prototype.pop()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 3,
+    "title": "MDN: Array.prototype.shift()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 4,
+    "title": "MDN: Array.prototype.unshift()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 5,
+    "title": "MDN: Array.prototype.indexOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 6,
+    "title": "MDN: Array.prototype.lastIndexOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 7,
+    "title": "MDN: Array.prototype.join()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 8,
+    "title": "MDN: Array.prototype.slice()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 9,
+    "title": "MDN: Array.prototype.splice()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 10,
+    "title": "MDN: Array.prototype.concat()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 11,
+    "title": "MDN: Array.prototype.sort()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 12,
+    "title": "MDN: Array.prototype.reverse()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 13,
+    "title": "MDN: Array.isArray()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 14,
+    "title": "javascript.info: Array methods",
+    "url": "https://javascript.info/array-methods"
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 15,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 1,
+    "title": "MDN: Array.prototype.forEach()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 2,
+    "title": "MDN: Array.prototype.map()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 3,
+    "title": "MDN: Array.prototype.filter()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 4,
+    "title": "MDN: Array.prototype.find()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 5,
+    "title": "MDN: Array.prototype.some()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 6,
+    "title": "MDN: Array.prototype.every()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 7,
+    "title": "MDN: Array.prototype.reduce()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 8,
+    "title": "MDN: Array.prototype.reduceRight()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 9,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 10,
+    "title": "javascript.info: Array methods",
+    "url": "https://javascript.info/array-methods"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 1,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 2,
+    "title": "MDN: Array.prototype.at()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 3,
+    "title": "MDN: Array.prototype.find()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 4,
+    "title": "MDN: Array.prototype.findIndex()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 5,
+    "title": "MDN: Array.prototype.indexOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 6,
+    "title": "MDN: Array.prototype.includes()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 7,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 8,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 1,
+    "title": "MDN: Array.prototype.push()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 2,
+    "title": "MDN: Array.prototype.unshift()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 3,
+    "title": "MDN: Array.prototype.splice()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 4,
+    "title": "MDN: Array.prototype.concat()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 5,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 6,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 7,
+    "title": "javascript.info: Array methods",
+    "url": "https://javascript.info/array-methods"
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 8,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 1,
+    "title": "MDN: for...of",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of"
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 2,
+    "title": "MDN: Array.prototype.forEach()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach"
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 3,
+    "title": "MDN: Array.prototype.entries()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/entries"
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 4,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 5,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 1,
+    "title": "javascript.info: Iterables",
+    "url": "https://javascript.info/iterable"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 2,
+    "title": "MDN: Array.from()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 3,
+    "title": "MDN: The arguments object",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 4,
+    "title": "MDN: NodeList",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/NodeList"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 5,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 6,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 1,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 2,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 3,
+    "title": "MDN: Array.prototype.fill()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill"
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 4,
+    "title": "MDN: Array.from()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from"
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 5,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 1,
+    "title": "MDN: Array() constructor",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Array"
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 2,
+    "title": "MDN: Array.of()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/of"
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 3,
+    "title": "MDN: Array.from()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from"
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 4,
+    "title": "MDN: Indexed collections (guide source)",
+    "url": "https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/javascript/guide/indexed_collections/index.md"
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 5,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 1,
+    "title": "MDN: Array.prototype.map()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 2,
+    "title": "MDN: Array.prototype.filter()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 3,
+    "title": "MDN: Array.prototype.reduce()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 4,
+    "title": "MDN: Array.prototype.flatMap()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 5,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 6,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 1,
+    "title": "MDN: Array.prototype.copyWithin()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 2,
+    "title": "MDN: Array.prototype.fill()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 3,
+    "title": "MDN: Array.prototype.findIndex()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 4,
+    "title": "MDN: Array.prototype.flat()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 5,
+    "title": "MDN: Array.prototype.flatMap()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 6,
+    "title": "MDN: Array.prototype.includes()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 7,
+    "title": "MDN: Array.prototype.entries()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/entries"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 8,
+    "title": "MDN: Array.prototype.keys()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/keys"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 9,
+    "title": "MDN: Array.prototype.values()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/values"
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 10,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 1,
+    "title": "MDN: Iteration protocols",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 2,
+    "title": "MDN: for await...of",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 3,
+    "title": "MDN: Symbol.asyncIterator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/asyncIterator"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 4,
+    "title": "MDN: for...of",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 5,
+    "title": "javascript.info: Async iteration and generators",
+    "url": "https://javascript.info/async-iterators-generators"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 6,
+    "title": "javascript.info: Generators",
+    "url": "https://javascript.info/generators"
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 7,
+    "title": "javascript.info: Iterables",
+    "url": "https://javascript.info/iterable"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 1,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 2,
+    "title": "MDN: Array.prototype.push()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 3,
+    "title": "MDN: Array.prototype.concat()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 4,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 5,
+    "title": "MDN: Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 6,
+    "title": "MDN: WeakMap",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap"
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 7,
+    "title": "MDN: Memory management",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 1,
+    "title": "MDN: Map",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 2,
+    "title": "MDN: Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 3,
+    "title": "MDN: WeakMap",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 4,
+    "title": "MDN: Keyed collections",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 5,
+    "title": "javascript.info: Map and Set",
+    "url": "https://javascript.info/map-set"
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 6,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 1,
+    "title": "MDN: JavaScript typed arrays",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 2,
+    "title": "MDN: TypedArray",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray"
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 3,
+    "title": "MDN: Uint8ClampedArray",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray"
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 4,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 1,
+    "title": "MDN: Keyed collections",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 2,
+    "title": "MDN: Map",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 3,
+    "title": "MDN: Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 4,
+    "title": "MDN: WeakMap",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 5,
+    "title": "MDN: WeakSet",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakSet"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 6,
+    "title": "javascript.info: Map and Set",
+    "url": "https://javascript.info/map-set"
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 7,
+    "title": "javascript.info: WeakMap and WeakSet",
+    "url": "https://javascript.info/weakmap-weakset"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 1,
+    "title": "MDN: Memory management",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 2,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 3,
+    "title": "ECMAScript specification: Array exotic objects",
+    "url": "https://tc39.es/ecma262/#sec-array-exotic-objects"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 4,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 5,
+    "title": "MDN: ArrayBuffer",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer"
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 6,
+    "title": "MDN: JavaScript typed arrays",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 1,
+    "title": "javascript.info: Arrays",
+    "url": "https://javascript.info/array"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 2,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 3,
+    "title": "MDN: Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 4,
+    "title": "MDN: Map",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 5,
+    "title": "MDN: Array.from()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 6,
+    "title": "MDN: Array.prototype.map()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 7,
+    "title": "MDN: Array.prototype.push()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push"
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 8,
+    "title": "MDN: JavaScript typed arrays",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 1,
+    "title": "MDN: JavaScript typed arrays",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 2,
+    "title": "MDN: ArrayBuffer",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer"
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 3,
+    "title": "MDN: DataView",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView"
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 4,
+    "title": "MDN: TypedArray",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray"
   }
 ]

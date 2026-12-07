@@ -8,10 +8,11 @@ One app per doc, built from scratch on our own CAP OData service. `app/performan
 - [x] `db/javascript/schema.cds` (one folder per subject under `db/`): namespace `javascript`; `Topics`, `Questions` (topic, level, title), and the answer split off into `Answers`, `Examples`, `Sources` so the list never loads it. `Levels` is a code list (elementary, basic, advanced, expert) with a criticality for the color.
 - [x] `srv/javascript-service.cds`: read-only `JavaScriptService` at `/odata/v4/javascript`.
 - [x] `db/javascript/data/javascript-Topics.json` + `javascript-Questions.json`: all 16 topics of `docs/JavaScript.docx` with 196 questions (126 basic, 45 advanced, 25 expert; titles and levels only, no answers yet).
-- [ ] Answers, examples and sources for the Syntax questions (decide the allowed JavaScript sources first, add them to `.claude/rules/content-sources.md`).
+- [x] Answers, examples, tips and sources for the 14 Syntax questions (sources: MDN, ECMAScript spec, TC39, javascript.info, jsdoc.app; see `.claude/rules/content-sources.md`).
+- [ ] Answers for the other 15 topics, topic by topic. Arrays done (24; array-performance, array-memory-allocation and array-optimisation partly answered, see `pendingNote`). Next: Functions.
 - [x] `app/javascript` as a Fiori elements List Report + Object Page (FlexibleColumnLayout), driven by `app/javascript/annotations.cds`: search on title, Topic and Level dropdown filters, table with colored level, sorted by doc topic order; object page with topic and level in the header and Answer / Examples / Sources sections. (A first freestyle version was replaced; it is in git history.)
 - [x] Local launchpad (FLP sandbox) at `app/index.html` with a JavaScript tile (intent `JavaScript-display`), served by `cds watch` with `cds-plugin-ui5`.
-- [ ] Object page: show code examples in a CodeEditor (custom section) and key points, once answers exist.
+- [x] Object page: short answer in the header; custom sections Explanation (paragraphs + key points), Examples (CodeEditor + output) and Best practices & pitfalls (MessageStrips) in `app/javascript/webapp/ext/`.
 - [ ] Level dropdown is sorted alphabetically (Advanced, Basic, ...); add a sort order to `Levels` if the doc order is wanted.
 - [ ] Data source URI is absolute (`/odata/v4/javascript/`); make it relative for the BTP approuter.
 

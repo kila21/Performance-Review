@@ -46,12 +46,17 @@ entity Questions {
 
 /**
  * The long answer, loaded only on the detail page.
- * description: plain text; a blank line starts a new paragraph, `backticks` mark inline code.
+ * summary: plain text without markup (shown in the header).
+ * description: small Markdown subset (### subheadings, - lists, `code`, **bold**),
+ * see .claude/rules/data-format.md.
+ * pendingNote: set only when the allowed sources cover the question partly; says what is
+ * still missing (inline `code` and **bold** only). Shown as a warning above the explanation.
  */
 entity Answers {
   key question    : Association to Questions;
       summary     : String(500);
       description : LargeString;
+      pendingNote : String(1000);
 }
 
 entity KeyPoints {

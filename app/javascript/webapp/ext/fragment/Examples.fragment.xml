@@ -5,10 +5,10 @@
 <core:FragmentDefinition
   xmlns="sap.m"
   xmlns:core="sap.ui.core"
-  xmlns:ce="sap.ui.codeeditor"
-  core:require="{ fmt: 'javascript/ext/formatter' }">
+  xmlns:ce="sap.ui.codeeditor">
   <VBox
     class="jsSection"
+    core:require="{ fmt: 'javascript/ext/formatter' }"
     items="{ path: 'examples', sorter: { path: 'position' }, templateShareable: false }">
     <VBox class="jsExample">
       <Title

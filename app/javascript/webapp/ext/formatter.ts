@@ -1,9 +1,14 @@
 /**
  * Formatters for the custom Object Page sections (`ext/fragment/*.fragment.xml`).
  *
- * Answer texts are plain text: a blank line starts a new paragraph, and `backticks`
- * mark inline code. These functions turn that into the small HTML subset that
- * `sap.m.FormattedText` and `sap.m.MessageStrip` (with `enableFormattedText`) render.
+ * Answer texts use a small Markdown subset (see `.claude/rules/data-format.md`):
+ * - blocks are separated by a blank line;
+ * - a block starting with `### ` is a subheading;
+ * - a block whose lines all start with `- ` is a bullet list;
+ * - any other block is a paragraph;
+ * - inline: `backticks` mark code, `**double stars**` mark bold text.
+ * These functions turn that into the HTML subset that `sap.m.FormattedText` and
+ * `sap.m.MessageStrip` (with `enableFormattedText`) render.
  */
 
 /**
@@ -16,24 +21,51 @@ const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Escapes a text and turns each `backtick` span into a `<code>` element.
+ * Escapes a text and formats its inline markup: each `backtick` span becomes a `<code>`
+ * element, and each `**double star**` span outside code becomes `<strong>`.
  *
- * @param text - Plain text that may contain `backtick` spans.
- * @returns Safe HTML with `<code>` elements.
+ * @param text - Plain text that may contain `backtick` and `**bold**` spans.
+ * @returns Safe HTML with `<code>` and `<strong>` elements.
  */
-const inlineHtml = (text: string): string =>
-  escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+const inlineHtml = (text: string): string => {
+  // Code spans are swapped for placeholders first, so `**` inside code is never treated
+  // as bold, while a bold span may still contain code (**returns `undefined`**).
+  const codes: string[] = [];
+  return escapeHtml(text)
+    .replace(/`([^`]+)`/g, (_match, code: string) => `\u0000${codes.push(code) - 1}\u0000`)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\u0000(\d+)\u0000/g, (_match, i: string) => `<code>${codes[Number(i)]}</code>`);
+};
 
 /**
- * Turns a multi-paragraph text into `<p>` elements with inline `<code>`.
+ * Formats one block of an answer text: a subheading, a bullet list or a paragraph.
  *
- * @param text - Plain text; a blank line separates paragraphs.
- * @returns One `<p>` per paragraph.
+ * @param block - The block's text, without the surrounding blank lines.
+ * @returns `<h4>`, `<ul>` or `<p>` HTML.
+ */
+const blockHtml = (block: string): string => {
+  if (block.startsWith("### ")) {
+    return `<h4>${inlineHtml(block.slice(4))}</h4>`;
+  }
+  const lines = block.split("\n");
+  if (lines.every((line) => line.startsWith("- "))) {
+    return `<ul>${lines.map((line) => `<li>${inlineHtml(line.slice(2))}</li>`).join("")}</ul>`;
+  }
+  return `<p>${inlineHtml(block)}</p>`;
+};
+
+/**
+ * Turns a multi-block answer text into HTML.
+ *
+ * @param text - Answer text; a blank line separates blocks.
+ * @returns The blocks as `<h4>`, `<ul>` and `<p>` elements.
  */
 const paragraphsHtml = (text: string): string =>
   text
     .split(/\n\s*\n/)
-    .map((paragraph) => `<p>${inlineHtml(paragraph.trim())}</p>`)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map(blockHtml)
     .join("");
 
 // UI5 calls formatters with `this` set to the control, so the functions below must not
@@ -84,6 +116,17 @@ export default {
       return paragraphsHtml(text);
     }
     return placeholder ? `<p><em>${escapeHtml(placeholder)}</em></p>` : "";
+  },
+
+  /**
+   * Formats the "partly answered" warning: a bold label followed by the pending note.
+   *
+   * @param label - The label, such as "Partly answered:".
+   * @param note - What the allowed sources don't cover yet (inline markup allowed).
+   * @returns Safe HTML for a `sap.m.MessageStrip` with `enableFormattedText`, or `""`.
+   */
+  pendingHtml(label?: string | null, note?: string | null): string {
+    return note ? `<strong>${escapeHtml(label ?? "")}</strong> ${inlineHtml(note)}` : "";
   },
 
   /**

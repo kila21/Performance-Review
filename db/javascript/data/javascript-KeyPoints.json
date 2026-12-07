@@ -323,5 +323,565 @@
     "question_ID": "labels",
     "position": 4,
     "text": "Labels can't be used across function boundaries."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 1,
+    "text": "An array is an `Array` object: an ordered collection under one variable name."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 2,
+    "text": "Zero-indexed: the first element is `arr[0]`, the last is `arr[arr.length - 1]`."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 3,
+    "text": "Resizable and can mix data types; not associative (no arbitrary string keys)."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 4,
+    "text": "Use it for ordered data; use an object for values reached by a name."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 5,
+    "text": "Copied by reference: assignment shares the array, copy methods make shallow copies."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 1,
+    "text": "Any value can be an element, and types can be mixed in one array."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 2,
+    "text": "Arrays can contain arrays (nested arrays) and functions (`arr[i]()`)."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 3,
+    "text": "Primitives are stored by value, objects by reference, so copies are shallow."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 4,
+    "text": "Named properties and non-integer indices are properties, not elements: `length` ignores them."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 1,
+    "text": "Array: ordered values reached by position; object: values reached by a name."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 2,
+    "text": "Objects have no methods to manage order; arrays have `length` and order methods."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 3,
+    "text": "String keys on an array create properties, not elements, and array methods ignore them."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 4,
+    "text": "A list of records is an array of objects."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 1,
+    "text": "Literal `[a, b]` is the standard way; `[]` is an empty array."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 2,
+    "text": "`new Array(...)` and `Array(...)` are the same; with several arguments they equal the literal."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 3,
+    "text": "A single number argument is a length: `Array(3)` has 3 empty slots, `Array(9.3)` throws a `RangeError`."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 4,
+    "text": "`Array.of(3)` always makes `[3]`."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 5,
+    "text": "A trailing comma is allowed in an array literal."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 1,
+    "text": "A multidimensional array is an array of arrays."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 2,
+    "text": "`matrix[row][col]` reads one cell; deeper nesting adds more brackets."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 3,
+    "text": "Build grids with nested loops, creating a new array for each row."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 4,
+    "text": "Reusing one row array for several rows makes them share the same data."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 1,
+    "text": "`length` = highest index + 1, which can be more than the number of values."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 2,
+    "text": "It updates automatically when you add elements."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 3,
+    "text": "Writable: smaller truncates (irreversibly), `0` clears, larger adds empty slots."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 4,
+    "text": "Valid values are integers from `0` to `2 ** 32 - 1`; others throw a `RangeError`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 1,
+    "text": "Mutating: `push`, `pop`, `unshift`, `shift`, `splice`, `sort`, `reverse`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 2,
+    "text": "Not mutating: `slice`, `concat`, `join`, `indexOf`, `lastIndexOf`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 3,
+    "text": "`push`/`unshift` return the new length; `pop`/`shift` return the removed element."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 4,
+    "text": "`sort()` without a compare function sorts as strings."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 5,
+    "text": "`indexOf` uses `===`, so it can't find `NaN`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 6,
+    "text": "`Array.isArray` is the reliable array check; `typeof []` is `\"object\"`."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 1,
+    "text": "The callback gets `(element, index, array)`."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 2,
+    "text": "`map` → new array of results; `filter` → new array of matches; `find` → first match or `undefined`."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 3,
+    "text": "`some` → any match; `every` → all match; both stop early."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 4,
+    "text": "`forEach` returns `undefined` and can't be stopped with `break`."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 5,
+    "text": "`reduce` combines everything into one value; always pass an initial value."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 6,
+    "text": "Immutability: create new arrays instead of changing the existing one."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 1,
+    "text": "`arr[i]` with a zero-based index; a missing index gives `undefined`."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 2,
+    "text": "`arr.at(-1)` reads from the end; `arr[-1]` doesn't."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 3,
+    "text": "`find`/`findIndex` search by condition, `indexOf`/`includes` by value."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 1,
+    "text": "End: `push` (fast); start: `unshift` (slower); middle: `splice(i, 0, item)`."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 2,
+    "text": "`push` and `unshift` return the new length."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 3,
+    "text": "These change the array; spread, `concat` and `toSpliced` return a new one."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 4,
+    "text": "Assigning an index far past the end creates holes."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 1,
+    "text": "`for...of`: values, with `break`/`continue`; the usual choice."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 2,
+    "text": "`for`: when you need the index or a custom step."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 3,
+    "text": "`forEach`: callback per element, returns `undefined`, can't be stopped."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 4,
+    "text": "`entries()` gives `[index, value]` pairs for `for...of`."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 5,
+    "text": "Not `for...in`: it iterates property names, including extra and inherited ones."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 1,
+    "text": "Array-like = `length` + indexed elements, but not an `Array`."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 2,
+    "text": "Examples: strings, `arguments`, `NodeList`, `HTMLCollection`."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 3,
+    "text": "`Array.from()` converts array-likes and iterables; spread only iterables."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 4,
+    "text": "Rest parameters `(...args)` give a real array instead of `arguments`."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 1,
+    "text": "An empty slot has no value; it is different from `undefined`."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 2,
+    "text": "Created by `Array(n)`, `[1, , 3]`, far index assignment, a bigger `length`, or `delete`."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 3,
+    "text": "`length` counts the holes; it is not the number of elements."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 4,
+    "text": "`forEach`/`map`/`filter` skip holes; `for...of`, spread, `find`, `includes` see `undefined`."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 1,
+    "text": "`Array(1, 2)` is `[1, 2]`, but `Array(2)` is two empty slots."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 2,
+    "text": "A non-integer or negative single number throws a `RangeError`."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 3,
+    "text": "`Array(n)` creates holes that `map`/`forEach` skip."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 4,
+    "text": "Use `[]`, `Array.of()` or `Array.from({ length: n }, fn)` instead."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 1,
+    "text": "Chain methods that return arrays: `filter`, `map`, `slice`, `flatMap`, `toSorted`."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 2,
+    "text": "`reduce`, `join`, `find`, `some` and `forEach` end the chain."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 3,
+    "text": "`sort`/`reverse` mutate; use `toSorted`/`toReversed` in chains."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 4,
+    "text": "One method per line keeps chains readable."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 1,
+    "text": "`copyWithin` and `fill` change the array in place."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 2,
+    "text": "`findIndex` returns the index of the first match or `-1`."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 3,
+    "text": "`includes` returns a boolean and finds `NaN`; `indexOf` doesn't."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 4,
+    "text": "`flat()` flattens one level by default; `flatMap` = `map` + `flat(1)`."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 5,
+    "text": "`entries`, `keys`, `values` return iterators for `for...of`."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 1,
+    "text": "Iterable: has `[Symbol.iterator]()` returning an iterator."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 2,
+    "text": "Iterator: `next()` returns `{ value, done }`; optional `return()` for cleanup."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 3,
+    "text": "Async iterable: `[Symbol.asyncIterator]()`, `next()` returns a promise, loop with `for await...of`."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 4,
+    "text": "Generators (`function*`) and async generators (`async function*`) are the easy way to implement them."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 5,
+    "text": "Uses: custom collections, lazy/infinite sequences, streams and paginated data."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 1,
+    "text": "Index access is cheap; arrays store elements contiguously when they can."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 2,
+    "text": "`push`/`pop` are fast; `shift`/`unshift`/`splice` renumber the following elements."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 3,
+    "text": "`indexOf`/`includes`/`find` check elements one by one (O(n)); use `Set`/`Map` for frequent lookups."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 4,
+    "text": "`concat` and spread copy all elements into a new array."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 5,
+    "text": "`push(...bigArray)` can fail: the number of function arguments is limited."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 1,
+    "text": "Array search (`indexOf`, `includes`, `find`) checks elements one by one: O(n)."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 2,
+    "text": "`Map`/`Set` lookups are sublinear on average (hash table O(1) or tree O(log n))."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 3,
+    "text": "`Set.has` is on average faster than `Array.includes` for the same number of elements."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 4,
+    "text": "`Map` beats a plain object for frequent additions and removals."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 5,
+    "text": "Arrays win for index access, order and iteration."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 1,
+    "text": "Every element has the same numeric type and byte size."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 2,
+    "text": "Fixed length: no `push`, `pop`, `shift`, `unshift`, `splice`, `concat`, `flat`."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 3,
+    "text": "Out-of-range values wrap around; `Uint8ClampedArray` clamps instead."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 4,
+    "text": "`BigInt64Array`/`BigUint64Array` store `bigint` values."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 5,
+    "text": "`Array.isArray(typed)` is `false`; convert with `Array.from` or spread."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 1,
+    "text": "`Map`: any key type, insertion order, `size`, frequent adds and removes."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 2,
+    "text": "`Set`: unique values; `[...new Set(arr)]` removes duplicates."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 3,
+    "text": "Keys and values are compared with SameValueZero: `NaN` equals `NaN`, objects by reference."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 4,
+    "text": "`WeakMap`/`WeakSet`: object keys only, held weakly, not iterable, no `size`."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 5,
+    "text": "Use weak collections for metadata, caches and visited flags tied to an object's lifetime."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 1,
+    "text": "Memory is allocated automatically when an array is created and freed by the garbage collector."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 2,
+    "text": "The spec defines array behaviour, not memory layout; each engine chooses its own."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 3,
+    "text": "Engines try to keep elements contiguous; non-index properties, holes and reverse filling switch that off."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 4,
+    "text": "Arrays hold primitives by value and objects by reference."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 5,
+    "text": "Modern engines use mark-and-sweep: unreachable arrays are freed."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 6,
+    "text": "`ArrayBuffer` gives explicit, zero-filled, fixed-size (or bounded resizable) memory."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 1,
+    "text": "Keep arrays dense: no holes, no extra properties, fill from index 0 upwards."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 2,
+    "text": "Pre-fill with `Array.from({ length: n }, fn)` or `fill()` instead of leaving empty slots."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 3,
+    "text": "Prefer `push`/`pop` over `shift`/`unshift`/`splice` on big arrays."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 4,
+    "text": "Use `Set`/`Map` for repeated lookups."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 5,
+    "text": "Avoid needless intermediate arrays; use typed arrays (`set`, `subarray`) for large numeric data."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 1,
+    "text": "Buffer = raw bytes, no format, not readable directly (`ArrayBuffer`, `SharedArrayBuffer`)."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 2,
+    "text": "View = type + offset + length over a buffer (typed arrays, `DataView`)."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 3,
+    "text": "Views share memory: a change through one view is visible in the others."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 4,
+    "text": "Typed arrays use native byte order; `DataView` lets you choose the endianness."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 5,
+    "text": "`ArrayBuffer` can be resized (with `maxByteLength`) and transferred (detaching the old one)."
   }
 ]

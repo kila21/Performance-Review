@@ -4,9 +4,16 @@
 -->
 <core:FragmentDefinition
   xmlns="sap.m"
-  xmlns:core="sap.ui.core"
-  core:require="{ fmt: 'javascript/ext/formatter' }">
-  <VBox class="jsSection">
+  xmlns:core="sap.ui.core">
+  <VBox class="jsSection" core:require="{ fmt: 'javascript/ext/formatter' }">
+    <!-- Partly answered: the allowed sources don't cover everything yet (Answers.pendingNote). -->
+    <MessageStrip
+      text="{ parts: [{ path: 'i18n>partlyAnswered' }, { path: 'answer/pendingNote' }], formatter: 'fmt.pendingHtml' }"
+      visible="{ path: 'answer/pendingNote', formatter: 'fmt.hasText' }"
+      type="Warning"
+      showIcon="true"
+      enableFormattedText="true"
+      class="sapUiSmallMarginBottom" />
     <!-- The answer text, or the "No answer yet" text when the question has no answer.
          No visible toggle: one binding decides what is shown, so it can't get out of sync. -->
     <FormattedText

@@ -268,5 +268,455 @@
     "position": 3,
     "kind_code": "pitfall",
     "text": "Don't label function declarations: it is deprecated, and a `SyntaxError` in strict mode."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use an array for ordered data (lists, rows, results) and an object or `Map` for values you look up by a name."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`const b = a` doesn't copy an array. Use spread `[...a]`, `a.slice()` or `Array.from(a)` for a shallow copy."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 3,
+    "kind_code": "note",
+    "text": "If every element must be a number of one fixed type, typed arrays are the specialised alternative."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Spread, `slice()` and `Array.from()` copy object elements by reference. For a deep copy use `structuredClone(arr)`."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't add named properties to an array to store extra data: they aren't elements, and they can switch off the engine's array optimisations."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Pick the structure by how you access the data: by position or order → array; by name → object (or `Map`)."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use an array as a dictionary with string keys: `length`, `for...of` and the array methods ignore those keys."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Avoid holes and filling an array from the end (`arr[1000]`, `arr[999]`, ...): engines stop treating it as a fast array."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Create arrays with a literal: `[]` or `[a, b, c]`."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`new Array(n)` with one number creates `n` empty slots, not an array containing `n`."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Use `Array.of(x)` when you need a constructor-like call that always treats its arguments as elements."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Create a new array for each row. Putting one array object into several rows makes them share every change."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `console.table(grid)` to inspect a 2D array while debugging."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Rows can have different lengths; check `grid[i].length` instead of assuming a fixed width."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "In a sparse array `length` is not the number of values. Don't use it as a count after assigning far indices or growing `length`."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Setting `length` smaller deletes elements for good; setting it back doesn't restore them."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Clear an array you must keep (for example a `const` shared with other code) with `arr.length = 0`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`sort()` without a compare function sorts numbers as strings: always pass `(a, b) => a - b` for numbers."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`sort`, `reverse` and `splice` change the original array. Copy first (`[...arr].sort()`) or use `toSorted`, `toReversed`, `toSpliced`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Prefer `push`/`pop` over `unshift`/`shift` on large arrays: working at the start renumbers every element."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 4,
+    "kind_code": "note",
+    "text": "`slice` and `splice` differ by one letter but are opposites: `slice` copies, `splice` modifies."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Always pass an initial value to `reduce`: it makes the type of the result clear and avoids the `TypeError` on empty arrays."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use `map` only for side effects without using its result; use `forEach` or `for...of` instead."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`forEach` doesn't wait for promises: an `async` callback is not awaited. Use `for...of` with `await` instead."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 4,
+    "kind_code": "pitfall",
+    "text": "`[\"1\", \"2\", \"3\"].map(parseInt)` gives `[1, NaN, NaN]`, because `map` also passes the index as the second argument. Write `map((s) => parseInt(s, 10))`."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `arr.at(-1)` for the last element: it is shorter and clearer than `arr[arr.length - 1]`."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`arr[-1]` is not the last element; it is a property named `\"-1\"` and is normally `undefined`."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Reading a missing index never throws; check for `undefined` when the index may be out of range."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `push` for appending: it is the clearest and fastest way."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`arr.push(...bigArray)` can fail for very large arrays, because the number of function arguments is limited. Use `concat` or a loop instead."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`unshift` and inserting with `splice` renumber all following elements, so they get slower as the array grows."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Default to `for...of`; use a `for` loop when you need the index arithmetic."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`break` doesn't work in `forEach`, and `return` only skips the current element."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't use `for...in` on arrays (or on a `NodeList`): it also lists non-index properties."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use rest parameters `(...args)` instead of `arguments` in new code."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `Array.from(x)` when `x` might only be array-like; spread `[...x]` needs an iterable."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 3,
+    "kind_code": "note",
+    "text": "A `NodeList` from `querySelectorAll` is static, but most other `NodeList`s are live and update when the DOM changes."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`map` on `new Array(3)` does nothing, because it skips holes. Use `Array.from({ length: 3 }, fn)` instead."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`delete arr[i]` leaves a hole and doesn't change `length`; use `splice(i, 1)` to remove an element."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Avoid sparse arrays: fill arrays completely so every method behaves the same."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Create arrays with literals: `[]` or `[a, b, c]`."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`new Array(n)` with a variable `n` changes meaning if `n` is not a number."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "For an array of length `n` with values, use `Array.from({ length: n }, fn)`."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write one method per line in a chain so each step is easy to read and to comment out."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`arr.sort()` in a chain changes `arr` itself; use `toSorted()` or sort a copy."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`forEach` returns `undefined`, so nothing can be chained after it."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `includes` when you only need yes or no; use `indexOf` or `findIndex` when you need the position."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`new Array(3).fill({})` puts the **same** object in every slot. Use `Array.from({ length: 3 }, () => ({}))` for separate objects."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`flatMap` flattens only one level; use `map(...).flat(depth)` for deeper results."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Implement `[Symbol.iterator]` with a generator method instead of writing `next()` by hand."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't modify a collection while you iterate over it; the results depend on the implementation and are easy to get wrong."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`for await...of` is slower on sync iterables because it awaits every value; use it only for async data or promises."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Add and remove at the end (`push`/`pop`) when you can; avoid `shift`/`unshift` on large arrays."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use `push(...otherArray)` for very large arrays; use `concat()` or a loop."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Never use `for...in` on arrays: it is much slower and also lists non-index properties."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 4,
+    "kind_code": "best-practice",
+    "text": "If you search the same array by value many times, build a `Set` or `Map` from it once."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "If you search the same array by key again and again, build a `Map` or `Set` from it once."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Removing by value from an array (`splice(indexOf(x), 1)`) needs a search first; a `Set` deletes by value directly."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`Set` and `Map` compare with SameValueZero, so `set.has(NaN)` works, while `[NaN].indexOf(NaN)` is `-1`."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Values silently wrap around (or clamp) instead of throwing: check that your data fits the chosen type."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use a typed array only for binary or numeric data that needs a fixed type; for general lists use a normal array."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`Object.freeze()` on a non-empty typed array throws a `TypeError`."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use a `Map` instead of an object when keys come from user input or change often."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`map[key] = value` doesn't add a Map entry; use `map.set(key, value)`."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use a `WeakMap` to attach data to objects you don't own, so the data is freed together with the object."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 4,
+    "kind_code": "note",
+    "text": "`WeakMap` and `WeakSet` can't be iterated and have no `size`; if you need to list the entries, use `Map` or `Set`."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use arrays as ordered collections (no extra properties, no holes) so the engine can keep its optimised storage."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A reference you forget about (for example in a global variable or a cache) keeps a large array reachable, so it is never freed."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 3,
+    "kind_code": "note",
+    "text": "You can't free memory or run the garbage collector yourself; drop references and let it collect."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Create arrays with all their values (`Array.from`, `fill`, `push` in order) instead of assigning scattered indices."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`delete arr[i]` and `new Array(n)` create holes; prefer `splice` and filled arrays."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`for...in` on an array is optimised for generic objects and much slower; use `for`, `for...of` or the array methods."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use a `DataView` for file formats and network protocols, where the byte order is fixed by the format and not by the machine."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Views share memory: changing data through one view also changes it for every other view on the same buffer."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 3,
+    "kind_code": "note",
+    "text": "A detached buffer (after `transfer()` or `postMessage`) has `byteLength` 0 and can no longer be used."
   }
 ]

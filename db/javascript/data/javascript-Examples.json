@@ -466,5 +466,680 @@
     "code": "function findFirst(grid, target) {\n  for (const [r, row] of grid.entries()) {\n    for (const [c, cell] of row.entries()) {\n      if (cell === target) return [r, c];\n    }\n  }\n  return null;\n}\nconsole.log(findFirst([[1, 2], [3, 4]], 3));",
     "output": "[ 1, 0 ]",
     "explanation": "`return` leaves both loops at once, without a label."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 1,
+    "title": "Create, read and grow an array",
+    "language": "javascript",
+    "code": "const fruits = [\"Apple\", \"Banana\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);\n\nfruits.push(\"Orange\");\nconsole.log(fruits);\nconsole.log(fruits[fruits.length - 1]);",
+    "output": "Apple\n2\n[ 'Apple', 'Banana', 'Orange' ]\nOrange",
+    "explanation": "The index starts at `0`. `push` adds an element at the end and `length` follows automatically."
+  },
+  {
+    "question_ID": "array-purpose",
+    "position": 2,
+    "title": "Assignment shares the array, spread copies it",
+    "language": "javascript",
+    "code": "const fruits = [\"Apple\", \"Banana\"];\nconst alias = fruits;      // same array\nconst copy = [...fruits];  // new array\n\nfruits.push(\"Orange\");\nconsole.log(alias);\nconsole.log(copy);",
+    "output": "[ 'Apple', 'Banana', 'Orange' ]\n[ 'Apple', 'Banana' ]",
+    "explanation": "`alias` is a second name for the same array, so it sees the change. `copy` is a new array made with spread and keeps the old content."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 1,
+    "title": "Mixed values in one array",
+    "language": "javascript",
+    "code": "const arr = [\"Apple\", 42, true, null, { name: \"John\" }, [1, 2], () => \"hello\"];\n\nconsole.log(arr.length);\nconsole.log(arr[4].name);\nconsole.log(arr[5][1]);\nconsole.log(arr[6]());",
+    "output": "7\nJohn\n2\nhello",
+    "explanation": "Each element keeps its own type. Object and array elements are read further with `.` or `[]`, and a function element is called with `()`."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 2,
+    "title": "A shallow copy shares object elements",
+    "language": "javascript",
+    "code": "const original = [1, { count: 0 }];\nconst copy = [...original];\n\ncopy[0] = 99;          // primitive: only the copy changes\ncopy[1].count = 5;     // object: both arrays see it\n\nconsole.log(original);\nconsole.log(copy);",
+    "output": "[ 1, { count: 5 } ]\n[ 99, { count: 5 } ]",
+    "explanation": "The number was copied as a value. The object was copied as a reference, so `original[1]` and `copy[1]` are the same object."
+  },
+  {
+    "question_ID": "array-contents",
+    "position": 3,
+    "title": "A non-integer key is a property, not an element",
+    "language": "javascript",
+    "code": "const arr = [];\narr[3.4] = \"Oranges\";\narr.note = \"extra\";\n\nconsole.log(arr.length);\nconsole.log(Object.hasOwn(arr, 3.4));\nconsole.log(Object.keys(arr));",
+    "output": "0\ntrue\n[ '3.4', 'note' ]",
+    "explanation": "Both assignments create ordinary properties on the array object. `length` stays `0` because no element was added."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 1,
+    "title": "A list of records: array of objects",
+    "language": "javascript",
+    "code": "const users = [\n  { name: \"Ana\", age: 31 },\n  { name: \"Ben\", age: 25 }\n];\n\nconsole.log(users[0].name);            // by position\nconsole.log(users.length);\nusers.push({ name: \"Cleo\", age: 40 });  // keeps order\nconsole.log(users.map((u) => u.name));",
+    "output": "Ana\n2\n[ 'Ana', 'Ben', 'Cleo' ]",
+    "explanation": "Each user is an object (named fields). The list of users is an array, so it has an order, a `length` and array methods."
+  },
+  {
+    "question_ID": "arrays-vs-objects",
+    "position": 2,
+    "title": "An array is not a dictionary",
+    "language": "javascript",
+    "code": "const arr = [\"a\", \"b\"];\narr[\"color\"] = \"red\";\n\nconsole.log(arr.length);\nfor (const value of arr) console.log(value);\nconsole.log(Object.keys(arr));",
+    "output": "2\na\nb\n[ '0', '1', 'color' ]",
+    "explanation": "`color` becomes a property of the array object, not an element. `length` stays `2` and `for...of` only visits the elements."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 1,
+    "title": "Equivalent ways to create the same array",
+    "language": "javascript",
+    "code": "const a = [\"Apple\", \"Banana\"];\nconst b = new Array(\"Apple\", \"Banana\");\nconst c = Array(\"Apple\", \"Banana\");\nconst d = Array.of(\"Apple\", \"Banana\");\nconst e = \"Apple, Banana\".split(\", \");\n\nconsole.log(a, b, c, d, e);",
+    "output": "[ 'Apple', 'Banana' ] [ 'Apple', 'Banana' ] [ 'Apple', 'Banana' ] [ 'Apple', 'Banana' ] [ 'Apple', 'Banana' ]",
+    "explanation": "With more than one element, all five forms produce the same two-element array."
+  },
+  {
+    "question_ID": "array-creation",
+    "position": 2,
+    "title": "The single-number trap",
+    "language": "javascript",
+    "code": "console.log([3]);\nconsole.log(Array(3));\nconsole.log(Array(\"3\"));\nconsole.log(Array.of(3));\n\ntry {\n  Array(9.3);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "[ 3 ]\n[ <3 empty items> ]\n[ '3' ]\n[ 3 ]\nRangeError: Invalid array length",
+    "explanation": "`Array(3)` creates three empty slots, not the element `3`. A string argument is an element. A non-integer length throws."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 1,
+    "title": "A 3×3 matrix literal",
+    "language": "javascript",
+    "code": "const matrix = [\n  [1, 2, 3],\n  [4, 5, 6],\n  [7, 8, 9]\n];\n\nconsole.log(matrix[0][1]);\nconsole.log(matrix[2]);\nmatrix[1][1] = 0;\nconsole.log(matrix[1]);",
+    "output": "2\n[ 7, 8, 9 ]\n[ 4, 0, 6 ]",
+    "explanation": "The first index picks the row, the second the element in that row."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 2,
+    "title": "Build a grid with nested loops",
+    "language": "javascript",
+    "code": "const grid = [];\nfor (let i = 0; i < 3; i++) {\n  const row = [];            // a new array for every row\n  for (let j = 0; j < 3; j++) {\n    row.push(`${i},${j}`);\n  }\n  grid.push(row);\n}\n\nfor (const row of grid) {\n  console.log(row.join(\" | \"));\n}",
+    "output": "0,0 | 0,1 | 0,2\n1,0 | 1,1 | 1,2\n2,0 | 2,1 | 2,2",
+    "explanation": "The outer loop makes the rows and the inner loop fills each row. Two nested `for...of` loops (or `join`) read it back."
+  },
+  {
+    "question_ID": "multidimensional-arrays",
+    "position": 3,
+    "title": "Pitfall: the same row twice",
+    "language": "javascript",
+    "code": "const row = [0, 0];\nconst grid = [row, row];\n\ngrid[0][0] = 1;\nconsole.log(grid);",
+    "output": "[ [ 1, 0 ], [ 1, 0 ] ]",
+    "explanation": "Both rows are the same array, so changing one cell changes it in \"both\" rows."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 1,
+    "title": "length follows the highest index",
+    "language": "javascript",
+    "code": "const cats = [];\ncats[30] = \"Dusty\";\n\nconsole.log(cats.length);\nconsole.log(Object.keys(cats).length);",
+    "output": "31\n1",
+    "explanation": "One element at index 30 makes `length` 31. Only one key actually exists."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 2,
+    "title": "Loop, last element, empty check",
+    "language": "javascript",
+    "code": "const numbers = [1, 2, 3, 4, 5];\nfor (let i = 0; i < numbers.length; i++) {\n  numbers[i] *= 2;\n}\nconsole.log(numbers);\nconsole.log(numbers[numbers.length - 1]);\nconsole.log([].length === 0);",
+    "output": "[ 2, 4, 6, 8, 10 ]\n10\ntrue",
+    "explanation": "`length` is the loop bound, `length - 1` is the last index, and `0` means the array is empty."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 3,
+    "title": "Truncate, clear and grow",
+    "language": "javascript",
+    "code": "const arr = [1, 2, 3, 4, 5];\narr.length = 2;\nconsole.log(arr);\n\narr.length = 4;\nconsole.log(arr);\nconsole.log(arr[3]);\n\narr.length = 0;\nconsole.log(arr);",
+    "output": "[ 1, 2 ]\n[ 1, 2, <2 empty items> ]\nundefined\n[]",
+    "explanation": "Truncating deleted `3, 4, 5` for good: growing again only adds empty slots, which read as `undefined`."
+  },
+  {
+    "question_ID": "array-length",
+    "position": 4,
+    "title": "Invalid lengths throw",
+    "language": "javascript",
+    "code": "try {\n  [].length = -1;\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\ntry {\n  new Array(2 ** 32);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "RangeError: Invalid array length\nRangeError: Invalid array length",
+    "explanation": "`length` must be an integer from `0` to `2 ** 32 - 1`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 1,
+    "title": "Add and remove at both ends",
+    "language": "javascript",
+    "code": "const arr = [2, 3];\nconsole.log(arr.push(4, 5));    // new length\nconsole.log(arr.pop());         // removed element\nconsole.log(arr.unshift(0, 1)); // new length\nconsole.log(arr.shift());       // removed element\nconsole.log(arr);",
+    "output": "4\n5\n5\n0\n[ 1, 2, 3, 4 ]",
+    "explanation": "`push` and `unshift` return the new length, `pop` and `shift` the element they removed."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 2,
+    "title": "slice copies, splice changes",
+    "language": "javascript",
+    "code": "const fish = [\"angel\", \"clown\", \"mandarin\", \"sturgeon\"];\n\nconsole.log(fish.slice(1, 3));\nconsole.log(fish);  // unchanged\n\nconst removed = fish.splice(1, 2, \"drum\");\nconsole.log(removed);\nconsole.log(fish);  // changed",
+    "output": "[ 'clown', 'mandarin' ]\n[ 'angel', 'clown', 'mandarin', 'sturgeon' ]\n[ 'clown', 'mandarin' ]\n[ 'angel', 'drum', 'sturgeon' ]",
+    "explanation": "`slice(1, 3)` copies indices 1 and 2. `splice(1, 2, \"drum\")` removes two elements at index 1, inserts `\"drum\"` and returns what it removed."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 3,
+    "title": "Search, join and concat",
+    "language": "javascript",
+    "code": "const beasts = [\"ant\", \"bison\", \"camel\", \"bison\"];\nconsole.log(beasts.indexOf(\"bison\"));\nconsole.log(beasts.lastIndexOf(\"bison\"));\nconsole.log(beasts.indexOf(\"giraffe\"));\nconsole.log([NaN].indexOf(NaN));\n\nconsole.log(beasts.join(\" - \"));\nconsole.log([\"a\", \"b\"].concat(1, [2, 3]));",
+    "output": "1\n3\n-1\n-1\nant - bison - camel - bison\n[ 'a', 'b', 1, 2, 3 ]",
+    "explanation": "`indexOf` finds the first match, `lastIndexOf` the last, and both give `-1` when nothing matches, also for `NaN`."
+  },
+  {
+    "question_ID": "basic-array-methods",
+    "position": 4,
+    "title": "sort compares strings by default",
+    "language": "javascript",
+    "code": "const nums = [40, 1, 5, 200];\nconsole.log([...nums].sort());\nconsole.log([...nums].sort((a, b) => a - b));\n\nconst items = [1, 2, 3];\nconsole.log(items.reverse(), items);\n\nconsole.log(Array.isArray([]), Array.isArray(\"[]\"), typeof []);",
+    "output": "[ 1, 200, 40, 5 ]\n[ 1, 5, 40, 200 ]\n[ 3, 2, 1 ] [ 3, 2, 1 ]\ntrue false object",
+    "explanation": "Without a compare function `200` comes before `40`, because `\"2\"` sorts before `\"4\"`. The spread copies keep `nums` itself unsorted. `reverse` changed `items` itself."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 1,
+    "title": "map, filter and find",
+    "language": "javascript",
+    "code": "const words = [\"spray\", \"elite\", \"exuberant\", \"destruction\", \"present\"];\n\nconsole.log(words.map((w) => w.length));\nconsole.log(words.filter((w) => w.length > 6));\nconsole.log(words.find((w) => w.startsWith(\"e\")));\nconsole.log(words.find((w) => w.startsWith(\"z\")));\nconsole.log(words.length); // original unchanged",
+    "output": "[ 5, 5, 9, 11, 7 ]\n[ 'exuberant', 'destruction', 'present' ]\nelite\nundefined\n5",
+    "explanation": "`map` and `filter` return new arrays, `find` returns one element or `undefined`. `words` itself is not changed."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 2,
+    "title": "some, every and empty arrays",
+    "language": "javascript",
+    "code": "const nums = [12, 5, 8, 1, 4];\nconsole.log(nums.some((n) => n > 10));\nconsole.log(nums.every((n) => n > 10));\nconsole.log([].some((n) => n > 10));\nconsole.log([].every((n) => n > 10));",
+    "output": "true\nfalse\nfalse\ntrue",
+    "explanation": "On an empty array `some` is `false` and `every` is `true`: no element breaks the rule."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 3,
+    "title": "reduce and the initial value",
+    "language": "javascript",
+    "code": "console.log([1, 2, 3, 4].reduce((sum, n) => sum + n, 0));\nconsole.log([\"1\", \"2\", \"3\"].reduceRight((acc, s) => acc + s));\n\ntry {\n  [].reduce((sum, n) => sum + n);\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log([].reduce((sum, n) => sum + n, 0));",
+    "output": "10\n321\nTypeError\n0",
+    "explanation": "`reduceRight` works from the end. On an empty array, `reduce` without an initial value throws; with `0` it returns `0`."
+  },
+  {
+    "question_ID": "functional-array-methods",
+    "position": 4,
+    "title": "forEach returns undefined",
+    "language": "javascript",
+    "code": "const result = [\"a\", \"b\"].forEach((letter, i) => console.log(i, letter));\nconsole.log(result);",
+    "output": "0 a\n1 b\nundefined",
+    "explanation": "`forEach` is only for side effects. Use `map` when you want a result array."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 1,
+    "title": "Brackets and at()",
+    "language": "javascript",
+    "code": "const arr = [5, 12, 8, 130, 44];\nconsole.log(arr[0], arr[arr.length - 1]);\nconsole.log(arr.at(2), arr.at(-1), arr.at(-2));\nconsole.log(arr[-1]);\nconsole.log(arr[10]);",
+    "output": "5 44\n8 44 130\nundefined\nundefined",
+    "explanation": "`at(-1)` is the last element. `arr[-1]` and an index past the end both read a missing property and give `undefined`."
+  },
+  {
+    "question_ID": "array-get-item",
+    "position": 2,
+    "title": "Find an item by condition",
+    "language": "javascript",
+    "code": "const users = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Ben\" }\n];\nconsole.log(users.find((u) => u.id === 2));\nconsole.log(users.findIndex((u) => u.id === 2));\nconsole.log(users.find((u) => u.id === 3));\n\nconsole.log([\"a\", \"b\"].indexOf(\"b\"), [\"a\", \"b\"].includes(\"c\"));",
+    "output": "{ id: 2, name: 'Ben' }\n1\nundefined\n1 false",
+    "explanation": "For objects you search by a condition with `find`. For simple values `indexOf` and `includes` are enough."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 1,
+    "title": "push, unshift and splice",
+    "language": "javascript",
+    "code": "const arr = [\"b\", \"d\"];\nconsole.log(arr.push(\"e\"));\nconsole.log(arr.unshift(\"a\"));\narr.splice(2, 0, \"c\");\nconsole.log(arr);",
+    "output": "3\n4\n[ 'a', 'b', 'c', 'd', 'e' ]",
+    "explanation": "`splice(2, 0, \"c\")` inserts at index 2 and removes nothing."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 2,
+    "title": "unshift with several items",
+    "language": "javascript",
+    "code": "const a = [4, 5];\na.unshift(1, 2, 3);\nconsole.log(a);\n\nconst b = [4, 5];\nb.unshift(1);\nb.unshift(2);\nb.unshift(3);\nconsole.log(b);",
+    "output": "[ 1, 2, 3, 4, 5 ]\n[ 3, 2, 1, 4, 5 ]",
+    "explanation": "One call inserts the items as a chunk in their order. Separate calls each put their item in front, so the order is reversed."
+  },
+  {
+    "question_ID": "array-insert-item",
+    "position": 3,
+    "title": "Insert without mutating",
+    "language": "javascript",
+    "code": "const original = [1, 2, 4];\nconst withEnd = [...original, 5];\nconst withStart = [0, ...original];\nconst withMiddle = original.toSpliced(2, 0, 3);\n\nconsole.log(withEnd, withStart, withMiddle);\nconsole.log(original);",
+    "output": "[ 1, 2, 4, 5 ] [ 0, 1, 2, 4 ] [ 1, 2, 3, 4 ]\n[ 1, 2, 4 ]",
+    "explanation": "Each variant returns a new array; `original` stays `[1, 2, 4]`."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 1,
+    "title": "Three ways to loop",
+    "language": "javascript",
+    "code": "const colors = [\"red\", \"green\", \"blue\"];\n\nfor (let i = 0; i < colors.length; i++) console.log(\"for\", i, colors[i]);\nfor (const color of colors) console.log(\"for...of\", color);\ncolors.forEach((color, i) => console.log(\"forEach\", i, color));",
+    "output": "for 0 red\nfor 1 green\nfor 2 blue\nfor...of red\nfor...of green\nfor...of blue\nforEach 0 red\nforEach 1 green\nforEach 2 blue",
+    "explanation": "All three visit the elements in order. `for` and `forEach` also give the index."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 2,
+    "title": "Index and value with entries()",
+    "language": "javascript",
+    "code": "for (const [i, fruit] of [\"apple\", \"pear\"].entries()) {\n  console.log(i, fruit);\n}",
+    "output": "0 apple\n1 pear",
+    "explanation": "`entries()` yields `[index, value]` pairs, which array destructuring splits into two variables."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 3,
+    "title": "Stopping early",
+    "language": "javascript",
+    "code": "const nums = [1, 5, 12, 3];\nfor (const n of nums) {\n  if (n > 10) break;\n  console.log(\"of\", n);\n}\nnums.forEach((n) => {\n  if (n > 10) return; // only skips this element\n  console.log(\"forEach\", n);\n});",
+    "output": "of 1\nof 5\nforEach 1\nforEach 5\nforEach 3",
+    "explanation": "`break` ends `for...of`. In `forEach`, `return` only ends the current callback, so `3` is still logged."
+  },
+  {
+    "question_ID": "array-iteration",
+    "position": 4,
+    "title": "Why not for...in",
+    "language": "javascript",
+    "code": "const arr = [3, 5, 7];\narr.foo = \"hello\";\nfor (const i in arr) console.log(i, typeof i);\nfor (const v of arr) console.log(v);",
+    "output": "0 string\n1 string\n2 string\nfoo string\n3\n5\n7",
+    "explanation": "`for...in` gives string keys and includes the extra `foo` property. `for...of` only gives the values."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 1,
+    "title": "arguments is not an array",
+    "language": "javascript",
+    "code": "function demo() {\n  console.log(arguments.length, arguments[0]);\n  console.log(Array.isArray(arguments));\n  console.log(typeof arguments.map);\n  const args = Array.from(arguments);\n  console.log(args.map((x) => x * 2));\n}\ndemo(1, 2, 3);",
+    "output": "3 1\nfalse\nundefined\n[ 2, 4, 6 ]",
+    "explanation": "`arguments` has `length` and indices but no `map`. `Array.from` makes a real array that has all array methods."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 2,
+    "title": "Array-like but not iterable",
+    "language": "javascript",
+    "code": "const arrayLike = { 0: \"Hello\", 1: \"World\", length: 2 };\n\nconsole.log(Array.from(arrayLike));\ntry {\n  console.log([...arrayLike]);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "[ 'Hello', 'World' ]\nTypeError: arrayLike is not iterable",
+    "explanation": "The object has no `Symbol.iterator`, so spread throws. `Array.from` only needs `length` and indices."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 3,
+    "title": "Strings and Array.from with a map function",
+    "language": "javascript",
+    "code": "console.log(Array.from(\"foo\"));\nconsole.log(Array.from({ length: 5 }, (v, i) => i * i));\nconsole.log(Array.prototype.join.call({ 0: \"a\", 1: \"b\", length: 2 }, \"+\"));",
+    "output": "[ 'f', 'o', 'o' ]\n[ 0, 1, 4, 9, 16 ]\na+b",
+    "explanation": "A string becomes an array of characters. The map function fills the new array. The last line calls an array method directly on an array-like."
+  },
+  {
+    "question_ID": "array-like-objects",
+    "position": 4,
+    "title": "Rest parameters instead of arguments",
+    "language": "javascript",
+    "code": "function sum(...numbers) {\n  console.log(Array.isArray(numbers));\n  return numbers.reduce((total, n) => total + n, 0);\n}\nconsole.log(sum(1, 2, 3));",
+    "output": "true\n6",
+    "explanation": "Rest parameters collect the arguments in a real array, so no conversion is needed."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 1,
+    "title": "A hole is not undefined",
+    "language": "javascript",
+    "code": "const sparse = [1, , 3];\nconst dense = [1, undefined, 3];\n\nconsole.log(sparse, dense);\nconsole.log(sparse.length, dense.length);\nconsole.log(1 in sparse, 1 in dense);\nconsole.log(Object.keys(sparse));",
+    "output": "[ 1, <1 empty item>, 3 ] [ 1, undefined, 3 ]\n3 3\nfalse true\n[ '0', '2' ]",
+    "explanation": "Both have length 3, but index 1 only exists in `dense`. Node.js prints the hole as `<1 empty item>`."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 2,
+    "title": "Methods see holes differently",
+    "language": "javascript",
+    "code": "const arr = [\"a\", , \"c\"];\n\narr.forEach((x, i) => console.log(\"forEach\", i, x));\nfor (const x of arr) console.log(\"for...of\", x);\nconsole.log(arr.map((x) => x.toUpperCase()));\nconsole.log(arr.includes(undefined), arr.indexOf(undefined));",
+    "output": "forEach 0 a\nforEach 2 c\nfor...of a\nfor...of undefined\nfor...of c\n[ 'A', <1 empty item>, 'C' ]\ntrue -1",
+    "explanation": "`forEach` and `map` skip the hole (`map` keeps it), `for...of` gives `undefined`. `includes` treats the hole as `undefined`, `indexOf` skips it."
+  },
+  {
+    "question_ID": "sparse-arrays",
+    "position": 3,
+    "title": "Create a dense array of a given size",
+    "language": "javascript",
+    "code": "console.log(new Array(3));\nconsole.log(new Array(3).fill(0));\nconsole.log(Array.from({ length: 3 }, (v, i) => i));",
+    "output": "[ <3 empty items> ]\n[ 0, 0, 0 ]\n[ 0, 1, 2 ]",
+    "explanation": "`fill` and `Array.from` put real values into every slot, so there are no holes."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 1,
+    "title": "Same constructor, different meanings",
+    "language": "javascript",
+    "code": "console.log(Array(1, 2));\nconsole.log(Array(2));\nconsole.log(Array(\"2\"));\nconsole.log(Array.of(2));\ntry {\n  Array(2.5);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "[ 1, 2 ]\n[ <2 empty items> ]\n[ '2' ]\n[ 2 ]\nRangeError: Invalid array length",
+    "explanation": "Only `Array.of` and the literal always treat their arguments as elements."
+  },
+  {
+    "question_ID": "array-constructor",
+    "position": 2,
+    "title": "Holes break map",
+    "language": "javascript",
+    "code": "console.log(new Array(3).map((v, i) => i));\nconsole.log(Array.from({ length: 3 }, (v, i) => i));",
+    "output": "[ <3 empty items> ]\n[ 0, 1, 2 ]",
+    "explanation": "`map` skips the empty slots, so nothing is filled. `Array.from` creates real values."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 1,
+    "title": "filter → map → reduce",
+    "language": "javascript",
+    "code": "const cart = [\n  { name: \"Book\", price: 12, inStock: true },\n  { name: \"Pen\", price: 2, inStock: false },\n  { name: \"Lamp\", price: 30, inStock: true }\n];\n\nconst total = cart\n  .filter((item) => item.inStock)\n  .map((item) => item.price * 1.2)\n  .reduce((sum, price) => sum + price, 0);\n\nconsole.log(total);",
+    "output": "50.4",
+    "explanation": "`filter` drops the pen, `map` adds 20% to each price, `reduce` adds them up. `cart` itself is unchanged."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 2,
+    "title": "Sorting inside a chain",
+    "language": "javascript",
+    "code": "const scores = [40, 1, 5, 200];\n\nconst top = scores\n  .toSorted((a, b) => b - a)\n  .slice(0, 2)\n  .map((s) => `#${s}`)\n  .join(\", \");\n\nconsole.log(top);\nconsole.log(scores);",
+    "output": "#200, #40\n[ 40, 1, 5, 200 ]",
+    "explanation": "`toSorted` returns a sorted copy, so `scores` keeps its order. `join` ends the chain with a string."
+  },
+  {
+    "question_ID": "array-method-chaining",
+    "position": 3,
+    "title": "flatMap instead of filter + map",
+    "language": "javascript",
+    "code": "const nums = [1, -2, 3, -4];\nconsole.log(nums.filter((n) => n > 0).map((n) => n * 10));\nconsole.log(nums.flatMap((n) => (n > 0 ? [n * 10] : [])));",
+    "output": "[ 10, 30 ]\n[ 10, 30 ]",
+    "explanation": "Returning `[]` drops an element and `[value]` keeps it, so one pass does both jobs."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 1,
+    "title": "copyWithin and fill",
+    "language": "javascript",
+    "code": "console.log([\"a\", \"b\", \"c\", \"d\", \"e\"].copyWithin(0, 3, 4));\nconsole.log([1, 2, 3, 4, 5].copyWithin(2));\n\nconsole.log([1, 2, 3].fill(4));\nconsole.log([1, 2, 3].fill(4, 1, 2));\nconsole.log(new Array(3).fill(0));",
+    "output": "[ 'd', 'b', 'c', 'd', 'e' ]\n[ 1, 2, 1, 2, 3 ]\n[ 4, 4, 4 ]\n[ 1, 4, 3 ]\n[ 0, 0, 0 ]",
+    "explanation": "`copyWithin(0, 3, 4)` copies `\"d\"` to index 0. `fill(4, 1, 2)` only changes index 1. `fill` also fills empty slots."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 2,
+    "title": "findIndex and includes",
+    "language": "javascript",
+    "code": "const nums = [5, 12, 8, 130, 44];\nconsole.log(nums.findIndex((n) => n > 13));\nconsole.log(nums.findIndex((n) => n > 500));\n\nconsole.log([1, 2, NaN].includes(NaN));\nconsole.log([1, 2, NaN].indexOf(NaN));\nconsole.log([\"1\", \"2\"].includes(2));",
+    "output": "3\n-1\ntrue\n-1\nfalse",
+    "explanation": "`includes` finds `NaN`, `indexOf` doesn't. Both compare without type conversion, so `\"2\"` is not `2`."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 3,
+    "title": "flat and flatMap",
+    "language": "javascript",
+    "code": "const nested = [0, 1, [2, [3, [4, 5]]]];\nconsole.log(nested.flat());\nconsole.log(nested.flat(2));\nconsole.log(nested.flat(Infinity));\n\nconst sentences = [\"it's sunny\", \"in Tbilisi\"];\nconsole.log(sentences.flatMap((s) => s.split(\" \")));",
+    "output": "[ 0, 1, 2, [ 3, [ 4, 5 ] ] ]\n[ 0, 1, 2, 3, [ 4, 5 ] ]\n[ 0, 1, 2, 3, 4, 5 ]\n[ \"it's\", 'sunny', 'in', 'Tbilisi' ]",
+    "explanation": "`flat()` removes one level of nesting. `flatMap` splits each sentence into words and flattens the result into one list."
+  },
+  {
+    "question_ID": "es2015-array-methods",
+    "position": 4,
+    "title": "keys, values and entries",
+    "language": "javascript",
+    "code": "const letters = [\"a\", \"b\", \"c\"];\nconsole.log([...letters.keys()]);\nconsole.log([...letters.values()]);\nfor (const [i, letter] of letters.entries()) console.log(i, letter);",
+    "output": "[ 0, 1, 2 ]\n[ 'a', 'b', 'c' ]\n0 a\n1 b\n2 c",
+    "explanation": "They return iterators; spread collects them into arrays and `for...of` loops over them."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 1,
+    "title": "Calling next() by hand",
+    "language": "javascript",
+    "code": "const it = [\"yo\", \"ya\"][Symbol.iterator]();\nconsole.log(it.next());\nconsole.log(it.next());\nconsole.log(it.next());",
+    "output": "{ value: 'yo', done: false }\n{ value: 'ya', done: false }\n{ value: undefined, done: true }",
+    "explanation": "This is what `for...of` does behind the scenes: it calls `next()` until `done` is `true`."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 2,
+    "title": "A custom iterable with a generator",
+    "language": "javascript",
+    "code": "const range = {\n  from: 1,\n  to: 5,\n  *[Symbol.iterator]() {\n    for (let n = this.from; n <= this.to; n++) yield n;\n  }\n};\n\nfor (const n of range) console.log(n);\nconsole.log([...range]);\nconst [first, second] = range;\nconsole.log(first, second);",
+    "output": "1\n2\n3\n4\n5\n[ 1, 2, 3, 4, 5 ]\n1 2",
+    "explanation": "Because `range` follows the iterable protocol, `for...of`, spread and destructuring all work on it."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 3,
+    "title": "An async generator with for await...of",
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function* countdown(from) {\n  for (let n = from; n > 0; n--) {\n    await wait(100);\n    yield n;\n  }\n}\n\n(async () => {\n  for await (const n of countdown(3)) console.log(n);\n  console.log(\"done\");\n})();",
+    "output": "3\n2\n1\ndone",
+    "explanation": "Each value arrives after a delay. `for await...of` waits for each one before running the loop body."
+  },
+  {
+    "question_ID": "iterators-sync-async",
+    "position": 4,
+    "title": "for await...of vs for...of on promises",
+    "language": "javascript",
+    "code": "const promises = [Promise.resolve(1), Promise.resolve(2)];\n\n(async () => {\n  for (const p of promises) console.log(\"for...of:\", p);\n  for await (const v of promises) console.log(\"for await:\", v);\n\n  const asyncOnly = { async *[Symbol.asyncIterator]() { yield 1; } };\n  try {\n    [...asyncOnly];\n  } catch (e) {\n    console.log(e.name + \": \" + e.message);\n  }\n})();",
+    "output": "for...of: Promise { 1 }\nfor...of: Promise { 2 }\nfor await: 1\nfor await: 2\nTypeError: asyncOnly is not iterable",
+    "explanation": "`for await` resolves each promise; `for...of` gives the promises themselves. Spread can't read an async-only iterable."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 1,
+    "title": "shift renumbers, pop doesn't",
+    "language": "javascript",
+    "code": "const queue = [\"a\", \"b\", \"c\", \"d\"];\nqueue.pop();\nconsole.log(queue, queue.indexOf(\"b\"));   // b keeps index 1\n\nqueue.shift();\nconsole.log(queue, queue.indexOf(\"b\"));   // b moved to index 0",
+    "output": "[ 'a', 'b', 'c' ] 1\n[ 'b', 'c' ] 0",
+    "explanation": "After `pop` the other elements keep their positions. After `shift` every element moved down by one, which is the work that makes `shift` slow on big arrays."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 2,
+    "title": "delete leaves a hole, splice moves elements",
+    "language": "javascript",
+    "code": "const a = [1, 2, 3, 4];\ndelete a[1];\nconsole.log(a, a.length);\n\nconst b = [1, 2, 3, 4];\nb.splice(1, 1);\nconsole.log(b, b.length);",
+    "output": "[ 1, <1 empty item>, 3, 4 ] 4\n[ 1, 3, 4 ] 3",
+    "explanation": "`delete` is cheap but makes the array sparse. `splice` moves the following elements and shortens the array."
+  },
+  {
+    "question_ID": "array-performance",
+    "position": 3,
+    "title": "push with spread hits the argument limit",
+    "language": "javascript",
+    "code": "const big = new Array(10_000_000).fill(0);\n\ntry {\n  [].push(...big);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\n\nconst joined = [1, 2].concat(big);\nconsole.log(joined.length);",
+    "output": "RangeError: Maximum call stack size exceeded\n10000002",
+    "explanation": "Spreading ten million elements into one call is too many arguments. `concat` has no such limit."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 1,
+    "title": "Same question, different structures",
+    "language": "javascript",
+    "code": "const users = [\n  { id: \"u1\", name: \"Ana\" },\n  { id: \"u2\", name: \"Ben\" },\n  { id: \"u3\", name: \"Cleo\" }\n];\n\n// array: searches element by element\nconsole.log(users.find((u) => u.id === \"u3\").name);\n\n// Map index built once: direct lookup by key\nconst byId = new Map(users.map((u) => [u.id, u]));\nconsole.log(byId.get(\"u3\").name, byId.has(\"u9\"));",
+    "output": "Cleo\nCleo false",
+    "explanation": "`find` walks the array until it reaches `u3`. The Map is built once and then answers each lookup by key."
+  },
+  {
+    "question_ID": "hash-vs-array",
+    "position": 2,
+    "title": "Membership: Set instead of includes",
+    "language": "javascript",
+    "code": "const banned = [\"spam\", \"scam\", \"phish\"];\nconst bannedSet = new Set(banned);\n\nconst words = [\"hello\", \"scam\", \"world\"];\nconsole.log(words.filter((w) => banned.includes(w)));   // scans banned per word\nconsole.log(words.filter((w) => bannedSet.has(w)));     // lookup per word\n\nbannedSet.delete(\"scam\");\nconsole.log(bannedSet.has(\"scam\"), bannedSet.size);",
+    "output": "[ 'scam' ]\n[ 'scam' ]\nfalse 2",
+    "explanation": "Both give the same result, but `has` doesn't scan the list for every word, which matters when the lists are large."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 1,
+    "title": "Fixed types and conversion",
+    "language": "javascript",
+    "code": "const i8 = new Int8Array(3);\ni8[0] = 100;\ni8[1] = 200;   // too big: wraps around\ni8[2] = 3.9;   // decimals dropped\nconsole.log(i8);\n\nconst clamped = new Uint8ClampedArray([300, -5, 42]);\nconsole.log(clamped);",
+    "output": "Int8Array(3) [ 100, -56, 3 ]\nUint8ClampedArray(3) [ 255, 0, 42 ]",
+    "explanation": "`200` doesn't fit in -128..127 and wraps to `-56`. The clamped array cuts values to 0..255 instead."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 2,
+    "title": "Array methods and their limits",
+    "language": "javascript",
+    "code": "const f64 = new Float64Array([1.5, 2.5, 3.5]);\nconsole.log(f64.map((x) => x * 2));\nconsole.log(f64.length, f64.BYTES_PER_ELEMENT, f64.byteLength);\nconsole.log(Array.isArray(f64), typeof f64.push);\n\nf64[10] = 1;      // out of bounds: ignored\nconsole.log(f64.length, f64[10]);\nconsole.log(Array.from(f64));",
+    "output": "Float64Array(3) [ 3, 5, 7 ]\n3 8 24\nfalse undefined\n3 undefined\n[ 1.5, 2.5, 3.5 ]",
+    "explanation": "`map` returns a new `Float64Array`. There is no `push`, writes past the end are ignored, and `Array.from` gives a normal array."
+  },
+  {
+    "question_ID": "typed-arrays",
+    "position": 3,
+    "title": "BigInt64Array holds bigints",
+    "language": "javascript",
+    "code": "const big = new BigInt64Array(2);\nbig[0] = 2n ** 62n;\nconsole.log(big[0], typeof big[0]);\ntry {\n  big[1] = 5;\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "4611686018427387904n bigint\nTypeError: Cannot convert 5 to a BigInt",
+    "explanation": "BigInt typed arrays only accept `bigint` values; assigning a number throws a `TypeError`."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 1,
+    "title": "Map with object keys",
+    "language": "javascript",
+    "code": "const john = { name: \"John\" };\nconst ben = { name: \"Ben\" };\n\nconst visits = new Map();\nvisits.set(john, 123).set(ben, 234);\nconsole.log(visits.get(john), visits.size);\n\nconst asObject = {};\nasObject[john] = 123;\nasObject[ben] = 234;\nconsole.log(Object.keys(asObject), asObject[john]);",
+    "output": "123 2\n[ '[object Object]' ] 234",
+    "explanation": "A Map keeps each object as its own key. A plain object turns both into the string `\"[object Object]\"`, so the second value overwrites the first."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 2,
+    "title": "Pitfall: brackets don't use the Map",
+    "language": "javascript",
+    "code": "const wrongMap = new Map();\nwrongMap[\"bla\"] = \"blaa\";\nconsole.log(wrongMap.has(\"bla\"), wrongMap.size);\n\nconst map = new Map([[\"bla\", \"blaa\"]]);\nconsole.log(map.has(\"bla\"), map.get(\"bla\"), map.size);",
+    "output": "false 0\ntrue blaa 1",
+    "explanation": "`wrongMap[\"bla\"]` creates a normal object property, not a Map entry. Always use `set` and `get`."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 3,
+    "title": "Set: duplicates and set operations",
+    "language": "javascript",
+    "code": "const numbers = [2, 13, 4, 4, 2, 13, 5, NaN, NaN];\nconsole.log([...new Set(numbers)]);\n\nconst a = new Set([1, 2, 3, 4]);\nconst b = new Set([3, 4, 5]);\nconsole.log(a.has(3), a.size);\nconsole.log(a.union(b), a.intersection(b), a.difference(b));",
+    "output": "[ 2, 13, 4, 5, NaN ]\ntrue 4\nSet(5) { 1, 2, 3, 4, 5 } Set(2) { 3, 4 } Set(2) { 1, 2 }",
+    "explanation": "The Set keeps each value once, `NaN` included. The composition methods return new Sets."
+  },
+  {
+    "question_ID": "keyed-collections",
+    "position": 4,
+    "title": "WeakMap for metadata, WeakSet for visited objects",
+    "language": "javascript",
+    "code": "const clicks = new WeakMap();\nconst button = { id: \"save\" };\nclicks.set(button, (clicks.get(button) ?? 0) + 1);\nclicks.set(button, (clicks.get(button) ?? 0) + 1);\nconsole.log(clicks.get(button), Object.keys(button));\n\nconst seen = new WeakSet();\nconst node = { name: \"root\" };\nnode.self = node;  // circular reference\nfunction walk(obj) {\n  if (seen.has(obj)) return console.log(\"already seen\", obj.name);\n  seen.add(obj);\n  for (const value of Object.values(obj)) if (typeof value === \"object\") walk(value);\n}\nwalk(node);\n\ntry {\n  clicks.set(\"text\", 1);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "2 [ 'id' ]\nalready seen root\nTypeError",
+    "explanation": "The click count lives outside the object, so `button` gets no extra property. The WeakSet stops the walk at the circular reference. Primitive keys throw."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 1,
+    "title": "Arrays hold references to objects",
+    "language": "javascript",
+    "code": "const user = { name: \"Ana\" };\nconst list = [user, user];\nconst copy = list.concat();   // new array, same objects\n\nuser.name = \"Ben\";\nconsole.log(list[1].name, copy[0].name);\nconsole.log(list === copy, list[0] === copy[0]);",
+    "output": "Ben Ben\nfalse true",
+    "explanation": "`concat` allocated a new array, but its elements are references to the same object, so no object memory was copied."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 2,
+    "title": "Explicit memory with ArrayBuffer",
+    "language": "javascript",
+    "code": "const buffer = new ArrayBuffer(8, { maxByteLength: 16 });\nconsole.log(buffer.byteLength, new Uint8Array(buffer));  // zero-filled\n\nbuffer.resize(12);\nconsole.log(buffer.byteLength, buffer.maxByteLength);",
+    "output": "8 Uint8Array(8) [\n  0, 0, 0, 0,\n  0, 0, 0, 0\n]\n12 16",
+    "explanation": "The buffer's bytes are allocated and set to 0 up front. It can only grow up to the `maxByteLength` chosen at creation."
+  },
+  {
+    "question_ID": "array-memory-allocation",
+    "position": 3,
+    "title": "A reachable array stays, an unreachable one can be freed",
+    "language": "javascript",
+    "code": "let cache = [new Array(1000).fill(\"data\")];\nconst ref = cache[0];      // a second reference\ncache = null;               // the outer array is now unreachable\nconsole.log(ref.length);    // the inner array is still reachable through ref",
+    "output": "1000",
+    "explanation": "The garbage collector frees only what can't be reached anymore. The outer array can be freed; the inner one can't, because `ref` still points to it."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 1,
+    "title": "Dense vs. holey arrays",
+    "language": "javascript",
+    "code": "const holey = [];\nholey[0] = 1;\nholey[5] = 2;              // creates holes\nconsole.log(holey);\n\nconst reverse = [];\nfor (let i = 3; i >= 0; i--) reverse[i] = i;   // filled in reverse\n\nconst dense = Array.from({ length: 4 }, (v, i) => i);\nconsole.log(dense);",
+    "output": "[ 1, <4 empty items>, 2 ]\n[ 0, 1, 2, 3 ]",
+    "explanation": "`holey` has empty slots. `reverse` ends up with the same values as `dense`, but it was filled from the end, which javascript.info lists as a misuse. `Array.from` creates a dense array in order."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 2,
+    "title": "Fewer intermediate arrays",
+    "language": "javascript",
+    "code": "const orders = [5, -1, 12, 0, 7];\n\nconst twoPasses = orders.filter((n) => n > 0).map((n) => n * 100);\nconst onePass = orders.flatMap((n) => (n > 0 ? [n * 100] : []));\nconsole.log(twoPasses, onePass);\n\nconst squares = Array.from({ length: 5 }, (v, i) => i * i);  // no extra array\nconsole.log(squares);",
+    "output": "[ 500, 1200, 700 ] [ 500, 1200, 700 ]\n[ 0, 1, 4, 9, 16 ]",
+    "explanation": "`filter` + `map` builds an intermediate array; `flatMap` does it in one pass. `Array.from` with a map function fills the result directly."
+  },
+  {
+    "question_ID": "array-optimisation",
+    "position": 3,
+    "title": "Typed array views without copying",
+    "language": "javascript",
+    "code": "const samples = new Float32Array([0.1, 0.5, 0.9, 0.4]);\nconst firstHalf = samples.subarray(0, 2);   // a view, not a copy\nfirstHalf[0] = 1;\nconsole.log(samples[0]);\n\nconst target = new Float32Array(6);\ntarget.set(samples, 2);                     // bulk copy at offset 2\nconsole.log(target);",
+    "output": "1\nFloat32Array(6) [\n  0,\n  0,\n  1,\n  0.5,\n  0.8999999761581421,\n  0.4000000059604645\n]",
+    "explanation": "`subarray` shares memory with `samples`, so the change is visible there. `set` copies all values in one operation. `0.9` prints as `0.8999999761581421` because a `Float32Array` stores the nearest 32-bit float."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 1,
+    "title": "Two views on one buffer",
+    "language": "javascript",
+    "code": "const buffer = new ArrayBuffer(8);\nconst int32 = new Int32Array(buffer);\nconst int16 = new Int16Array(buffer);\n\nint32[0] = 2;\nint32[1] = 4;\nconsole.log(int16);        // the same bytes, read as 16-bit values\n\nint16[0] = 32;\nconsole.log(int32[0]);\nconsole.log(buffer.byteLength, ArrayBuffer.isView(int16));",
+    "output": "Int16Array(4) [ 2, 0, 4, 0 ]\n32\n8 true",
+    "explanation": "Both views read the same 8 bytes. The `Int16Array` output shows the little-endian order of this machine, and a write through `int16` changes `int32` too."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 2,
+    "title": "DataView and byte order",
+    "language": "javascript",
+    "code": "const view = new DataView(new ArrayBuffer(4));\nview.setUint16(0, 258);          // big-endian by default\nview.setUint16(2, 258, true);    // little-endian\n\nconst bytes = new Uint8Array(view.buffer);\nconsole.log(bytes);\nconsole.log(view.getUint16(0), view.getUint16(2, true));",
+    "output": "Uint8Array(4) [ 1, 2, 2, 1 ]\n258 258",
+    "explanation": "258 is `0x0102`. Big-endian stores the bytes `1, 2`, little-endian `2, 1`. Reading with the same byte order gives 258 back."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 3,
+    "title": "Fields of a binary record",
+    "language": "javascript",
+    "code": "const record = new ArrayBuffer(12);\nconst id = new Uint32Array(record, 0, 1);      // bytes 0-3\nconst flags = new Uint8Array(record, 4, 4);    // bytes 4-7\nconst amount = new Float32Array(record, 8, 1); // bytes 8-11\n\nid[0] = 42;\nflags.set([1, 0, 1, 1]);\namount[0] = 9.5;\nconsole.log(id[0], flags, amount[0]);\n\ntry {\n  new Int32Array(record, 1);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "42 Uint8Array(4) [ 1, 0, 1, 1 ] 9.5\nRangeError",
+    "explanation": "Each view covers one field of the same 12 bytes. An `Int32Array` can't start at byte 1, because the offset must be a multiple of 4."
+  },
+  {
+    "question_ID": "buffers-and-views",
+    "position": 4,
+    "title": "Resize and transfer",
+    "language": "javascript",
+    "code": "const buffer = new ArrayBuffer(8, { maxByteLength: 16 });\nconst tracking = new Float32Array(buffer);    // no length: tracks the buffer\nconsole.log(tracking.length);\nbuffer.resize(16);\nconsole.log(tracking.length);\n\nconst moved = buffer.transfer();\nconsole.log(buffer.detached, buffer.byteLength, moved.byteLength);",
+    "output": "2\n4\ntrue 0 16",
+    "explanation": "The length-tracking view grows with the buffer. After `transfer()` the old buffer is detached and empty; the bytes now belong to `moved`."
   }
 ]
