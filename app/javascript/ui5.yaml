@@ -10,6 +10,7 @@ framework:
     - name: sap.f
     - name: sap.ui.core
     - name: sap.fe.templates
+    - name: sap.ui.codeeditor
     - name: themelib_sap_horizon
 builder:
   customTasks:

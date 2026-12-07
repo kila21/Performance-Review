@@ -7,8 +7,14 @@ using {sap.common.CodeList} from '@sap/cds/common';
  * A code list (code + name + descr) so Fiori elements shows the name and a dropdown filter.
  */
 entity Levels : CodeList {
-  key code        : String(10); // 'basic'
-      criticality : Integer; // UI color: 3 green, 2 orange, 1 red
+  key code        : String(10);
+      criticality : Integer;
+}
+
+/** Kinds of tips shown as colored callouts on the question page. */
+entity TipKinds : CodeList {
+  key code        : String(20);
+      criticality : Integer;
 }
 
 /** A row of the skill matrix, e.g. Syntax, Arrays, Functions. */
@@ -22,31 +28,54 @@ entity Topics {
 
 /** What the list page shows: short, no answer text. */
 entity Questions {
-  key ID        : String(100); // 'comments-syntax'
+  key ID        : String(100);
       topic     : Association to Topics;
-      level     : Association to Levels; // foreign key level_code
-      title     : String(255); // the question itself
+      level     : Association to Levels;
+      title     : String(255);
       answer    : Composition of one Answers
                     on answer.question = $self;
+      keyPoints : Composition of many KeyPoints
+                    on keyPoints.question = $self;
       examples  : Composition of many Examples
                     on examples.question = $self;
+      tips      : Composition of many Tips
+                    on tips.question = $self;
       sources   : Composition of many Sources
                     on sources.question = $self;
 }
 
-/** The long answer, loaded only on the detail page. */
+/**
+ * The long answer, loaded only on the detail page.
+ * description: plain text; a blank line starts a new paragraph, `backticks` mark inline code.
+ */
 entity Answers {
   key question    : Association to Questions;
+      summary     : String(500);
       description : LargeString;
-      keyPoints   : many String(1000);
+}
+
+entity KeyPoints {
+  key question : Association to Questions;
+  key position : Integer;
+      text     : String(1000);
 }
 
 entity Examples {
   key question : Association to Questions;
   key position : Integer;
-      title    : String(255);
-      language : String(20); // CodeEditor mode, e.g. 'javascript'
-      code     : LargeString;
+      title       : String(255);
+      language    : String(20);
+      code        : LargeString;
+      output      : LargeString;
+      explanation : LargeString;
+}
+
+/** Best practices, pitfalls and notes. */
+entity Tips {
+  key question : Association to Questions;
+  key position : Integer;
+      kind     : Association to TipKinds;
+      text     : String(1000);
 }
 
 entity Sources {

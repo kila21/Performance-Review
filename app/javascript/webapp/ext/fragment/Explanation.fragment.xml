@@ -1,0 +1,28 @@
+<!--
+  Object Page custom section "Explanation": the answer text and the key points.
+  Bound to the question; texts are plain text, formatted by ext/formatter.ts.
+-->
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  core:require="{ fmt: 'javascript/ext/formatter' }">
+  <VBox class="jsSection">
+    <!-- The answer text, or the "No answer yet" text when the question has no answer.
+         No visible toggle: one binding decides what is shown, so it can't get out of sync. -->
+    <FormattedText
+      class="jsProse"
+      htmlText="{ parts: [{ path: 'answer/description' }, { path: 'i18n>noAnswerYet' }], formatter: 'fmt.answerHtml' }" />
+    <Title
+      text="{ parts: [{ path: 'answer/description' }, { path: 'i18n>keyPoints' }], formatter: 'fmt.textIf' }"
+      level="H4"
+      class="sapUiSmallMarginTop sapUiTinyMarginBottom" />
+    <VBox
+      class="jsKeyPoints"
+      items="{ path: 'keyPoints', sorter: { path: 'position' }, templateShareable: false }">
+      <HBox class="jsKeyPoint" alignItems="Start">
+        <core:Icon src="sap-icon://accept" class="jsKeyPointIcon" />
+        <FormattedText htmlText="{ path: 'text', formatter: 'fmt.inline' }" />
+      </HBox>
+    </VBox>
+  </VBox>
+</core:FragmentDefinition>

@@ -52,7 +52,7 @@ annotate service.Questions with @(
     TypeName      : '{i18n>Question}',
     TypeNamePlural: '{i18n>Questions}',
     Title         : {Value: title},
-    Description   : {Value: topic.title}
+    Description   : {Value: answer.summary}
   },
 
   UI.DataPoint #Level   : {
@@ -80,31 +80,15 @@ annotate service.Questions with @(
     }
   ],
 
-  UI.FieldGroup #Answer : {Data: [{
-    Value: answer.description,
-    Label: '{i18n>Answer}'
-  }]},
-
-  UI.Facets             : [
-    {
-      $Type : 'UI.ReferenceFacet',
-      ID    : 'AnswerSection',
-      Label : '{i18n>Answer}',
-      Target: '@UI.FieldGroup#Answer'
-    },
-    {
-      $Type : 'UI.ReferenceFacet',
-      ID    : 'ExamplesSection',
-      Label : '{i18n>Examples}',
-      Target: 'examples/@UI.LineItem'
-    },
-    {
-      $Type : 'UI.ReferenceFacet',
-      ID    : 'SourcesSection',
-      Label : '{i18n>Sources}',
-      Target: 'sources/@UI.LineItem'
-    }
-  ]
+  // Explanation, Examples and Best practices & pitfalls are custom sections
+  // (webapp/ext/fragment, placed before SourcesSection in manifest.json): annotations
+  // can't render paragraphs with inline code, highlighted code or colored callouts.
+  UI.Facets             : [{
+    $Type : 'UI.ReferenceFacet',
+    ID    : 'SourcesSection',
+    Label : '{i18n>Sources}',
+    Target: 'sources/@UI.LineItem'
+  }]
 );
 
 annotate service.Questions with {
@@ -170,35 +154,36 @@ annotate service.Levels with {
 };
 
 // ---------------------------------------------------------------------------
-// Answer, examples, sources (Object Page sections)
+// Answer parts (shown by the custom sections) and sources (annotation section)
 // ---------------------------------------------------------------------------
 annotate service.Answers with {
+  summary     @title: '{i18n>ShortAnswer}';
   description @(
     title           : '{i18n>Answer}',
     UI.MultiLineText: true
   );
 };
 
-annotate service.Examples with @(UI.LineItem: [
-  {
-    Value: title,
-    Label: '{i18n>Title}'
-  },
-  {
-    Value: language,
-    Label: '{i18n>Language}'
-  },
-  {
-    Value: code,
-    Label: '{i18n>Code}'
-  }
-]) {
-  code @UI.MultiLineText;
+annotate service.Tips with {
+  kind @(
+    title                 : '{i18n>TipKind}',
+    Common.Text           : kind.name,
+    Common.TextArrangement: #TextOnly
+  );
+};
+
+annotate service.TipKinds with {
+  code @(
+    title                 : '{i18n>TipKind}',
+    Common.Text           : name,
+    Common.TextArrangement: #TextOnly
+  );
 };
 
 annotate service.Sources with @(UI.LineItem: [{
   $Type: 'UI.DataFieldWithUrl',
   Value: title,
   Url  : url,
-  Label: '{i18n>Source}'
+  Label: '{i18n>Source}',
+  ![@HTML5.CssDefaults]: {width: 'auto'}
 }]);

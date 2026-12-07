@@ -1,0 +1,272 @@
+[
+  {
+    "question_ID": "comments-syntax",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Block comments can't be nested: in `/* a /* b */ c */` the comment ends at the first `*/`, and `c */` is left over as code."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "JSDoc only reads comments that start with exactly two stars. `/*` and `/***` comments are ignored."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 3,
+    "kind_code": "note",
+    "text": "A regex literal can't start with `//`, because that is a line comment. An empty regex is written `/(?:)/`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "To check for null, use `value === null`. `typeof value === \"object\"` is also true for `null`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Write Boolean values as `true` and `false`. Don't create Boolean objects with `new Boolean()`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`null` is a keyword, so it can't be reassigned. `undefined` is a global variable."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `_` separators for long numbers, for example `1_000_000` or `0xFF_FF_FF`."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`1n + 1` throws a `TypeError`. Convert first: `1n + BigInt(1)` or `Number(1n) + 1`."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't start a number with `0` to mean octal. Use the `0o` prefix."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 4,
+    "kind_code": "note",
+    "text": "BigInt division truncates toward zero: `5n / 2n` is `2n`."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use trailing commas in multi-line object and array literals. New lines can be added without touching the previous line."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't start a statement with an object literal: `{` there is read as a block. Wrap it in parentheses, for example `({ a: 1 })`."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Spread doesn't trigger setters, but `Object.assign()` does."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 4,
+    "kind_code": "pitfall",
+    "text": "Avoid holes like `[1, , 3]`: the extra comma is easy to miss. Write `undefined` explicitly if you mean an empty value."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`\\x` needs exactly 2 hex digits and `\\u` exactly 4. For emoji and other characters above U+FFFF, use `\\u{...}`."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "An unknown escape such as `\"\\z\"` just gives `z`. This is deprecated, so don't rely on it."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Use backticks when you need placeholders or line breaks. See the template literals question."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Prefer `${}` over `+` concatenation when you mix text and values. It is easier to read, and line breaks are kept."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 2,
+    "kind_code": "note",
+    "text": "`${}` converts a value directly to a string, while `+` first converts its operands to primitives. For objects with a custom `valueOf()` the results can differ."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "In a tagged template, an invalid escape such as `\\unicode` doesn't throw. The cooked text is `undefined`, and only `strings.raw` keeps it."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use a literal for fixed patterns and `new RegExp()` only when the pattern is built at runtime."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Always escape user input before putting it in a pattern. `RegExp.escape()` (ES2025) does this; it is Baseline 2025, so check your target environments."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "A regex with `g` or `y` remembers `lastIndex`. Reusing it with `test()` or `exec()` continues from there, so the same call can return a different result."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 4,
+    "kind_code": "pitfall",
+    "text": "Using `u` and `v` together is a `SyntaxError`."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`for...in` on an array gives the indexes as strings (\"0\", \"1\") and also inherited enumerable properties. Use `for...of` for arrays."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `const` in `for...of` and `for...in` when the loop variable isn't reassigned in the body."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`do...while` ends with a semicolon: `do { ... } while (condition);`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "For arrays, use `for...of`, a `for` loop with an index, or `forEach()`, not `for...in`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "For objects, prefer `Object.keys()`, `Object.values()` or `Object.entries()`. They only return own enumerable properties."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "A `while` loop whose condition never becomes false runs forever. Make sure the body changes the condition."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Always use a block for `if`, `else` and loop bodies, even for one line, especially with nested `if` statements."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A stray semicolon after `if (condition);` is an empty statement. The next line then always runs."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`var` ignores blocks. Use `let` and `const` so variables stay inside the block."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Always use braces with `if` and `else`, especially when `if` statements are nested."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A forgotten `break` makes `switch` fall through into the next case. If you mean it, add a comment."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't write an assignment as a condition, like `if (x = 5)`. It is almost always a typo for `===`."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`for...in` also returns inherited enumerable properties. Use `Object.keys()` or filter with `Object.hasOwn()`."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 2,
+    "kind_code": "note",
+    "text": "With `Object.defineProperty()`, every flag you leave out is `false`. Set `enumerable: true` explicitly if the property should be listed."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "To copy every own property, including non-enumerable ones and Symbols, use `Reflect.ownKeys()` or `Object.getOwnPropertyDescriptors()`, not spread."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use a generator method `*[Symbol.iterator]()` instead of writing `next()` by hand."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Plain objects are not iterable. Iterate over `Object.entries(obj)` instead."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Iterator helpers are ES2025. Check that your browsers or Node.js version support them (Node.js 22 does)."
+  },
+  {
+    "question_ID": "labels",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Labels are rarely needed. Moving nested loops into a function and using `return` is often easier to read."
+  },
+  {
+    "question_ID": "labels",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`continue label` on a labeled block (not a loop) is a `SyntaxError`."
+  },
+  {
+    "question_ID": "labels",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't label function declarations: it is deprecated, and a `SyntaxError` in strict mode."
+  }
+]

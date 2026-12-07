@@ -1,0 +1,20 @@
+[
+  {
+    "code": "best-practice",
+    "name": "Best practice",
+    "descr": "Recommended way to do it",
+    "criticality": 3
+  },
+  {
+    "code": "pitfall",
+    "name": "Pitfall",
+    "descr": "Common mistake to avoid",
+    "criticality": 2
+  },
+  {
+    "code": "note",
+    "name": "Note",
+    "descr": "Useful background",
+    "criticality": 5
+  }
+]

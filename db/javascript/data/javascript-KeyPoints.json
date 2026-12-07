@@ -1,0 +1,327 @@
+[
+  {
+    "question_ID": "comments-syntax",
+    "position": 1,
+    "text": "`//` comments out the rest of the line."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 2,
+    "text": "`/* ... */` can span lines and can't be nested."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 3,
+    "text": "`#!` (hashbang) is only allowed as the very first characters of a script or module."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 4,
+    "text": "JSDoc comments start with exactly `/**` and go right before the code they document."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 5,
+    "text": "JSDoc tags: `@param {type} name - description`, `@param {type} [name]` for optional, `@returns {type} description`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 1,
+    "text": "`null`: intentional absence of an object value. `undefined`: no value was set."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 2,
+    "text": "`typeof null` is `\"object\"`, a historical bug."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 3,
+    "text": "`null == undefined` is `true`; `null === undefined` is `false`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 4,
+    "text": "`JSON.stringify` keeps `null`, but drops properties that are `undefined`."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 5,
+    "text": "Use the primitives `true` and `false`, not `new Boolean()`."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 1,
+    "text": "Decimal: `42`, `3.14`, `1e3` (exponent)."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 2,
+    "text": "Prefixes: `0b` binary, `0o` octal, `0x` hexadecimal."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 3,
+    "text": "BigInt: `123n`; don't mix it with Number in arithmetic."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 4,
+    "text": "Numeric separators `_` only make the literal easier to read; they don't change the value."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 5,
+    "text": "Legacy octal `0755` is a syntax error in strict mode. Use `0o755`."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 1,
+    "text": "Shorthand property `{ name }`, shorthand method `greet() {}`, computed key `[key]: value`."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 2,
+    "text": "Spread `...obj` copies own enumerable properties; the later key wins."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 3,
+    "text": "`__proto__: value` in a literal sets the prototype."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 4,
+    "text": "`[1, , 3]` has a hole; `[1, 2, 3,]` has length 3 (one trailing comma is ignored)."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 5,
+    "text": "Trailing commas are fine in JavaScript but not in JSON."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 1,
+    "text": "`'single'` and `\"double\"` quotes are identical; backticks make a template literal."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 2,
+    "text": "Common escapes: `\\n`, `\\t`, `\\\\`, `\\'`, `\\\"`."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 3,
+    "text": "`\\xA9` = 2 hex digits, `\\u00A9` = 4 hex digits, `\\u{1F600}` = any code point."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 4,
+    "text": "Emoji above U+FFFF have a `length` of 2 (UTF-16)."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 1,
+    "text": "`${expression}` inserts any expression, not just variables."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 2,
+    "text": "Line breaks inside the backticks are kept."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 3,
+    "text": "A tag function gets `(strings, ...values)`; `strings.length` is `values.length + 1`."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 4,
+    "text": "`strings.raw` and `String.raw` give the text without processing escapes."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 1,
+    "text": "Syntax: `/pattern/flags`, for example `/ab+c/gi`."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 2,
+    "text": "Literal for fixed patterns; `new RegExp(string, flags)` for dynamic ones."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 3,
+    "text": "Flags: `d g i m s u v y`; `u` and `v` can't be combined."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 4,
+    "text": "Escape special characters with `\\`; escape user input before putting it in a pattern."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 1,
+    "text": "`for (init; condition; afterthought)`: counting loop."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 2,
+    "text": "`for...of`: values of an iterable. `for...in`: property names (strings)."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 3,
+    "text": "`for await...of`: async iterables; only where `await` is allowed."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 4,
+    "text": "`while` checks first; `do...while` runs at least once."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 5,
+    "text": "`break` exits the loop; `continue` skips to the next iteration."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 1,
+    "text": "Values of an array or iterable: `for...of`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 2,
+    "text": "Index or a custom step: `for`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 3,
+    "text": "Object properties: `Object.keys()` / `Object.entries()` + `for...of`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 4,
+    "text": "Unknown number of runs: `while`; at least one run: `do...while`."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 5,
+    "text": "Async data: `for await...of`."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 1,
+    "text": "`{ ... }` groups zero or more statements."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 2,
+    "text": "`let`, `const` and `class` are block-scoped; `var` is not."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 3,
+    "text": "Always use blocks for the bodies of `if` and loops."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 4,
+    "text": "The empty statement `;` is the opposite: no statement at all."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 1,
+    "text": "`if / else if / else`: the first truthy branch runs."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 2,
+    "text": "Falsy: `false`, `undefined`, `null`, `0`, `-0`, `0n`, `NaN`, `\"\"`."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 3,
+    "text": "`switch` uses strict equality: `\"1\"` doesn't match `case 1`."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 4,
+    "text": "Without `break`, execution falls through into the next case."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 5,
+    "text": "Use `{ }` around a case body that declares `let` or `const`."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 1,
+    "text": "Assignment and object literals create enumerable properties."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 2,
+    "text": "`Object.defineProperty()` defaults: `enumerable`, `writable` and `configurable` are all `false`."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 3,
+    "text": "`Object.keys`, `Object.entries`, `Object.assign` and spread: own + enumerable only."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 4,
+    "text": "`for...in`: own + inherited, enumerable, string keys."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 5,
+    "text": "`Reflect.ownKeys`: every own key, including Symbols and non-enumerable keys."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 1,
+    "text": "Iterable: has `[Symbol.iterator]()`, which returns an iterator."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 2,
+    "text": "Iterator: has `next()`, which returns `{ value, done }`."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 3,
+    "text": "Optional `return()` is called when a loop exits early."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 4,
+    "text": "A generator method is the shortest way to make an object iterable."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 5,
+    "text": "Iterator helpers (ES2025): `map`, `filter`, `take`, `drop`, `toArray`, ..."
+  },
+  {
+    "question_ID": "labels",
+    "position": 1,
+    "text": "Syntax: `label: statement`."
+  },
+  {
+    "question_ID": "labels",
+    "position": 2,
+    "text": "`break label` exits the labeled loop or block."
+  },
+  {
+    "question_ID": "labels",
+    "position": 3,
+    "text": "`continue label` only works on a labeled loop."
+  },
+  {
+    "question_ID": "labels",
+    "position": 4,
+    "text": "Labels can't be used across function boundaries."
+  }
+]

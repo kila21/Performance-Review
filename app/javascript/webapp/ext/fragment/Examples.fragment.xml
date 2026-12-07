@@ -1,0 +1,36 @@
+<!--
+  Object Page custom section "Examples": each example as highlighted, read-only code
+  (sap.ui.codeeditor), the console output it produces, and a short explanation.
+-->
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:ce="sap.ui.codeeditor"
+  core:require="{ fmt: 'javascript/ext/formatter' }">
+  <VBox
+    class="jsSection"
+    items="{ path: 'examples', sorter: { path: 'position' }, templateShareable: false }">
+    <VBox class="jsExample">
+      <Title
+        text="{ parts: ['position', 'title'], formatter: 'fmt.exampleTitle' }"
+        level="H4"
+        class="sapUiTinyMarginBottom" />
+      <ce:CodeEditor
+        value="{code}"
+        type="{ path: 'language', formatter: 'fmt.codeType' }"
+        editable="false"
+        lineNumbers="true"
+        height="auto"
+        maxLines="40"
+        width="100%" />
+      <VBox class="jsOutput" visible="{ path: 'output', formatter: 'fmt.hasText' }">
+        <Label text="{i18n>output}" class="jsOutputLabel" />
+        <Text text="{output}" renderWhitespace="true" class="jsOutputText" />
+      </VBox>
+      <FormattedText
+        class="jsExplanation"
+        htmlText="{ path: 'explanation', formatter: 'fmt.inline' }"
+        visible="{ path: 'explanation', formatter: 'fmt.hasText' }" />
+    </VBox>
+  </VBox>
+</core:FragmentDefinition>

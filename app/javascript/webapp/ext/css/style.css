@@ -1,0 +1,64 @@
+/* Styles for the custom Object Page sections (ext/fragment). Uses UI5 theme parameters
+   (CSS variables) so it follows light and dark themes. */
+
+.jsSection {
+  max-width: 60rem;
+}
+
+/* Answer text */
+.jsProse p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+.jsProse p:first-child {
+  font-size: 1.0625rem;
+}
+
+/* Inline code in answer texts, key points, explanations and tips */
+.jsProse code,
+.jsKeyPoint code,
+.jsExplanation code,
+.sapMMsgStrip code {
+  font-family: var(--sapFontFamilyMonospace, "72Mono", monospace);
+  font-size: 0.875em;
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.25rem;
+  background: var(--sapNeutralBackground, #f5f6f7);
+  color: var(--sapTextColor);
+}
+
+/* Key points */
+.jsKeyPoint {
+  margin-bottom: 0.375rem;
+  line-height: 1.5;
+}
+.jsKeyPointIcon {
+  color: var(--sapPositiveColor);
+  margin: 0.25rem 0.5rem 0 0;
+  flex-shrink: 0;
+}
+
+/* Examples */
+.jsExample {
+  margin-bottom: 2rem;
+}
+.jsOutput {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 0.25rem solid var(--sapPositiveColor);
+  border-radius: 0.25rem;
+  background: var(--sapShell_Background, #eef1f4);
+}
+.jsOutputLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.jsOutputText {
+  font-family: var(--sapFontFamilyMonospace, "72Mono", monospace);
+}
+.jsExplanation {
+  display: block;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}

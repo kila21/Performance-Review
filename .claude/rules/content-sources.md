@@ -4,6 +4,7 @@ The app is interview prep the user must be able to trust, so every answer is bas
 
 ## Allowed sources
 - **All SAP subjects (SAPUI5, BTP, OData and future ones):** help.sap.com, SAP-docs on GitHub, developers.sap.com, cap.cloud.sap, the SAPUI5 SDK (sapui5.hana.ondemand.com / ui5.sap.com), SAP GitHub repos and npm READMEs, SAP-authored blogs on community.sap.com, and the SAP Architecture Center.
+- **JavaScript:** MDN Web Docs (developer.mozilla.org, also its Markdown source on github.com/mdn/content), the ECMAScript spec (tc39.es/ecma262), the TC39 proposals repo (github.com/tc39/proposals, for the ES year of a feature), javascript.info, and jsdoc.app for JSDoc only (user decisions, 2026-12-01). If none of them covers a topic, ask the user before searching anywhere else.
 - **OData only:** the official spec sites odata.org and docs.oasis-open.org are allowed as well (user decision, 2026-11-19).
 - Never cite SAP-internal links (sap.sharepoint.com, wiki.wdf.sap.corp, pages.github.tools.sap) or retired ones (wiki.scn.sap.com), even when a `docs/*.docx` lists them.
 

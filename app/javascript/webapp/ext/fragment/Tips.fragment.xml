@@ -1,0 +1,19 @@
+<!--
+  Object Page custom section "Best practices & pitfalls": one colored MessageStrip per tip
+  (green best practice, orange pitfall, blue note; see TipKinds in db/javascript/schema.cds).
+-->
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  core:require="{ fmt: 'javascript/ext/formatter' }">
+  <VBox
+    class="jsSection"
+    items="{ path: 'tips', sorter: { path: 'position' }, templateShareable: false }">
+    <MessageStrip
+      text="{ path: 'text', formatter: 'fmt.inline' }"
+      type="{ path: 'kind_code', formatter: 'fmt.tipType' }"
+      showIcon="true"
+      enableFormattedText="true"
+      class="sapUiTinyMarginBottom" />
+  </VBox>
+</core:FragmentDefinition>

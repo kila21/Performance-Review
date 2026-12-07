@@ -1,0 +1,470 @@
+[
+  {
+    "question_ID": "comments-syntax",
+    "position": 1,
+    "title": "Line and block comments",
+    "language": "javascript",
+    "code": "// A single-line comment\nconst price = 10; // a comment after code\n\n/*\n  A block comment\n  over several lines\n*/\nconst total = price /* inline */ * 2;\nconsole.log(total);",
+    "output": "20",
+    "explanation": "Everything inside the comments is skipped. The inline `/* inline */` comment sits in the middle of an expression and doesn't change it."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 2,
+    "title": "JSDoc comment with tags",
+    "language": "javascript",
+    "code": "/**\n * Adds two numbers.\n * @param {number} a - The first number.\n * @param {number} b - The second number.\n * @returns {number} Sum of a and b.\n */\nfunction add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));",
+    "output": "5",
+    "explanation": "The comment starts with `/**`, so JSDoc picks it up. Each `@param` has a type in braces, the name, a hyphen and a description."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 3,
+    "title": "Optional parameter with a default (JSDoc)",
+    "language": "javascript",
+    "code": "/**\n * Greets someone.\n * @param {string} [name=Guest] - Who to greet (optional).\n * @returns {string} The greeting.\n */\nfunction greet(name = \"Guest\") {\n  return \"Hello, \" + name;\n}\nconsole.log(greet(), greet(\"Ana\"));",
+    "output": "Hello, Guest Hello, Ana",
+    "explanation": "Square brackets mark an optional parameter in JSDoc, and `=Guest` documents its default value."
+  },
+  {
+    "question_ID": "comments-syntax",
+    "position": 4,
+    "title": "Hashbang at the start of a script",
+    "language": "javascript",
+    "code": "#!/usr/bin/env node\nconsole.log(\"Run me directly: ./script.js\");",
+    "output": "Run me directly: ./script.js",
+    "explanation": "The `#!` line must be the first line of the file, without any space before it. JavaScript treats it as a comment; the shell uses it to find Node.js."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 1,
+    "title": "null vs undefined",
+    "language": "javascript",
+    "code": "let user = null; // no user yet, on purpose\nlet score;       // never assigned\nconsole.log(user, score);\nconsole.log(typeof null, typeof undefined);\nconsole.log(null == undefined, null === undefined);",
+    "output": "null undefined\nobject undefined\ntrue false",
+    "explanation": "`typeof null` gives `\"object\"`. Loose equality treats `null` and `undefined` as equal; strict equality does not."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 2,
+    "title": "Boolean literals vs Boolean objects",
+    "language": "javascript",
+    "code": "const isActive = true;\nconst isAdmin = false;\nconsole.log(typeof isActive, isAdmin);\n\nconst wrapped = new Boolean(false);\nconsole.log(typeof wrapped);\nif (wrapped) {\n  console.log(\"A Boolean object is truthy, even when it wraps false\");\n}",
+    "output": "boolean false\nobject\nA Boolean object is truthy, even when it wraps false",
+    "explanation": "`new Boolean(false)` creates an object, and every object is truthy, so the `if` runs."
+  },
+  {
+    "question_ID": "null-boolean-literals",
+    "position": 3,
+    "title": "null in JSON and arithmetic",
+    "language": "javascript",
+    "code": "console.log(JSON.stringify({ a: null, b: undefined }));\nconsole.log(1 + null, 1 + undefined);",
+    "output": "{\"a\":null}\n1 NaN",
+    "explanation": "`JSON.stringify` keeps `null` but leaves out `b`. In arithmetic `null` becomes `0`, while `undefined` becomes `NaN`."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 1,
+    "title": "The same number in every base",
+    "language": "javascript",
+    "code": "console.log(255, 0b1111_1111, 0o377, 0xff);\nconsole.log(5e1, 1e-3, 1E3);",
+    "output": "255 255 255 255\n50 0.001 1000",
+    "explanation": "All four literals in the first line are the same value, 255. The exponent form is a short way to write large or small numbers."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 2,
+    "title": "Numeric separators",
+    "language": "javascript",
+    "code": "const budget = 1_000_000;\nconst bytes = 0b1010_0001;\nconsole.log(budget, bytes);\n// 100__000 -> SyntaxError (two underscores in a row)\n// 100_     -> SyntaxError (at the end)\n// 0_1      -> SyntaxError (after a leading 0)",
+    "output": "1000000 161",
+    "explanation": "The underscores are only for the reader. The values print without them."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 3,
+    "title": "BigInt literals",
+    "language": "javascript",
+    "code": "const big = 9_007_199_254_740_993n;\nconsole.log(typeof big, big + 1n);\nconsole.log(5n / 2n); // division drops the fraction\n\ntry {\n  big + 1; // BigInt + Number\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconsole.log(big + BigInt(1), Number(10n) + 1);",
+    "output": "bigint 9007199254740994n\n2n\nTypeError: Cannot mix BigInt and other types, use explicit conversions\n9007199254740994n 11",
+    "explanation": "BigInt arithmetic stays exact. Mixing a BigInt with a Number throws a `TypeError`, so convert one side with `BigInt()` or `Number()`."
+  },
+  {
+    "question_ID": "numeric-literals",
+    "position": 4,
+    "title": "Legacy octal in strict mode",
+    "language": "javascript",
+    "code": "\"use strict\";\nconsole.log(0o755);\ntry {\n  eval(\"0755\");\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "493\nSyntaxError",
+    "explanation": "`0o755` is the modern octal literal (493). The old form `0755` throws a `SyntaxError` in strict code."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 1,
+    "title": "Modern object literal features",
+    "language": "javascript",
+    "code": "const name = \"Ana\";\nconst key = \"role\";\nconst base = { team: \"UI\", role: \"dev\" };\n\nconst user = {\n  name,          // shorthand property\n  [key]: \"lead\", // computed key: role\n  ...base,       // spread: copies team and role\n  greet() {      // shorthand method\n    return `Hi, ${this.name}`;\n  },\n};\nconsole.log(user);\nconsole.log(user.greet());",
+    "output": "{ name: 'Ana', role: 'dev', team: 'UI', greet: [Function: greet] }\nHi, Ana",
+    "explanation": "`role` is set twice: first `\"lead\"` from the computed key, then `\"dev\"` from the spread. The later one wins, so the result has `role: \"dev\"`."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 2,
+    "title": "Array literals: holes, trailing commas, spread",
+    "language": "javascript",
+    "code": "const colors = [\"red\", \"green\", \"blue\",]; // trailing comma is ignored\nconst holes = [\"home\", , \"school\"];      // two commas in a row = hole\nconst more = [...colors, \"black\"];\nconsole.log(colors.length, holes.length);\nconsole.log(holes);\nconsole.log(more);",
+    "output": "3 3\n[ 'home', <1 empty item>, 'school' ]\n[ 'red', 'green', 'blue', 'black' ]",
+    "explanation": "`colors` has 3 elements despite the trailing comma. `holes` has length 3 with an empty slot in the middle."
+  },
+  {
+    "question_ID": "object-array-literals",
+    "position": 3,
+    "title": "Prototype setter and JSON",
+    "language": "javascript",
+    "code": "const proto = { hello() { return \"from the prototype\"; } };\nconst obj = { __proto__: proto, own: 1 };\nconsole.log(Object.keys(obj), obj.hello());\n\ntry {\n  JSON.parse('{\"a\": 1,}');\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "[ 'own' ] from the prototype\nSyntaxError",
+    "explanation": "`__proto__` doesn't become an own key; it sets the prototype, so `hello()` is inherited. JSON rejects the trailing comma."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 1,
+    "title": "Quotes",
+    "language": "javascript",
+    "code": "const a = 'single';\nconst b = \"double\";\nconst c = `backtick ${1 + 1}`;\nconst quote = \"It's fine\";\nconst escaped = 'It\\'s fine too';\nconsole.log(a, b, c);\nconsole.log(quote, \"|\", escaped);",
+    "output": "single double backtick 2\nIt's fine | It's fine too",
+    "explanation": "Use the other quote type inside a string to avoid escaping, or escape the quote with a backslash."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 2,
+    "title": "Common escape sequences",
+    "language": "javascript",
+    "code": "console.log(\"Line 1\\nLine 2\\tafter a tab\");\nconsole.log(\"Path: C:\\\\temp\");\nconsole.log(\"She said \\\"hi\\\"\");",
+    "output": "Line 1\nLine 2\tafter a tab\nPath: C:\\temp\nShe said \"hi\"",
+    "explanation": "`\\n` starts a new line, `\\t` inserts a tab, and `\\\\` gives one backslash."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 3,
+    "title": "Hex, Unicode and code point escapes",
+    "language": "javascript",
+    "code": "console.log(\"\\xA9\", \"\\u00A9\", \"\\u{A9}\");\nconsole.log(\"\\u{1F600}\", \"\\u{1F600}\".length);\nconsole.log(\"\\uD83D\\uDE00\" === \"\\u{1F600}\");",
+    "output": "© © ©\n😀 2\ntrue",
+    "explanation": "All three forms in the first line write ©. The emoji needs two UTF-16 code units, so its length is 2. With `\\uHHHH` you would have to write both halves (a surrogate pair)."
+  },
+  {
+    "question_ID": "string-literals",
+    "position": 4,
+    "title": "Long strings over several lines",
+    "language": "javascript",
+    "code": "const long1 = \"This is a long \" +\n  \"string.\";\nconst long2 = \"This is a long \\\nstring.\";\nconsole.log(long1 === long2);",
+    "output": "true",
+    "explanation": "Both ways give the same string. The backslash at the end of the line and the line break are removed."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 1,
+    "title": "Interpolation and multi-line strings",
+    "language": "javascript",
+    "code": "const user = { name: \"Ana\", items: 3 };\nconst msg = `Hi ${user.name}, you have ${user.items} item${user.items === 1 ? \"\" : \"s\"}.`;\nconsole.log(msg);\n\nconst list = `<ul>\n  <li>One</li>\n</ul>`;\nconsole.log(list);",
+    "output": "Hi Ana, you have 3 items.\n<ul>\n  <li>One</li>\n</ul>",
+    "explanation": "Any expression works inside `${}`, including a ternary. The line breaks in the second template are part of the string."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 2,
+    "title": "A tag function",
+    "language": "javascript",
+    "code": "function highlight(strings, ...values) {\n  console.log(strings, values);\n  return strings.reduce(\n    (out, text, i) => out + text + (i < values.length ? `[${values[i]}]` : \"\"),\n    \"\"\n  );\n}\nconst item = \"coffee\";\nconst price = 3.5;\nconsole.log(highlight`One ${item} costs ${price} EUR.`);",
+    "output": "[ 'One ', ' costs ', ' EUR.' ] [ 'coffee', 3.5 ]\nOne [coffee] costs [3.5] EUR.",
+    "explanation": "The tag gets 3 text parts and 2 values, and rebuilds the string with brackets around each value."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 3,
+    "title": "Raw strings with String.raw",
+    "language": "javascript",
+    "code": "console.log(`C:\\\\new\\\\temp`);\nconsole.log(String.raw`C:\\new\\temp`);\nconsole.log(String.raw`Hi\\n${2 + 3}!`);",
+    "output": "C:\\new\\temp\nC:\\new\\temp\nHi\\n5!",
+    "explanation": "`String.raw` keeps `\\n` as a backslash and an `n`, but still fills in the placeholders."
+  },
+  {
+    "question_ID": "template-literals",
+    "position": 4,
+    "title": "Escaping inside a template literal",
+    "language": "javascript",
+    "code": "console.log(`Use \\` for a backtick and \\${x} for a literal placeholder.`);",
+    "output": "Use ` for a backtick and ${x} for a literal placeholder.",
+    "explanation": "A backslash before the backtick or the `${` makes them normal text."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 1,
+    "title": "Literal vs constructor",
+    "language": "javascript",
+    "code": "const literal = /ab+c/i;\nconst built = new RegExp(\"ab+c\", \"i\");\nconsole.log(literal.test(\"xABBCx\"), built.test(\"xABBCx\"));\nconsole.log(literal.source, literal.flags);\n\n// Same pattern: \\w+ as a literal and as a string (double backslash)\nconsole.log(/\\w+/.source === new RegExp(\"\\\\w+\").source);",
+    "output": "true true\nab+c i\ntrue",
+    "explanation": "Both regexes behave the same. In the string version the backslash is doubled, because the string literal uses one backslash for itself."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 2,
+    "title": "Common flags",
+    "language": "javascript",
+    "code": "const text = \"Cat cat\\nCAT\";\nconsole.log(text.match(/cat/g));\nconsole.log(text.match(/cat/gi));\nconsole.log(/^CAT$/m.test(text));\nconsole.log(/Cat.cat/s.test(\"Cat\\ncat\"));",
+    "output": "[ 'cat' ]\n[ 'Cat', 'cat', 'CAT' ]\ntrue\ntrue",
+    "explanation": "`g` returns all matches and `i` ignores case. With `m`, `^` and `$` work per line. With `s`, `.` also matches the line break."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 3,
+    "title": "d and v flags",
+    "language": "javascript",
+    "code": "const m = /(\\d+)-(\\d+)/d.exec(\"Room 12-34\");\nconsole.log(m.indices[1], m.indices[2]);\n\n// v flag: letters minus vowels (set subtraction)\nconst consonantsOnly = /^[\\p{L}--[aeiou]]+$/v;\nconsole.log(consonantsOnly.test(\"rhythm\"), consonantsOnly.test(\"tree\"));",
+    "output": "[ 5, 7 ] [ 8, 10 ]\ntrue false",
+    "explanation": "`d` adds an `indices` array with the `[start, end]` of each group. `v` allows `--` (subtraction) inside a character class."
+  },
+  {
+    "question_ID": "regexp-literals",
+    "position": 4,
+    "title": "Escaping user input",
+    "language": "javascript",
+    "code": "const search = \"c++\";\nconst safe = search.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\nconsole.log(safe);\nconsole.log(new RegExp(safe).test(\"I like c++\"));",
+    "output": "c\\+\\+\ntrue",
+    "explanation": "Without escaping, `+` would be read as a quantifier. Newer engines have `RegExp.escape()` for this."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 1,
+    "title": "for",
+    "language": "javascript",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(\"i =\", i);\n}",
+    "output": "i = 0\ni = 1\ni = 2",
+    "explanation": "Start at 0, run while `i < 3`, add 1 after each run."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 2,
+    "title": "for...of vs for...in",
+    "language": "javascript",
+    "code": "const fruits = [\"apple\", \"kiwi\"];\nfor (const fruit of fruits) console.log(\"of:\", fruit);\nfor (const index in fruits) console.log(\"in:\", index, typeof index);\n\nconst user = { name: \"Ana\", role: \"dev\" };\nfor (const [key, value] of Object.entries(user)) console.log(key, \"=\", value);",
+    "output": "of: apple\nof: kiwi\nin: 0 string\nin: 1 string\nname = Ana\nrole = dev",
+    "explanation": "`for...of` gives the values. `for...in` gives the keys as strings. For objects, `Object.entries()` with `for...of` gives both."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 3,
+    "title": "while vs do...while",
+    "language": "javascript",
+    "code": "let n = 0;\nwhile (n < 0) {\n  console.log(\"while body\"); // never runs\n}\ndo {\n  console.log(\"do...while body runs once, n =\", n);\n} while (n < 0);",
+    "output": "do...while body runs once, n = 0",
+    "explanation": "The condition is false from the start. `while` skips its body; `do...while` runs it once before checking."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 4,
+    "title": "break and continue",
+    "language": "javascript",
+    "code": "for (const n of [1, 2, 3, 4, 5, 6]) {\n  if (n % 2 === 0) continue; // skip even numbers\n  if (n > 4) break;          // stop completely at 5\n  console.log(n);\n}",
+    "output": "1\n3",
+    "explanation": "`continue` skips 2 and 4. `break` stops the loop at 5, so 6 is never reached."
+  },
+  {
+    "question_ID": "loops-syntax",
+    "position": 5,
+    "title": "for await...of",
+    "language": "javascript",
+    "code": "const wait = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));\n\nasync function main() {\n  for await (const value of [wait(30, \"first\"), wait(10, \"second\")]) {\n    console.log(value);\n  }\n}\nmain();",
+    "output": "first\nsecond",
+    "explanation": "Each promise is awaited in order, so \"first\" comes first even though \"second\" resolves sooner."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 1,
+    "title": "Pick the loop by task",
+    "language": "javascript",
+    "code": "const prices = [5, 12, 8];\n\n// values: for...of\nlet total = 0;\nfor (const price of prices) total += price;\nconsole.log(\"total\", total);\n\n// index or custom step: for (here: backwards)\nfor (let i = prices.length - 1; i >= 0; i--) console.log(\"index\", i, prices[i]);\n\n// own object properties: Object.entries + for...of\nconst stock = { apples: 3, pears: 0 };\nfor (const [fruit, count] of Object.entries(stock)) console.log(fruit, count);",
+    "output": "total 25\nindex 2 8\nindex 1 12\nindex 0 5\napples 3\npears 0",
+    "explanation": "Each loop does one job: sum the values, walk the indexes backwards, read key/value pairs."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 2,
+    "title": "Unknown number of runs",
+    "language": "javascript",
+    "code": "let value = 1;\nlet steps = 0;\nwhile (value < 100) {\n  value *= 3;\n  steps++;\n}\nconsole.log(value, steps);\n\nlet attempt = 0;\ndo {\n  attempt++;\n} while (attempt < 3);\nconsole.log(\"attempts\", attempt);",
+    "output": "243 5\nattempts 3",
+    "explanation": "We don't know in advance how many times we must multiply, so `while` fits. `do...while` makes the first attempt before checking."
+  },
+  {
+    "question_ID": "loop-purpose",
+    "position": 3,
+    "title": "Why not for...in for arrays",
+    "language": "javascript",
+    "code": "Array.prototype.extra = \"oops\";\nconst list = [\"a\", \"b\"];\nfor (const i in list) console.log(\"for...in:\", i);\nfor (const item of list) console.log(\"for...of:\", item);\ndelete Array.prototype.extra;",
+    "output": "for...in: 0\nfor...in: 1\nfor...in: extra\nfor...of: a\nfor...of: b",
+    "explanation": "`for...in` also visits the inherited enumerable property `extra`, and its keys are strings. `for...of` only gives the array's values."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 1,
+    "title": "A block as the body of if",
+    "language": "javascript",
+    "code": "const temp = 30;\nif (temp > 25) {\n  const message = \"Hot\";\n  console.log(message);\n}\nconsole.log(typeof message);",
+    "output": "Hot\nundefined",
+    "explanation": "`message` only exists inside the block. Outside it, `typeof message` is `\"undefined\"`."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 2,
+    "title": "let vs var in a block",
+    "language": "javascript",
+    "code": "var x = 1;\nlet y = 1;\n{\n  var x = 2; // same variable as outside\n  let y = 2; // new variable, only in this block\n  console.log(\"inside\", x, y);\n}\nconsole.log(\"outside\", x, y);",
+    "output": "inside 2 2\noutside 2 1",
+    "explanation": "The `var` inside the block overwrites the outer `x`. The inner `let y` is a separate variable, so the outer `y` stays 1."
+  },
+  {
+    "question_ID": "block-statement",
+    "position": 3,
+    "title": "The empty statement",
+    "language": "javascript",
+    "code": "const arr = [1, 2, 3];\nfor (let i = 0; i < arr.length; arr[i++] = 0) /* empty statement */ ;\nconsole.log(arr);",
+    "output": "[ 0, 0, 0 ]",
+    "explanation": "All the work happens in the loop header, so the body is just `;`."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 1,
+    "title": "if...else if...else",
+    "language": "javascript",
+    "code": "function grade(score) {\n  if (score >= 90) {\n    return \"A\";\n  } else if (score >= 75) {\n    return \"B\";\n  } else {\n    return \"C\";\n  }\n}\nconsole.log(grade(95), grade(80), grade(40));",
+    "output": "A B C",
+    "explanation": "The conditions are checked from top to bottom, and the first truthy one wins."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 2,
+    "title": "Truthy and falsy values",
+    "language": "javascript",
+    "code": "const values = { \"0\": 0, '\"\"': \"\", null: null, NaN: NaN, \"[]\": [], \"{}\": {}, '\"0\"': \"0\" };\nfor (const [label, value] of Object.entries(values)) {\n  console.log(label, value ? \"truthy\" : \"falsy\");\n}",
+    "output": "0 falsy\n\"\" falsy\nnull falsy\nNaN falsy\n[] truthy\n{} truthy\n\"0\" truthy",
+    "explanation": "Empty arrays, empty objects and the string `\"0\"` are truthy. Only the listed falsy values are falsy."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 3,
+    "title": "switch with grouped cases and strict equality",
+    "language": "javascript",
+    "code": "function daysIn(month) {\n  switch (month) {\n    case \"feb\":\n      return 28;\n    case \"apr\":\n    case \"jun\":\n    case \"sep\":\n    case \"nov\":\n      return 30;\n    default:\n      return 31;\n  }\n}\nconsole.log(daysIn(\"feb\"), daysIn(\"jun\"), daysIn(\"jan\"));\n\nconst level = \"1\";\nswitch (level) {\n  case 1:\n    console.log(\"number 1\");\n    break;\n  case \"1\":\n    console.log(\"string '1' (strict equality)\");\n    break;\n}",
+    "output": "28 30 31\nstring '1' (strict equality)",
+    "explanation": "Empty cases fall through on purpose, which groups them. `return` also ends the `switch`. The string `\"1\"` only matches `case \"1\"`."
+  },
+  {
+    "question_ID": "conditions-syntax",
+    "position": 4,
+    "title": "Fall-through and block scope in cases",
+    "language": "javascript",
+    "code": "const action = \"save\";\nswitch (action) {\n  case \"save\": {\n    const message = \"Saved\";\n    console.log(message);\n    // no break: falls through to the next case\n  }\n  case \"close\": {\n    const message = \"Closed\";\n    console.log(message);\n    break;\n  }\n  default:\n    console.log(\"Unknown\");\n}",
+    "output": "Saved\nClosed",
+    "explanation": "The missing `break` runs the \"close\" case too. Without the braces, the two `const message` declarations would clash."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 1,
+    "title": "A non-enumerable property",
+    "language": "javascript",
+    "code": "const user = { name: \"Ana\" };\nObject.defineProperty(user, \"id\", { value: 42 }); // enumerable: false by default\n\nconsole.log(user.id);\nconsole.log(Object.keys(user));\nconsole.log(JSON.stringify(user));\nconsole.log({ ...user });\nconsole.log(user.propertyIsEnumerable(\"name\"), user.propertyIsEnumerable(\"id\"));",
+    "output": "42\n[ 'name' ]\n{\"name\":\"Ana\"}\n{ name: 'Ana' }\ntrue false",
+    "explanation": "`id` exists and can be read, but listing and copying tools don't see it."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 2,
+    "title": "Which tool sees which property",
+    "language": "javascript",
+    "code": "const parent = { inherited: 1 };\nconst child = Object.create(parent);\nchild.own = 2;\nObject.defineProperty(child, \"hidden\", { value: 3, enumerable: false });\nchild[Symbol(\"tag\")] = 4;\n\nconst forIn = [];\nfor (const key in child) forIn.push(key);\n\nconsole.log(\"for...in:\", forIn);\nconsole.log(\"Object.keys:\", Object.keys(child));\nconsole.log(\"getOwnPropertyNames:\", Object.getOwnPropertyNames(child));\nconsole.log(\"Reflect.ownKeys:\", Reflect.ownKeys(child));\nconsole.log(\"'hidden' in child:\", \"hidden\" in child);",
+    "output": "for...in: [ 'own', 'inherited' ]\nObject.keys: [ 'own' ]\ngetOwnPropertyNames: [ 'own', 'hidden' ]\nReflect.ownKeys: [ 'own', 'hidden', Symbol(tag) ]\n'hidden' in child: true",
+    "explanation": "`for...in` adds the inherited key, `getOwnPropertyNames` adds the non-enumerable one, and `Reflect.ownKeys` also returns the Symbol."
+  },
+  {
+    "question_ID": "enumerability",
+    "position": 3,
+    "title": "Reading the property descriptor",
+    "language": "javascript",
+    "code": "const obj = { a: 1 };\nObject.defineProperty(obj, \"b\", { value: 2 });\nconsole.log(Object.getOwnPropertyDescriptor(obj, \"a\"));\nconsole.log(Object.getOwnPropertyDescriptor(obj, \"b\"));",
+    "output": "{ value: 1, writable: true, enumerable: true, configurable: true }\n{ value: 2, writable: false, enumerable: false, configurable: false }",
+    "explanation": "Assignment sets all flags to `true`; `defineProperty` without flags sets them to `false`."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 1,
+    "title": "Using an iterator by hand",
+    "language": "javascript",
+    "code": "const letters = [\"a\", \"b\"];\nconst it = letters[Symbol.iterator]();\nconsole.log(it.next());\nconsole.log(it.next());\nconsole.log(it.next());",
+    "output": "{ value: 'a', done: false }\n{ value: 'b', done: false }\n{ value: undefined, done: true }",
+    "explanation": "This is what `for...of` does internally: call `next()` until `done` is `true`."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 2,
+    "title": "A custom iterable class",
+    "language": "javascript",
+    "code": "class Range {\n  constructor(from, to) {\n    this.from = from;\n    this.to = to;\n  }\n  [Symbol.iterator]() {\n    let current = this.from;\n    const last = this.to;\n    return {\n      next() {\n        return current <= last\n          ? { value: current++, done: false }\n          : { value: undefined, done: true };\n      },\n    };\n  }\n}\nconst range = new Range(1, 4);\nconsole.log([...range], Math.max(...range));",
+    "output": "[ 1, 2, 3, 4 ] 4",
+    "explanation": "`Range` follows the protocol, so spread works on it, both into an array and into function arguments."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 3,
+    "title": "Iterable with a generator",
+    "language": "javascript",
+    "code": "const team = {\n  members: [\"Ana\", \"Ben\", \"Cy\"],\n  *[Symbol.iterator]() {\n    yield* this.members;\n  },\n};\nconsole.log([...team]);\nconst [first, ...rest] = team;\nconsole.log(first, rest);\n\ntry {\n  [...{ a: 1 }]; // a plain object has no Symbol.iterator\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "[ 'Ana', 'Ben', 'Cy' ]\nAna [ 'Ben', 'Cy' ]\nTypeError",
+    "explanation": "The generator method gives `team` an iterator, so spread and destructuring work. A plain object has no `Symbol.iterator`, so spreading it throws a `TypeError`."
+  },
+  {
+    "question_ID": "iterable-protocol",
+    "position": 4,
+    "title": "Iterator helpers and early exit",
+    "language": "javascript",
+    "code": "function* naturals() {\n  let n = 1;\n  try {\n    while (true) yield n++;\n  } finally {\n    console.log(\"cleanup\");\n  }\n}\nconst firstEvens = naturals()\n  .filter((n) => n % 2 === 0)\n  .map((n) => n * 10)\n  .take(3)\n  .toArray();\nconsole.log(firstEvens);",
+    "output": "cleanup\n[ 20, 40, 60 ]",
+    "explanation": "The generator is endless, but `take(3)` stops after three values and closes it through `return()`, so the `finally` block runs."
+  },
+  {
+    "question_ID": "labels",
+    "position": 1,
+    "title": "break out of nested loops",
+    "language": "javascript",
+    "code": "const grid = [\n  [1, 2, 3],\n  [4, 5, 6],\n];\nlet found = null;\nouter: for (const row of grid) {\n  for (const cell of row) {\n    if (cell === 5) {\n      found = cell;\n      break outer; // leaves both loops\n    }\n  }\n}\nconsole.log(\"found\", found);",
+    "output": "found 5",
+    "explanation": "A plain `break` would only leave the inner loop. `break outer` ends the outer loop too."
+  },
+  {
+    "question_ID": "labels",
+    "position": 2,
+    "title": "continue an outer loop",
+    "language": "javascript",
+    "code": "outer: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (j === 1) continue outer; // go to the next i\n    console.log(i, j);\n  }\n}",
+    "output": "0 0\n1 0\n2 0",
+    "explanation": "When `j` reaches 1, the rest of the inner loop is skipped and the outer loop goes on with the next `i`."
+  },
+  {
+    "question_ID": "labels",
+    "position": 3,
+    "title": "A labeled block",
+    "language": "javascript",
+    "code": "check: {\n  const input = \"\";\n  if (input === \"\") {\n    console.log(\"empty input, skipping\");\n    break check;\n  }\n  console.log(\"never printed\");\n}\nconsole.log(\"after the block\");",
+    "output": "empty input, skipping\nafter the block",
+    "explanation": "`break check` jumps to the end of the block. This only works with `break`, not with `continue`."
+  },
+  {
+    "question_ID": "labels",
+    "position": 4,
+    "title": "Alternative: a function with return",
+    "language": "javascript",
+    "code": "function findFirst(grid, target) {\n  for (const [r, row] of grid.entries()) {\n    for (const [c, cell] of row.entries()) {\n      if (cell === target) return [r, c];\n    }\n  }\n  return null;\n}\nconsole.log(findFirst([[1, 2], [3, 4]], 3));",
+    "output": "[ 1, 0 ]",
+    "explanation": "`return` leaves both loops at once, without a label."
+  }
+]

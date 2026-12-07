@@ -1,40 +1,43 @@
 # Performance Review
 
-An interview-prep app built with **SAPUI5 and TypeScript**. It shows practice questions with answers for four subjects: **JavaScript, SAPUI5, SAP BTP and OData**. Each subject is split into groups, topics and questions. The content comes from the skill-matrix documents in [`docs/`](docs/), and every answer is written from official, linked sources.
+An interview-prep project: practice questions per subject, taken from the skill-matrix documents in [`docs/`](docs/). It is being rebuilt as **one SAP Fiori app per subject on our own CAP OData service**, started from a local Fiori launchpad. JavaScript is the first app; OData, SAP BTP and SAPUI5 follow. See [`steps.md`](steps.md) for the roadmap.
 
-## Features
+## Features (JavaScript app)
 
-- **Subject tabs** at the top switch between JavaScript, SAPUI5, SAP BTP and OData.
-- **Topics overview** per subject, grouped, with the number of questions in each topic.
-- **Search** across all questions of a subject, covering titles, descriptions, key points, examples and assignments, with live suggestions.
-- **Question page** with a description, key points, code examples, "What the service returns" panels, OData V2 vs V4 tables, glossary cards, assignments with a solution, and the sources.
-- **Level badges**: Elementary, Basic and Advanced.
-- **Self-test mode** hides the answer until you click "Show answer". The setting is remembered in the browser.
-- **Previous / Next** buttons and the Left / Right arrow keys move through the questions of a topic.
-- **Random question** picks any question of the current subject.
+- **Launchpad**: a local SAP Fiori launchpad with a tile per app.
+- **Question list** (Fiori elements List Report): search in the question titles, Topic and Level dropdown filters, the question count, server-side paging (20 rows per request, the next 20 load when you scroll to the end), sorted in the doc's topic order. The title is bold, the level colored.
+- **Question page** (Object Page) beside the list in a flexible column layout: the short answer under the title, topic and level in the header, then
+  - **Explanation**: the answer in short paragraphs with inline code, plus key points as a checklist,
+  - **Examples**: syntax-highlighted, read-only code (`sap.ui.codeeditor`), the console output it prints and a short explanation,
+  - **Best practices & pitfalls**: colored callouts (green best practice, orange pitfall, blue note),
+  - **Sources**: links to the official pages the answer is based on.
+- **Levels** come from the doc's columns: Basic, Advanced, Expert.
+
+Answers so far: the 14 Syntax questions. Every answer comes from an opened official source (see `.claude/rules/content-sources.md`).
 
 ## Content
 
-| Subject    | Groups | Topics | Questions | Levels |
-|------------|-------:|-------:|----------:|--------|
-| JavaScript | 2      | 16     | 121       | no level set |
-| SAPUI5     | 6      | 28     | 264       | 136 elementary, 128 basic |
-| SAP BTP    | 7      | 28     | 94        | 20 elementary, 56 basic, 18 advanced (12 pending) |
-| OData      | 7      | 18     | 67        | 33 elementary, 34 basic |
+| Subject    | Topics | Questions | Levels | Where |
+|------------|-------:|----------:|--------|-------|
+| JavaScript | 16     | 196       | 126 basic, 45 advanced, 25 expert; answered: Syntax (14 questions, 52 examples) | `db/javascript/data/` (CAP) |
+| SAPUI5     | 28     | 264       | 136 elementary, 128 basic | old app, `app/performance-review/webapp/model/data/` |
+| SAP BTP    | 28     | 94        | 20 elementary, 56 basic, 18 advanced (12 pending) | old app |
+| OData      | 18     | 67        | 33 elementary, 34 basic | old app |
 
-The counts are from 2026-11-25. A *pending* question has no verified public source yet, so it shows only links to resources.
+The JavaScript count is from 2026-12-01, the others from 2026-11-25. The old app (`app/performance-review`, freestyle UI5 on static JSON) is set aside; its content moves to CAP subject by subject.
 
 ## Tech stack
 
 | Part | What is used |
 |------|--------------|
-| UI framework | SAPUI5 1.154.0 (`sap.m`, `sap.tnt`, `sap.ui.codeeditor`, theme `sap_horizon`) |
-| Language | TypeScript 6, typed through `@sapui5/types` |
-| Build / dev server | UI5 Tooling (`@ui5/cli` v4) |
-| TS → JS | `ui5-tooling-transpile` (Babel, on the fly) |
-| Live reload | `ui5-middleware-livereload` |
-| Checks | `tsc --noEmit`, ESLint with `typescript-eslint`, `@ui5/linter` |
-| Data | Static JSON files in `app/performance-review/webapp/model/data/` (no backend) |
+| Backend | SAP CAP (`@sap/cds` 9), OData V4, SQLite (in memory) for development |
+| Data model | CDS in `db/<subject>/`, initial data as JSON in `db/<subject>/data/` |
+| UI | SAP Fiori elements (`sap.fe`, List Report + Object Page) on SAPUI5 1.154.0, theme `sap_horizon` |
+| UI definition | CDS annotations in `app/<app>/annotations.cds`, labels in `_i18n/`; custom Object Page sections (XML fragments + TypeScript formatter) in `app/<app>/webapp/ext/` |
+| Launchpad | SAP Fiori launchpad sandbox (`sap.ushell`, from the UI5 CDN) in `app/index.html` |
+| Dev server | `cds watch` + `cds-plugin-ui5` (serves the service, the launchpad and every app on port 4004) |
+| App tooling | UI5 Tooling (`@ui5/cli` v4), TypeScript via `ui5-tooling-transpile` |
+| Checks | `tsc --noEmit`, ESLint with `typescript-eslint`, `@ui5/linter` (per app) |
 
 ## Getting started
 
@@ -44,69 +47,3 @@ Prerequisites: Node.js (a current LTS release) and npm.
 npm install        # installs CAP, UI5 Tooling, TypeScript, linters, ... (npm workspaces: root + app/*)
 npm start          # cds watch on http://localhost:4004, opens the launchpad with the JavaScript tile
 ```
-
-## Commands
-
-The root `package.json` only starts the whole project. Each app keeps its own scripts in `app/<app>/package.json`; run them in the app folder or from the root with `-w <app>` (e.g. `npm run lint -w javascript`).
-
-| Command | What it does |
-|---------|--------------|
-| `npm start` (root) | `cds watch --open index.html` on http://localhost:4004: launchpad sandbox at `/`, JavaScript app at `/javascript`, OData V4 service at `/odata/v4/javascript` (apps are served through `cds-plugin-ui5`) |
-| `npm start -w javascript` | the JavaScript app alone with `ui5 serve` (no OData service behind it) |
-| `npm run build -w javascript` | `ui5 build --clean-dest` into `app/javascript/dist/` |
-| `npm run ts-typecheck -w javascript` | `tsc --noEmit` |
-| `npm run lint -w javascript` | `eslint webapp` |
-| `npm run ui5lint -w javascript` | UI5 linter (deprecated APIs, manifest and view issues) |
-| `node scripts/check-links.js app/performance-review/webapp/model/data/<subject>` | checks every URL in a subject's data |
-| `node scripts/check-examples.js <topic.json>` | runs the JavaScript examples of a topic file and prints their output |
-
-## Project layout
-
-```
-.claude/rules/     rules for writing content (sources, data format)
-docs/              source skill matrices (.docx), one per subject
-steps.md           roadmap: move to CAP, own OData service, login, BTP deployment
-scripts/           link checker and example runner
-package.json       workspace root and CAP project; `npm start` runs everything
-db/                CAP data models, one folder per subject
-  javascript/      namespace javascript
-    schema.cds     Topics, Levels (code list), Questions, Answers, Examples, Sources
-    data/          initial data: javascript-Topics.json, javascript-Levels.json, javascript-Questions.json
-srv/               CAP services
-  javascript-service.cds   read-only JavaScriptService at /odata/v4/javascript (search on title via @cds.search)
-_i18n/i18n.properties     labels used in the CDS annotations ({i18n>key})
-app/
-  index.html       local Fiori launchpad (sap.ushell sandbox from the UI5 CDN), served at /
-  fioriSandboxAppConfig.json   the launchpad tiles (one per app)
-  services.cds     loads every app's annotations.cds into the CAP model
-app/javascript/    JavaScript app: Fiori elements List Report + Object Page, mounted at /javascript
-  annotations.cds  the UI: filter bar, table columns, sort order, object page header and sections
-  package.json ui5.yaml tsconfig.json eslint.config.mjs
-  webapp/
-    manifest.json  OData V4 model, Fiori elements routing in a FlexibleColumnLayout, launchpad inbound JavaScript-display
-    Component.ts   extends sap.fe.core.AppComponent (no own views or controllers)
-    i18n/          app title and description
-app/performance-review/   old app, set aside
-  package.json     UI5 app scripts and dev dependencies
-  ui5.yaml tsconfig.json eslint.config.mjs
-  webapp/          the UI5 app
-    controller/    page controllers (TypeScript)
-    view/          XML views
-    model/         data loading, search, formatters
-      data/        all content as JSON, one folder per subject
-    control/       one custom control (search suggestion row)
-    css/ i18n/     styles and UI texts
-```
-
-## Glossary
-
-- **UI5 Tooling**: SAP's CLI (`ui5`) that serves, builds and links the UI5 framework libraries. It is configured in `ui5.yaml`.
-- **Fiori elements** (`sap.fe`): SAP's UI templates that build whole pages (List Report, Object Page) from OData metadata and annotations. The JavaScript app is built this way.
-- **Annotations**: `@UI.*` / `@Common.*` terms in CDS (`app/javascript/annotations.cds`) that tell Fiori elements what to show: `UI.LineItem` = table columns, `UI.SelectionFields` = filters, `UI.HeaderInfo` / `UI.Facets` = object page.
-- **Code list**: a small entity with `code` + `name` (`sap.common.CodeList`), used for values like the level, so the UI shows a name, a dropdown and a color (`criticality`).
-- **Component**: the entry class of a UI5 app. It reads `manifest.json` and starts the router.
-- **manifest.json** (app descriptor): declares the app ID, libraries, models, routes and CSS.
-- **XML view**: the declarative UI of a page (`app/performance-review/webapp/view/*.view.xml`). Each view has a controller.
-- **JSONModel**: a UI5 model that holds plain JSON. Views bind to it with `{modelName>/path}`.
-- **Router**: maps the URL hash (`#/odata/v2-batch/what-is-batch`) to views (targets).
-- **i18n**: the UI texts in `app/performance-review/webapp/i18n/i18n.properties`, used in views as `{i18n>key}`.

@@ -19,7 +19,10 @@
     data-sap-ui-libs="sap.m"
     data-sap-ui-boot-manifest="sap/ushell/sandbox/sandboxManifest.json"
     data-sap-ui-resource-roots='{"javascript": "/javascript/"}'
+    data-sap-ui-xx-view-cache="false"
   ></script>
+  <!-- xx-view-cache=false: Fiori elements otherwise caches its built (templated) pages in the
+       browser, so changes to custom fragments in app/*/webapp/ext may not show up. Dev only. -->
 </head>
 <body class="sapUiBody">
   <div id="canvas"></div>

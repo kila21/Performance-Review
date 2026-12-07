@@ -66,7 +66,8 @@
         "sap.m": {},
         "sap.ui.core": {},
         "sap.f": {},
-        "sap.fe.templates": {}
+        "sap.fe.templates": {},
+        "sap.ui.codeeditor": {}
       }
     },
     "models": {
@@ -146,11 +147,48 @@
           "options": {
             "settings": {
               "contextPath": "/Questions",
-              "editableHeaderContent": false
+              "editableHeaderContent": false,
+              "content": {
+                "body": {
+                  "sections": {
+                    "Explanation": {
+                      "template": "javascript.ext.fragment.Explanation",
+                      "title": "{i18n>sectionExplanation}",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "SourcesSection"
+                      }
+                    },
+                    "Examples": {
+                      "template": "javascript.ext.fragment.Examples",
+                      "title": "{i18n>sectionExamples}",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Explanation"
+                      }
+                    },
+                    "Tips": {
+                      "template": "javascript.ext.fragment.Tips",
+                      "title": "{i18n>sectionTips}",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Examples"
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "ext/css/style.css"
+        }
+      ]
     }
   }
 }
