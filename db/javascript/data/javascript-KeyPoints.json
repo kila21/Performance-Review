@@ -883,5 +883,810 @@
     "question_ID": "buffers-and-views",
     "position": 5,
     "text": "`ArrayBuffer` can be resized (with `maxByteLength`) and transferred (detaching the old one)."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 1,
+    "text": "A function is a named, reusable block of code: input → task → output."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 2,
+    "text": "Defining doesn't run it; calling with `()` does."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 3,
+    "text": "No `return` means the result is `undefined`."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 4,
+    "text": "Primitives are passed by value, objects by sharing (a reference)."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 5,
+    "text": "Functions are values: they can be stored, passed and returned."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 1,
+    "text": "Declaration: a statement, hoisted with its value, callable before it appears."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 2,
+    "text": "Expression: part of an expression, created when that line runs."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 3,
+    "text": "A named function expression's name exists only inside the function."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 4,
+    "text": "Callbacks, conditional functions and IIFEs use expressions."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 1,
+    "text": "`this` is set by the call, not by the definition."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 2,
+    "text": "`obj.f()` → `obj`; `f()` → `undefined` in strict mode; `new F()` → the new object."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 3,
+    "text": "`call`/`apply`/`bind` set `this` explicitly."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 4,
+    "text": "Arrow functions use the surrounding `this`."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 5,
+    "text": "Extracting a method (`const f = obj.f`) loses `this`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 1,
+    "text": "`call(this, a, b)`: call now, arguments listed."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 2,
+    "text": "`apply(this, [a, b])`: call now, arguments as an array."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 3,
+    "text": "`bind(this, a)`: returns a new function; doesn't call it."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 4,
+    "text": "A bound `this` can't be changed again."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 5,
+    "text": "`bind` with arguments creates partial functions."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 1,
+    "text": "`arguments` holds every argument of the call; `arguments.length` is their count."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 2,
+    "text": "It is array-like: no `map`/`forEach`; convert with `Array.from` or spread."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 3,
+    "text": "Arrow functions have no own `arguments`."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 4,
+    "text": "Modern code uses rest parameters `(...args)` instead."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 1,
+    "text": "Missing arguments are `undefined`."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 2,
+    "text": "`function f(x = 1)` uses the default for missing or `undefined`, not for `null`."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 3,
+    "text": "Defaults are evaluated on each call and can use earlier parameters."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 4,
+    "text": "`||` replaces every falsy value; `??` only `null`/`undefined`."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 5,
+    "text": "Many optional settings: one options object with destructuring defaults."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 1,
+    "text": "A callback is a function passed as an argument and called by the receiving function."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 2,
+    "text": "Synchronous callbacks run immediately (`map`, `forEach`); asynchronous ones run later (`setTimeout`, `then`)."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 3,
+    "text": "An anonymous function has no name; arrow functions are always anonymous."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 4,
+    "text": "Use inline anonymous functions for short, single-use logic; named functions for reused logic."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 1,
+    "text": "`(a, b) => a + b` returns implicitly; a block body needs `return`."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 2,
+    "text": "Wrap a returned object literal in parentheses: `() => ({ ... })`."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 3,
+    "text": "No own `this`, `arguments`, `super`; `call`/`apply`/`bind` can't change `this`."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 4,
+    "text": "Can't be used with `new`, have no `prototype`, can't be generators."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 5,
+    "text": "Great for callbacks; wrong for object methods and constructors."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 1,
+    "text": "Repeated code → one function, one place to fix."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 2,
+    "text": "A block that needs a comment → a function whose name says it."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 3,
+    "text": "One function, one action: split functions that do two things."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 4,
+    "text": "Long or deeply nested code → extract the inner part."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 5,
+    "text": "Name functions with verbs: `get…`, `calc…`, `create…`, `check…`, `show…`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 1,
+    "text": "`F.prototype` becomes the `[[Prototype]]` of objects created with `new F()`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 2,
+    "text": "Default value: `{ constructor: F }`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 3,
+    "text": "Methods on the prototype are shared by all instances (one copy)."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 4,
+    "text": "Arrow functions, methods, async and bound functions have no `prototype`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 5,
+    "text": "`Function.prototype` is a different object: where `call`, `apply`, `bind` come from."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 1,
+    "text": "`new F()` creates an object, links it to `F.prototype`, runs `F` with `this` = the object, and returns it."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 2,
+    "text": "Returning an object from a constructor replaces the new object; returning a primitive is ignored."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 3,
+    "text": "Without `new`, no object is created and `this` is `undefined` in strict mode."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 4,
+    "text": "`new.target` detects whether the function was called with `new`."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 5,
+    "text": "Arrow functions, methods and async functions can't be constructors."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 1,
+    "text": "A method is a function stored in an object property."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 2,
+    "text": "Called as `obj.method()`, `this` is `obj`, decided at call time."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 3,
+    "text": "Shorthand methods can't be constructors but can use `super`."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 4,
+    "text": "Extracting a method or passing it as a callback loses `this`."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 5,
+    "text": "Arrow functions don't work as methods."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 1,
+    "text": "Checks whether `Constructor.prototype` is in the object's prototype chain."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 2,
+    "text": "True for the class and all its parent classes (including `Object`)."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 3,
+    "text": "False for primitives and for `Object.create(null)` objects."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 4,
+    "text": "Write `!(a instanceof B)`, not `!a instanceof B`."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 5,
+    "text": "Use `Array.isArray` for arrays; `instanceof Array` fails across frames."
+  },
+  {
+    "question_ID": "iife",
+    "position": 1,
+    "text": "An IIFE is a function expression called immediately: `(function () { ... })()`."
+  },
+  {
+    "question_ID": "iife",
+    "position": 2,
+    "text": "The parentheses make it an expression; `function () {}()` is a syntax error."
+  },
+  {
+    "question_ID": "iife",
+    "position": 3,
+    "text": "Its variables stay private: no global pollution."
+  },
+  {
+    "question_ID": "iife",
+    "position": 4,
+    "text": "Uses: private state (module pattern), async `await` context, multi-statement value."
+  },
+  {
+    "question_ID": "iife",
+    "position": 5,
+    "text": "Modules and `let`/`const` make IIFEs less necessary today."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 1,
+    "text": "Callback hell = dependent async steps nested callback inside callback."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 2,
+    "text": "It makes code hard to read, change and debug."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 3,
+    "text": "Errors must be handled at every level (error-first callbacks)."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 4,
+    "text": "Fixes: named step functions, promise chains, `async`/`await`."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 5,
+    "text": "A promise chain or `try`/`catch` with `await` handles errors in one place."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 1,
+    "text": "A recursive function calls itself on a smaller problem."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 2,
+    "text": "It needs a base case (stop) and a recursive step (move toward the base)."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 3,
+    "text": "Each call adds a context to the call stack."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 4,
+    "text": "Too deep recursion throws `RangeError: Maximum call stack size exceeded`."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 5,
+    "text": "Best for recursive data (trees, nested objects); any recursion can be a loop."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 1,
+    "text": "Function declarations are hoisted with their body: callable before their line."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 2,
+    "text": "Function expressions and arrows follow their variable's hoisting."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 3,
+    "text": "`var` → `undefined` → `TypeError: ... is not a function` on an early call."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 4,
+    "text": "`let`/`const` → `ReferenceError` (temporal dead zone)."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 5,
+    "text": "In strict mode, a declaration in a block is hoisted only within that block."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 1,
+    "text": "The call stack tracks running functions: push on call, pop on return."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 2,
+    "text": "Each entry is an execution context (variables, `this`, position)."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 3,
+    "text": "Last in, first out: the latest call finishes first."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 4,
+    "text": "Too many nested calls → `RangeError: Maximum call stack size exceeded`."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 5,
+    "text": "Useful for stack traces, debugging, recursion and execution order."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 1,
+    "text": "`...args` gathers the remaining arguments into a real array."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 2,
+    "text": "Only one rest parameter, last, without a default."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 3,
+    "text": "Rest parameters can be destructured: `(...[a, b])`."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 4,
+    "text": "`[first, ...rest]` and `{ a, ...rest }` gather what is left when destructuring."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 5,
+    "text": "Rest gathers; spread expands."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 1,
+    "text": "Property reads walk the prototype chain; writes go to the object itself."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 2,
+    "text": "In inherited methods, `this` is the calling object."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 3,
+    "text": "Three ways: constructor + `prototype`, `Object.create`, `class`/`extends`."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 4,
+    "text": "Classes are the most readable and use the same prototypes underneath."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 5,
+    "text": "Set prototypes at creation, keep chains short, prefer composition when in doubt."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 1,
+    "text": "Higher-order function: takes a function as an argument or returns one."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 2,
+    "text": "Possible because functions are first-class values."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 3,
+    "text": "Taking functions: `map`, `filter`, `sort`, `setTimeout`, `addEventListener`."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 4,
+    "text": "Returning functions: factories, partial application, currying (closures)."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 5,
+    "text": "Decorators wrap a function to add behaviour like caching or logging."
+  },
+  {
+    "question_ID": "currying",
+    "position": 1,
+    "text": "Currying turns `f(a, b, c)` into `f(a)(b)(c)`."
+  },
+  {
+    "question_ID": "currying",
+    "position": 2,
+    "text": "It doesn't call the function; it returns a new one."
+  },
+  {
+    "question_ID": "currying",
+    "position": 3,
+    "text": "Advanced curry calls the original once enough arguments arrive (checks `fn.length`)."
+  },
+  {
+    "question_ID": "currying",
+    "position": 4,
+    "text": "Main use: creating partial/specialised functions easily."
+  },
+  {
+    "question_ID": "currying",
+    "position": 5,
+    "text": "Only works for functions with a fixed number of parameters."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 1,
+    "text": "Memoization caches a function's results by input."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 2,
+    "text": "Same input again → return the cached result."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 3,
+    "text": "Only for functions without side effects that always return the same result for the same input."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 4,
+    "text": "Trades memory for speed; common with recursion."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 5,
+    "text": "A caching decorator adds it to any function transparently."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 1,
+    "text": "Partial application fixes some arguments and returns a function for the rest."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 2,
+    "text": "`func.bind(null, a)` fixes `a` (and `this`)."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 3,
+    "text": "A wrapper function keeps `this` flexible."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 4,
+    "text": "Used for specialised helpers and callbacks that carry data."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 5,
+    "text": "Currying takes one argument per call; partial application fixes several at once."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 1,
+    "text": "A module is a file with its own scope; it shares only what it exports."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 2,
+    "text": "`export` / `import` make dependencies explicit."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 3,
+    "text": "Modules are strict, evaluated once, and support dynamic `import()` and top-level `await`."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 4,
+    "text": "A namespace is a context where each name is unique."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 5,
+    "text": "`import * as Ns` and renaming avoid name conflicts; old code used global objects or IIFEs."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 1,
+    "text": "Pure: same arguments → same result, always."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 2,
+    "text": "No side effects: doesn't change inputs or anything outside."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 3,
+    "text": "Predictable, easy to test, safe to memoize, easy to combine."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 4,
+    "text": "Use copying methods (`toSorted`, `map`, spread) instead of mutating ones."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 1,
+    "text": "Each function: one clearly described task, well-defined input and output."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 2,
+    "text": "Return results instead of changing outer state; pass dependencies as arguments."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 3,
+    "text": "Keep side effects (DOM, network, logging) apart from logic."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 4,
+    "text": "Tests as a spec: `describe` / `it` / `assert`, one thing per test."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 5,
+    "text": "Tests double as documentation and make refactoring safe."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 1,
+    "text": "A mixin adds methods to a class without being its parent."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 2,
+    "text": "Object mixin: `Object.assign(Class.prototype, mixin)` copies methods."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 3,
+    "text": "Class-factory mixin: `(Base) => class extends Base { ... }`, can be stacked."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 4,
+    "text": "Used for shared capabilities such as events across unrelated classes."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 5,
+    "text": "Main risk: method name conflicts."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 1,
+    "text": "Prototypal: objects linked via `[[Prototype]]`; methods shared on the prototype."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 2,
+    "text": "Functional: factory functions build objects; methods are closures."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 3,
+    "text": "Functional gives private state through closures; prototypal uses `#private` fields."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 4,
+    "text": "Functional copies methods per object (more memory); prototypal shares them."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 5,
+    "text": "`instanceof` and `super` only work with prototypal inheritance."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 1,
+    "text": "`new Function(...params, body)` creates a function from strings at runtime."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 2,
+    "text": "It sees only global variables, not the local scope where it was created."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 3,
+    "text": "Use case: code that arrives as text (server, template compilation)."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 4,
+    "text": "Security risk like `eval`; blocked by strict CSP."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 5,
+    "text": "Pass values as parameters instead of relying on outer variables."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 1,
+    "text": "FP builds programs from functions that map input to output."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 2,
+    "text": "Prefer no side effects and immutable data."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 3,
+    "text": "Combine small functions (composition) in a declarative style."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 4,
+    "text": "JavaScript supports it with first-class/higher-order functions and closures."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 5,
+    "text": "Non-mutating methods (`map`, `filter`, `reduce`, `toSorted`) are the everyday FP tools."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 1,
+    "text": "OOP: objects bundle data and methods; encapsulation, inheritance, polymorphism."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 2,
+    "text": "FP: functions transform data; no side effects, immutable data, composition."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 3,
+    "text": "OOP changes object state; FP creates new values."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 4,
+    "text": "JavaScript supports both: `class` and prototypes, first-class functions and closures."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 5,
+    "text": "Common mix: objects for stateful things, pure functions for data transformations."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 1,
+    "text": "Objects are created by factory functions, not `new`/classes."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 2,
+    "text": "Private data lives in closure variables of the factory."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 3,
+    "text": "A child factory calls the parent factory and adds or overrides methods."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 4,
+    "text": "No `this` binding problems; no `instanceof`."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 5,
+    "text": "Each object has its own method copies (more memory than prototypes)."
   }
 ]

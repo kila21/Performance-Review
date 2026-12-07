@@ -1246,5 +1246,839 @@
     "position": 4,
     "title": "MDN: TypedArray",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray"
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 1,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 2,
+    "title": "MDN: Functions (reference)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 3,
+    "title": "MDN: First-class function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 4,
+    "title": "javascript.info: Functions",
+    "url": "https://javascript.info/function-basics"
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 1,
+    "title": "MDN: function declaration",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function"
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 2,
+    "title": "MDN: function expression",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function"
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 3,
+    "title": "MDN: Functions (reference)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 4,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 5,
+    "title": "javascript.info: Function expressions",
+    "url": "https://javascript.info/function-expressions"
+  },
+  {
+    "question_ID": "function-context",
+    "position": 1,
+    "title": "MDN: this",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+  },
+  {
+    "question_ID": "function-context",
+    "position": 2,
+    "title": "MDN: Arrow function expressions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+  },
+  {
+    "question_ID": "function-context",
+    "position": 3,
+    "title": "javascript.info: Object methods, \"this\"",
+    "url": "https://javascript.info/object-methods"
+  },
+  {
+    "question_ID": "function-context",
+    "position": 4,
+    "title": "javascript.info: Function binding",
+    "url": "https://javascript.info/bind"
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 1,
+    "title": "MDN: Function.prototype.call()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/call"
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 2,
+    "title": "MDN: Function.prototype.apply()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/apply"
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 3,
+    "title": "MDN: Function.prototype.bind()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 4,
+    "title": "MDN: this",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 5,
+    "title": "javascript.info: Function binding",
+    "url": "https://javascript.info/bind"
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 1,
+    "title": "MDN: The arguments object",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments"
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 2,
+    "title": "MDN: Rest parameters",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 3,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 4,
+    "title": "MDN: Functions (reference)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 1,
+    "title": "MDN: Default parameters",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters"
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 2,
+    "title": "MDN: Rest parameters",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 3,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 4,
+    "title": "javascript.info: Functions",
+    "url": "https://javascript.info/function-basics"
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 1,
+    "title": "MDN: Callback function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 2,
+    "title": "MDN: First-class function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 3,
+    "title": "javascript.info: Function expressions",
+    "url": "https://javascript.info/function-expressions"
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 4,
+    "title": "MDN: function expression",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function"
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 5,
+    "title": "MDN: Arrow function expressions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 1,
+    "title": "MDN: Arrow function expressions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 2,
+    "title": "MDN: this",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 3,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 4,
+    "title": "javascript.info: Arrow functions, the basics",
+    "url": "https://javascript.info/arrow-functions-basics"
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 5,
+    "title": "javascript.info: Arrow functions revisited",
+    "url": "https://javascript.info/arrow-functions"
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 1,
+    "title": "javascript.info: Functions",
+    "url": "https://javascript.info/function-basics"
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 2,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 1,
+    "title": "MDN: Function: prototype",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/prototype"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 2,
+    "title": "MDN: Function",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 3,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 4,
+    "title": "javascript.info: F.prototype",
+    "url": "https://javascript.info/function-prototype"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 5,
+    "title": "javascript.info: Prototypal inheritance",
+    "url": "https://javascript.info/prototype-inheritance"
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 6,
+    "title": "javascript.info: Native prototypes",
+    "url": "https://javascript.info/native-prototypes"
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 1,
+    "title": "MDN: new",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new"
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 2,
+    "title": "MDN: new.target",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new.target"
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 3,
+    "title": "MDN: Working with objects",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 4,
+    "title": "MDN: Function: prototype",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/prototype"
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 5,
+    "title": "javascript.info: Constructor, operator \"new\"",
+    "url": "https://javascript.info/constructor-new"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 1,
+    "title": "MDN: Method definitions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 2,
+    "title": "MDN: Working with objects",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 3,
+    "title": "MDN: this",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 4,
+    "title": "MDN: Arrow function expressions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 5,
+    "title": "javascript.info: Object methods, \"this\"",
+    "url": "https://javascript.info/object-methods"
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 6,
+    "title": "javascript.info: Prototypal inheritance",
+    "url": "https://javascript.info/prototype-inheritance"
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 1,
+    "title": "MDN: instanceof",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof"
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 2,
+    "title": "MDN: Array.isArray()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray"
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 3,
+    "title": "MDN: Function: prototype",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/prototype"
+  },
+  {
+    "question_ID": "iife",
+    "position": 1,
+    "title": "MDN: IIFE (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/IIFE"
+  },
+  {
+    "question_ID": "iife",
+    "position": 2,
+    "title": "MDN: function expression",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function"
+  },
+  {
+    "question_ID": "iife",
+    "position": 3,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "iife",
+    "position": 4,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 1,
+    "title": "javascript.info: Introduction: callbacks",
+    "url": "https://javascript.info/callbacks"
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 2,
+    "title": "MDN: Introducing asynchronous JavaScript",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Async_JS/Introducing"
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 3,
+    "title": "MDN: Using promises",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+    "question_ID": "recursion",
+    "position": 1,
+    "title": "MDN: Recursion (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
+  },
+  {
+    "question_ID": "recursion",
+    "position": 2,
+    "title": "MDN: InternalError: too much recursion",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion"
+  },
+  {
+    "question_ID": "recursion",
+    "position": 3,
+    "title": "MDN: Call stack (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Call_stack"
+  },
+  {
+    "question_ID": "recursion",
+    "position": 4,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "recursion",
+    "position": 5,
+    "title": "javascript.info: Recursion and stack",
+    "url": "https://javascript.info/recursion"
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 1,
+    "title": "MDN: Hoisting (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 2,
+    "title": "MDN: function declaration",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function"
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 3,
+    "title": "MDN: function expression",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function"
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 4,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 5,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 1,
+    "title": "MDN: Call stack (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Call_stack"
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 2,
+    "title": "MDN: InternalError: too much recursion",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Too_much_recursion"
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 3,
+    "title": "MDN: Recursion (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 4,
+    "title": "MDN: Functions (guide)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 5,
+    "title": "javascript.info: Recursion and stack",
+    "url": "https://javascript.info/recursion"
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 1,
+    "title": "MDN: Rest parameters",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters"
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 2,
+    "title": "MDN: Destructuring",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 3,
+    "title": "javascript.info: Rest parameters and spread syntax",
+    "url": "https://javascript.info/rest-parameters-spread"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 1,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 2,
+    "title": "MDN: extends",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 3,
+    "title": "MDN: Object-oriented programming",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 4,
+    "title": "javascript.info: Prototypal inheritance",
+    "url": "https://javascript.info/prototype-inheritance"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 5,
+    "title": "javascript.info: Prototype methods, objects without __proto__",
+    "url": "https://javascript.info/prototype-methods"
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 6,
+    "title": "javascript.info: Class inheritance",
+    "url": "https://javascript.info/class-inheritance"
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 1,
+    "title": "MDN: First-class function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 2,
+    "title": "MDN: Callback function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 3,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 4,
+    "title": "javascript.info: Decorators and forwarding, call/apply",
+    "url": "https://javascript.info/call-apply-decorators"
+  },
+  {
+    "question_ID": "currying",
+    "position": 1,
+    "title": "javascript.info: Currying",
+    "url": "https://javascript.info/currying-partials"
+  },
+  {
+    "question_ID": "currying",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "currying",
+    "position": 3,
+    "title": "MDN: Function.prototype.bind()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+  },
+  {
+    "question_ID": "memoization",
+    "position": 1,
+    "title": "MDN: Memoization (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Memoization"
+  },
+  {
+    "question_ID": "memoization",
+    "position": 2,
+    "title": "javascript.info: Decorators and forwarding, call/apply",
+    "url": "https://javascript.info/call-apply-decorators"
+  },
+  {
+    "question_ID": "memoization",
+    "position": 3,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 1,
+    "title": "MDN: Function.prototype.bind()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 2,
+    "title": "javascript.info: Function binding",
+    "url": "https://javascript.info/bind"
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 3,
+    "title": "javascript.info: Currying",
+    "url": "https://javascript.info/currying-partials"
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 1,
+    "title": "MDN: JavaScript modules",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 2,
+    "title": "MDN: Namespace (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Namespace"
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 3,
+    "title": "javascript.info: Modules, introduction",
+    "url": "https://javascript.info/modules-intro"
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 4,
+    "title": "MDN: IIFE (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/IIFE"
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 1,
+    "title": "MDN: Memoization (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Memoization"
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 2,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 3,
+    "title": "MDN: Array.prototype.toSorted()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted"
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 4,
+    "title": "MDN: Object.freeze()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze"
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 5,
+    "title": "javascript.info: Automated testing with Mocha",
+    "url": "https://javascript.info/testing-mocha"
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 1,
+    "title": "javascript.info: Automated testing with Mocha",
+    "url": "https://javascript.info/testing-mocha"
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 2,
+    "title": "javascript.info: Functions",
+    "url": "https://javascript.info/function-basics"
+  },
+  {
+    "question_ID": "mixins",
+    "position": 1,
+    "title": "javascript.info: Mixins",
+    "url": "https://javascript.info/mixins"
+  },
+  {
+    "question_ID": "mixins",
+    "position": 2,
+    "title": "MDN: extends",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
+  },
+  {
+    "question_ID": "mixins",
+    "position": 3,
+    "title": "javascript.info: Class inheritance",
+    "url": "https://javascript.info/class-inheritance"
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 1,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 3,
+    "title": "MDN: Object-oriented programming",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 4,
+    "title": "javascript.info: Prototypal inheritance",
+    "url": "https://javascript.info/prototype-inheritance"
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 5,
+    "title": "javascript.info: Class inheritance",
+    "url": "https://javascript.info/class-inheritance"
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 1,
+    "title": "MDN: Function() constructor",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/Function"
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 2,
+    "title": "MDN: eval()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval"
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 3,
+    "title": "MDN: Functions (reference)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions"
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 4,
+    "title": "javascript.info: The \"new Function\" syntax",
+    "url": "https://javascript.info/new-function"
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 1,
+    "title": "MDN: First-class function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 3,
+    "title": "MDN: Memoization (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Memoization"
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 4,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 5,
+    "title": "MDN: Object.freeze()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 1,
+    "title": "MDN: OOP (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/OOP"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 2,
+    "title": "MDN: Object-oriented programming",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 3,
+    "title": "MDN: First-class function (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 4,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 5,
+    "title": "MDN: Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 6,
+    "title": "MDN: extends",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 1,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 2,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 3,
+    "title": "MDN: extends",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
   }
 ]

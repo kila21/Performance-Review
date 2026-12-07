@@ -20,7 +20,8 @@
   font-weight: bold;
   color: var(--sapTitleColor);
 }
-.jsProse ul {
+.jsProse ul,
+.jsProse ol {
   margin: 0 0 0.75rem;
   padding-left: 1.5rem;
 }
@@ -80,4 +81,20 @@
   display: block;
   margin-top: 0.5rem;
   line-height: 1.5;
+}
+
+/* Code blocks in answer texts (``` fenced blocks) */
+.jsProse pre {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  background: var(--sapNeutralBackground, #f5f6f7);
+  font-family: var(--sapFontFamilyMonospace, "72Mono", monospace);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.jsProse pre code {
+  padding: 0;
+  background: none;
 }

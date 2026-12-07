@@ -718,5 +718,599 @@
     "position": 3,
     "kind_code": "note",
     "text": "A detached buffer (after `transfer()` or `postMessage`) has `byteLength` 0 and can no longer be used."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Give functions verb names that say what they do: `getAge`, `calcSum`, `createForm`, `checkPermission`."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Prefer parameters and local variables over reading and changing outer variables."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't put a line break right after `return`: JavaScript inserts a semicolon there and the function returns `undefined`."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use function declarations for normal named functions; use expressions (or arrows) for callbacks and conditionally created functions."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A function expression in a `var` is hoisted as `undefined`: calling it early throws `TypeError: ... is not a function`."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't declare functions inside blocks in non-strict code: browsers handle it inconsistently."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use arrow functions for callbacks inside methods so they see the method's `this`."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Passing `obj.method` as a callback (to `setTimeout`, an event, an array method) loses `this`; wrap it or `bind` it."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't use arrow functions as object methods: they don't get the object as `this`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `bind` (or an arrow wrapper) when you pass a method as a callback, so it keeps its `this`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Prefer spread `fn(...args)` over `fn.apply(null, args)`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`bind` returns a new function object: properties you set on the original function (like `fn.test = 5`) are not on the bound one."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use rest parameters `(...args)` instead of `arguments` in new code."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`arguments` inside an arrow function is not the arrow's arguments, but those of the enclosing function."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`arguments.length` is the number of arguments passed; `fn.length` is the number of parameters declared."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use default parameters for optional arguments instead of `||` checks in the body."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`x = x || defaultValue` also replaces `0`, `\"\"` and `false`; use `??` or a default parameter."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "For more than one or two optional arguments, use an options object with destructuring defaults."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Keep inline anonymous callbacks short; move longer logic into a named function."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Code after an asynchronous call (like `setTimeout`) runs before its callback; don't read the callback's result right after the call."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 3,
+    "kind_code": "note",
+    "text": "A function that takes functions as arguments (or returns one) is called a higher-order function; `map`, `filter` and `setTimeout` are examples."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use arrow functions for callbacks and short helpers, especially inside methods that use `this`."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use an arrow function as an object method or prototype method: `this` won't be the object."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`() => { a: 1 }` returns `undefined`; write `() => ({ a: 1 })` to return an object."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "If you're about to write a comment that explains what the next block does, extract the block into a function with that name instead."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Avoid functions whose name hides extra work, like a `get…` function that also changes the page."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Two independent actions usually deserve two functions, even if they are usually called together."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Put methods on the prototype (or in a `class` body) so all instances share one copy."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't replace `F.prototype` with a new object; add properties to it, or you lose `constructor`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't extend built-in prototypes like `Array.prototype`, except to polyfill a standard method."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Name constructors with a capital letter and always call them with `new` (or use a `class`, which enforces it)."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Put shared methods on the prototype, not inside the constructor, so instances don't each get a copy."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Calling a constructor without `new` doesn't create an object; in non-strict code `this.x = ...` then writes to the global object."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write methods with the shorthand syntax `name() { ... }`."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Passing `obj.method` as a callback loses `this`; pass `obj.method.bind(obj)` or `() => obj.method()`."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't define methods as arrow functions; they don't receive the object as `this`."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`!obj instanceof Class` is always `false`; write `!(obj instanceof Class)`."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Check for arrays with `Array.isArray(x)`, which works across frames and realms."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`instanceof` only proves that the prototype is in the chain, not that the constructor actually ran for this object."
+  },
+  {
+    "question_ID": "iife",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "In new code, prefer ES modules and `let`/`const` blocks for private scope; use an IIFE when you need an async context or a multi-statement `const`."
+  },
+  {
+    "question_ID": "iife",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`function () {}()` is a `SyntaxError`: at the start of a statement `function` starts a declaration. Wrap the function in parentheses."
+  },
+  {
+    "question_ID": "iife",
+    "position": 3,
+    "kind_code": "note",
+    "text": "An IIFE is just a function expression plus a call; arrow and async functions work too."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use promises or `async`/`await` for sequences of asynchronous steps instead of nested callbacks."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "In a promise chain, always `return` the next promise from `then`; otherwise the next step doesn't wait for it."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Handle errors once at the end: one `.catch()` for a chain, or one `try`/`catch` around the `await`s."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write the base case first, and make sure every recursive call gets closer to it."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Very deep data (tens of thousands of levels) can overflow the stack; use a loop for it."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Recursive code is often shorter and easier to maintain for trees and nested data; a loop is usually more memory-efficient."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Converting a declaration to `const f = () => {}` breaks calls that come before it."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Call function expressions and arrow functions only after the line that defines them."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't declare functions inside blocks in non-strict code: engines handle it differently."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Name your functions (also function expressions): stack traces and debugger call stacks become much easier to read."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 2,
+    "kind_code": "note",
+    "text": "Asynchronous callbacks don't run in the middle of other code: they run only after the current code has finished."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "A `RangeError: Maximum call stack size exceeded` usually means unintended infinite recursion, for example a setter that assigns to its own property."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use rest parameters instead of `arguments` for functions with a variable number of arguments."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `{ unwanted, ...rest } = obj` to remove properties without changing `obj`."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "The rest parameter must be last and can't have a default: `(...args, last)` and `(...args = [])` are syntax errors."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `class` and `extends` for inheritance in new code; it is the clearest syntax over prototypes."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't change the prototype of existing objects with `Object.setPrototypeOf` or `__proto__ =`; it is slow. Set it at creation."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Prefer composition over inheritance unless the subclass really is a special case of the parent."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Prefer array methods like `map` and `filter` over hand-written loops when they express the intent directly."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A wrapper should forward `this` and all arguments (`fn.apply(this, args)`); otherwise decorated methods break."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 3,
+    "kind_code": "note",
+    "text": "A decorated function doesn't keep custom properties of the original function."
+  },
+  {
+    "question_ID": "currying",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use currying (or partial application) to create small, specialised functions from a general one."
+  },
+  {
+    "question_ID": "currying",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Functions with rest parameters or default parameters don't report the right `length`, so automatic currying can't know when to call them."
+  },
+  {
+    "question_ID": "currying",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Currying splits every argument into a step; partial application with `bind` fixes some arguments at once."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't memoize functions with side effects or results that change over time (random values, current time, data from a server)."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "An unbounded cache grows forever; limit its size or use a `WeakMap` for object keys."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Add memoization as a decorator so the original function stays simple and the caching is reusable."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Give partial functions descriptive names (`double`, `sendToAdmin`) so the fixed arguments are self-explanatory."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`bind` fixes `this` permanently; use a wrapper if the partial function will be used as a method."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Bound functions report a smaller `length`: the target's length minus the fixed arguments."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use ES modules for new code: explicit imports and exports instead of shared globals."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `import * as Name` or `as` renaming when two modules export the same name."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`export *` in a barrel module can expose more than you intended; re-export names explicitly where it matters."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Prefer `toSorted`, `toReversed`, `map`, `filter` and spread over methods that change their input."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 2,
+    "kind_code": "note",
+    "text": "MDN: memoization fits functions that return the same result for the same inputs and have no side effects, which is exactly what makes a function pure."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`Object.freeze` is shallow: nested objects and arrays can still be changed."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Give every function a clearly described task and well-defined input and output; it makes testing easy and the design better."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "One test checks one thing: split assertions into separate `it` blocks."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Functions that read global state, the clock or random numbers internally are hard to test; pass those values in."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "A mixin method can silently overwrite a class method with the same name; check names when mixing in."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Keep mixins small and focused on one capability (events, serialization, ...)."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 3,
+    "kind_code": "note",
+    "text": "If you only need another object's behaviour, composition (keep it as a property and delegate) is often simpler than a mixin."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use classes (prototypal) when you create many objects of a kind; use factories when you need a few objects with strong privacy."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Factory functions create new method functions for every object; avoid them for large numbers of instances."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Classes now have `#private` fields, which removes the main reason many developers used factories."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Never build a `Function` body from user input: it executes arbitrary code."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A `Function`-created function can't read local variables; pass everything as parameters."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Strict Content Security Policies block `eval()` and `Function()`, so code using them may fail in production."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `map`, `filter`, `reduce` and the copying array methods for data transformations."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Write small single-purpose functions and combine them."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Copies made with spread or `slice` are shallow: nested objects are still shared."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use objects/classes for things with identity and lifecycle, and pure functions for calculations on data."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Prefer composition over deep inheritance hierarchies."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 3,
+    "kind_code": "note",
+    "text": "JavaScript's `class` is built on prototypes; its OOP is closer to delegation than to classical inheritance."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "When overriding a method in a child factory, store the parent's method in a variable first and call that."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use factories with per-object methods for thousands of objects; prototype methods are shared and use less memory."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Classes with `#private` fields give privacy and shared methods; prefer them unless you need the factory style."
   }
 ]

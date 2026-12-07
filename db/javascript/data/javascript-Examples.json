@@ -1141,5 +1141,905 @@
     "code": "const buffer = new ArrayBuffer(8, { maxByteLength: 16 });\nconst tracking = new Float32Array(buffer);    // no length: tracks the buffer\nconsole.log(tracking.length);\nbuffer.resize(16);\nconsole.log(tracking.length);\n\nconst moved = buffer.transfer();\nconsole.log(buffer.detached, buffer.byteLength, moved.byteLength);",
     "output": "2\n4\ntrue 0 16",
     "explanation": "The length-tracking view grows with the buffer. After `transfer()` the old buffer is detached and empty; the bytes now belong to `moved`."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 1,
+    "title": "Define once, call many times",
+    "language": "javascript",
+    "code": "function square(number) {\n  return number * number;\n}\nconsole.log(square(4), square(5));\n\nfunction noReturn() {}\nconsole.log(noReturn());",
+    "output": "16 25\nundefined",
+    "explanation": "The same code runs with different arguments. A function without `return` gives `undefined`."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 2,
+    "title": "Objects are passed by sharing",
+    "language": "javascript",
+    "code": "function updateBrand(obj) {\n  obj.brand = \"Toyota\";  // changes the shared object\n  obj = null;            // only changes the local parameter\n}\nconst car = { brand: \"Honda\" };\nupdateBrand(car);\nconsole.log(car.brand);",
+    "output": "Toyota",
+    "explanation": "The property change is visible to the caller; reassigning `obj` inside the function is not."
+  },
+  {
+    "question_ID": "function-purpose",
+    "position": 3,
+    "title": "Functions are values",
+    "language": "javascript",
+    "code": "const sayHello = () => \"Hello, \";\nfunction greeting(makeHello, name) {\n  return makeHello() + name;\n}\nconsole.log(greeting(sayHello, \"JavaScript!\"));\nconsole.log(typeof sayHello);",
+    "output": "Hello, JavaScript!\nfunction",
+    "explanation": "`sayHello` is stored in a variable and passed to another function, which calls it."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 1,
+    "title": "Hoisting: declaration vs expression",
+    "language": "javascript",
+    "code": "console.log(declared(2));\nfunction declared(n) {\n  return n * 2;\n}\n\ntry {\n  expressed(2);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconst expressed = function (n) {\n  return n * 2;\n};",
+    "output": "4\nReferenceError: Cannot access 'expressed' before initialization",
+    "explanation": "The declaration can be called before it appears. The expression stored in a `const` can't be used before its line runs."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 2,
+    "title": "Named function expression",
+    "language": "javascript",
+    "code": "const factorial = function fac(n) {\n  return n < 2 ? 1 : n * fac(n - 1);\n};\nconsole.log(factorial(5));\nconsole.log(factorial.name);\nconsole.log(typeof fac);",
+    "output": "120\nfac\nundefined",
+    "explanation": "Inside the function, `fac` refers to itself. Outside, only `factorial` exists, so `typeof fac` is `\"undefined\"`."
+  },
+  {
+    "question_ID": "function-declaration-types",
+    "position": 3,
+    "title": "Choosing a function conditionally",
+    "language": "javascript",
+    "code": "const age = 16;\nconst welcome = age < 18\n  ? function () { return \"Hello!\"; }\n  : function () { return \"Greetings!\"; };\nconsole.log(welcome());",
+    "output": "Hello!",
+    "explanation": "Expressions can be created conditionally; a declaration inside an `if` block would only be visible in that block."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 1,
+    "title": "Same function, different calls",
+    "language": "javascript",
+    "code": "\"use strict\";\nfunction whoAmI() {\n  return this ? this.name : this;\n}\nconst ana = { name: \"Ana\", whoAmI };\nconst ben = { name: \"Ben\", whoAmI };\n\nconsole.log(ana.whoAmI());\nconsole.log(ben.whoAmI());\nconsole.log(whoAmI());\nconsole.log(whoAmI.call({ name: \"Cleo\" }));",
+    "output": "Ana\nBen\nundefined\nCleo",
+    "explanation": "The function is the same; `this` depends only on how it is called."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 2,
+    "title": "Losing this and getting it back",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst user = {\n  name: \"John\",\n  sayHi() {\n    return `Hi, ${this?.name}`;\n  }\n};\nconst extracted = user.sayHi;\nconsole.log(user.sayHi());\nconsole.log(extracted());\nconsole.log(user.sayHi.bind(user)());",
+    "output": "Hi, John\nHi, undefined\nHi, John",
+    "explanation": "Called through `user`, `this` is `user`. The extracted copy is a plain call, so `this` is `undefined`. `bind` fixes it."
+  },
+  {
+    "question_ID": "function-context",
+    "position": 3,
+    "title": "Arrow callbacks keep the outer this",
+    "language": "javascript",
+    "code": "const group = {\n  title: \"Our group\",\n  students: [\"John\", \"Pete\"],\n  list() {\n    this.students.forEach((s) => console.log(this.title + \": \" + s));\n  }\n};\ngroup.list();",
+    "output": "Our group: John\nOur group: Pete",
+    "explanation": "The arrow function takes `this` from `list()`, where it is `group`. A regular `function` callback would get `undefined` as `this`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 1,
+    "title": "call and apply",
+    "language": "javascript",
+    "code": "function add(c, d) {\n  return this.a + this.b + c + d;\n}\nconst o = { a: 1, b: 3 };\nconsole.log(add.call(o, 5, 7));\nconsole.log(add.apply(o, [10, 20]));\n\nconst numbers = [5, 6, 2, 3, 7];\nconsole.log(Math.max.apply(null, numbers), Math.max(...numbers));",
+    "output": "16\n34\n7 7",
+    "explanation": "Both call `add` with `this = o`; only the way arguments are passed differs. Spread does the same job as `apply`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 2,
+    "title": "bind for callbacks and partial functions",
+    "language": "javascript",
+    "code": "const counter = {\n  count: 0,\n  increment() {\n    this.count++;\n    return this.count;\n  }\n};\nconst inc = counter.increment.bind(counter);\ninc();\nconsole.log(inc(), counter.count);\n\nfunction mul(a, b) {\n  return a * b;\n}\nconst double = mul.bind(null, 2);\nconsole.log(double(3), double(5));",
+    "output": "2 2\n6 10",
+    "explanation": "`inc` keeps `counter` as `this` wherever it is called. `double` has the first argument fixed to `2`."
+  },
+  {
+    "question_ID": "setting-context",
+    "position": 3,
+    "title": "A bound function can't be re-bound",
+    "language": "javascript",
+    "code": "function f() {\n  return this.name;\n}\nconst g = f.bind({ name: \"John\" });\nconst h = g.bind({ name: \"Pete\" });\nconsole.log(g(), h(), g.call({ name: \"Ann\" }));",
+    "output": "John John John",
+    "explanation": "The first `bind` wins; later `bind` or `call` can't change `this`."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 1,
+    "title": "Reading all arguments",
+    "language": "javascript",
+    "code": "function myConcat(separator) {\n  let result = \"\";\n  for (let i = 1; i < arguments.length; i++) {\n    result += arguments[i] + separator;\n  }\n  return result;\n}\nconsole.log(myConcat(\", \", \"red\", \"orange\", \"blue\"));\nconsole.log(myConcat.length);",
+    "output": "red, orange, blue, \n1",
+    "explanation": "Only `separator` is declared, but `arguments` also holds the extra values. `myConcat.length` counts declared parameters only."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 2,
+    "title": "Not an array",
+    "language": "javascript",
+    "code": "function sortArgs() {\n  try {\n    arguments.sort();\n  } catch (e) {\n    console.log(e.message);\n  }\n  return Array.from(arguments).sort();\n}\nconsole.log(sortArgs(5, 3, 7, 1));",
+    "output": "arguments.sort is not a function\n[ 1, 3, 5, 7 ]",
+    "explanation": "`arguments` has no `sort`; converting it to an array first works."
+  },
+  {
+    "question_ID": "arguments-keyword",
+    "position": 3,
+    "title": "Rest parameters instead",
+    "language": "javascript",
+    "code": "const sum = (...numbers) => numbers.reduce((total, n) => total + n, 0);\nconsole.log(sum(1, 2, 3), sum());\n\nfunction outer() {\n  const inner = () => arguments[0];  // the arrow uses outer's arguments\n  return inner(\"ignored\");\n}\nconsole.log(outer(\"from outer\"));",
+    "output": "6 0\nfrom outer",
+    "explanation": "The rest parameter is a real array and works in arrow functions. An arrow function's `arguments` is the surrounding function's."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 1,
+    "title": "Default parameters: only undefined triggers them",
+    "language": "javascript",
+    "code": "function test(num = 1) {\n  return num;\n}\nconsole.log([test(), test(undefined), test(null), test(0), test(\"\")]);",
+    "output": "[ 1, 1, null, 0, '' ]",
+    "explanation": "The default is used for a missing argument and for `undefined`; `null`, `0` and `\"\"` are kept."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 2,
+    "title": "Evaluated at call time, using earlier parameters",
+    "language": "javascript",
+    "code": "function append(value, array = []) {\n  array.push(value);\n  return array;\n}\nconsole.log(append(1), append(2));\n\nfunction greet(name, greeting = \"Hi\", message = `${greeting} ${name}`) {\n  return message;\n}\nconsole.log(greet(\"David\"), greet(\"David\", \"Hello\"));",
+    "output": "[ 1 ] [ 2 ]\nHi David Hello David",
+    "explanation": "Each call gets a new empty array, so the calls don't share it. `message` is built from the earlier parameters."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 3,
+    "title": "|| vs ?? in the body",
+    "language": "javascript",
+    "code": "function showCount(count) {\n  return [count || \"unknown\", count ?? \"unknown\"];\n}\nconsole.log(showCount(0));\nconsole.log(showCount(null));\nconsole.log(showCount());",
+    "output": "[ 'unknown', 0 ]\n[ 'unknown', 'unknown' ]\n[ 'unknown', 'unknown' ]",
+    "explanation": "`||` wrongly replaces `0`; `??` keeps it and only replaces `null` and `undefined`."
+  },
+  {
+    "question_ID": "optional-arguments",
+    "position": 4,
+    "title": "An options object with defaults",
+    "language": "javascript",
+    "code": "function createUser({ name = \"Guest\", admin = false, theme = \"light\" } = {}) {\n  return `${name} (admin: ${admin}, theme: ${theme})`;\n}\nconsole.log(createUser());\nconsole.log(createUser({ admin: true }));\nconsole.log(createUser({ theme: \"dark\", name: \"Ana\" }));",
+    "output": "Guest (admin: false, theme: light)\nGuest (admin: true, theme: light)\nAna (admin: false, theme: dark)",
+    "explanation": "The caller passes only the settings it needs, in any order. `= {}` makes a call without arguments work."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 1,
+    "title": "Passing behaviour as a callback",
+    "language": "javascript",
+    "code": "function ask(answer, yes, no) {\n  if (answer) yes();\n  else no();\n}\nconst showOk = () => console.log(\"You agreed.\");\nconst showCancel = () => console.log(\"You canceled.\");\nask(true, showOk, showCancel);\nask(false, showOk, showCancel);",
+    "output": "You agreed.\nYou canceled.",
+    "explanation": "`ask` decides which callback to call; the caller decides what each callback does."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 2,
+    "title": "Synchronous vs asynchronous callback",
+    "language": "javascript",
+    "code": "let value = 1;\n[1].forEach(() => { value = 2; });\nconsole.log(\"after forEach:\", value);\n\nlet later = 1;\nsetTimeout(() => {\n  later = 2;\n  console.log(\"in setTimeout:\", later);\n}, 0);\nconsole.log(\"after setTimeout:\", later);",
+    "output": "after forEach: 2\nafter setTimeout: 1\nin setTimeout: 2",
+    "explanation": "The `forEach` callback ran before the next line. The `setTimeout` callback runs only after the current code finished, so `later` is still `1` at first."
+  },
+  {
+    "question_ID": "callbacks-anonymous-functions",
+    "position": 3,
+    "title": "Anonymous inline functions",
+    "language": "javascript",
+    "code": "const nums = [5, 1, 10];\nconsole.log(nums.map(function (n) { return n * 2; }));\nconsole.log([...nums].sort((a, b) => a - b));\n\nconst triple = (n) => n * 3;\nconsole.log(triple.name, triple(4));",
+    "output": "[ 10, 2, 20 ]\n[ 1, 5, 10 ]\ntriple 12",
+    "explanation": "Both callbacks have no name of their own. An arrow assigned to a variable takes the variable's name."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 1,
+    "title": "Syntax forms",
+    "language": "javascript",
+    "code": "const sum = (a, b) => a + b;\nconst double = n => n * 2;\nconst sayHi = () => \"Hi\";\nconst withBlock = (a, b) => {\n  const result = a + b;\n  return result;\n};\nconst wrong = () => { foo: 1 };\nconst right = () => ({ foo: 1 });\nconsole.log(sum(1, 2), double(3), sayHi(), withBlock(2, 2), wrong(), right());",
+    "output": "3 6 Hi 4 undefined { foo: 1 }",
+    "explanation": "`wrong` returns `undefined`: its braces are a block with a label `foo`. Parentheses make it an object literal."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 2,
+    "title": "this: method vs arrow",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst obj = {\n  i: 10,\n  arrow: () => typeof this,\n  regular() {\n    return this.i;\n  },\n  delayed() {\n    return [1, 2].map(() => this.i);  // arrow inside a method\n  }\n};\nconsole.log(obj.arrow(), obj.regular(), obj.delayed());",
+    "output": "object 10 [ 10, 10 ]",
+    "explanation": "The arrow method doesn't get `obj` as `this` (at the top of this Node.js file `this` is `module.exports`, an object). The arrow inside `delayed` sees the method's `this`."
+  },
+  {
+    "question_ID": "arrow-functions",
+    "position": 3,
+    "title": "No new, no prototype, no own arguments",
+    "language": "javascript",
+    "code": "const Foo = () => {};\nconsole.log(\"prototype\" in Foo);\ntry {\n  new Foo();\n} catch (e) {\n  console.log(e.message);\n}\n\nfunction outer(n) {\n  const f = () => arguments[0] + n;\n  return f();\n}\nconsole.log(outer(3));",
+    "output": "false\nFoo is not a constructor\n6",
+    "explanation": "Arrows can't be constructors. `arguments` inside `f` belongs to `outer`."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 1,
+    "title": "Before: a nested loop with a label",
+    "language": "javascript",
+    "code": "function showPrimes(n) {\n  const primes = [];\n  nextPrime: for (let i = 2; i < n; i++) {\n    for (let j = 2; j < i; j++) {\n      if (i % j === 0) continue nextPrime;\n    }\n    primes.push(i);\n  }\n  return primes;\n}\nconsole.log(showPrimes(20));",
+    "output": "[\n   2,  3,  5,  7,\n  11, 13, 17, 19\n]",
+    "explanation": "It works, but you have to read the inner loop to understand what it checks."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 2,
+    "title": "After: the check has its own name",
+    "language": "javascript",
+    "code": "function isPrime(n) {\n  for (let i = 2; i < n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}\n\nfunction showPrimes(n) {\n  const primes = [];\n  for (let i = 2; i < n; i++) {\n    if (isPrime(i)) primes.push(i);\n  }\n  return primes;\n}\nconsole.log(showPrimes(20), isPrime(7));",
+    "output": "[\n   2,  3,  5,  7,\n  11, 13, 17, 19\n] true",
+    "explanation": "`showPrimes` now reads like its description, and `isPrime` can be reused and tested on its own."
+  },
+  {
+    "question_ID": "when-to-extract-function",
+    "position": 3,
+    "title": "Splitting two actions",
+    "language": "javascript",
+    "code": "// one function, one action\nconst calcTotal = (items) => items.reduce((sum, item) => sum + item.price, 0);\nconst formatPrice = (amount) => `${amount.toFixed(2)} EUR`;\n\nconst cart = [{ price: 9.5 }, { price: 20 }];\nconsole.log(formatPrice(calcTotal(cart)));",
+    "output": "29.50 EUR",
+    "explanation": "Calculating and formatting are separate actions, so each has its own function; they can be combined freely."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 1,
+    "title": "Shared methods via the prototype",
+    "language": "javascript",
+    "code": "function Box(value) {\n  this.value = value;\n}\nBox.prototype.getValue = function () {\n  return this.value;\n};\n\nconst a = new Box(1);\nconst b = new Box(2);\nconsole.log(a.getValue(), b.getValue());\nconsole.log(a.getValue === b.getValue);\nconsole.log(Object.getPrototypeOf(a) === Box.prototype, a.constructor === Box);",
+    "output": "1 2\ntrue\ntrue true",
+    "explanation": "Both boxes use the same `getValue` function from `Box.prototype`; each box only stores its own `value`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 2,
+    "title": "Changing the prototype affects existing instances",
+    "language": "javascript",
+    "code": "function Ctor() {}\nconst p1 = new Ctor();\nCtor.prototype.prop = 1;\nconsole.log(p1.prop);\n\nconst arrow = () => {};\nconsole.log(typeof Ctor.prototype, typeof arrow.prototype);",
+    "output": "1\nobject undefined",
+    "explanation": "`p1` was created before `prop` was added, but finds it through the prototype. Arrow functions have no `prototype`."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 3,
+    "title": "Replacing the prototype loses constructor",
+    "language": "javascript",
+    "code": "function Rabbit() {}\nRabbit.prototype = { jumps: true };\nconst rabbit = new Rabbit();\nconsole.log(rabbit.jumps, rabbit.constructor === Rabbit);\n\nfunction Hare() {}\nHare.prototype.jumps = true;          // add instead of replace\nconsole.log(new Hare().constructor === Hare);",
+    "output": "true false\ntrue",
+    "explanation": "The new object has no `constructor`, so `rabbit.constructor` falls back to `Object`. Adding to the default prototype keeps it."
+  },
+  {
+    "question_ID": "function-prototype",
+    "position": 4,
+    "title": "Function.prototype is something else",
+    "language": "javascript",
+    "code": "function f() {}\nconsole.log(Object.getPrototypeOf(f) === Function.prototype);\nconsole.log(typeof Function.prototype.call, typeof Function.prototype.bind);\nconsole.log(f.prototype === Function.prototype);",
+    "output": "true\nfunction function\nfalse",
+    "explanation": "`f` inherits `call` and `bind` from `Function.prototype`; its own `f.prototype` is a separate object for instances."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 1,
+    "title": "A constructor function",
+    "language": "javascript",
+    "code": "function Car(make, year) {\n  this.make = make;\n  this.year = year;\n}\nCar.prototype.describe = function () {\n  return `${this.make} (${this.year})`;\n};\n\nconst car = new Car(\"Eagle\", 1993);\nconsole.log(car.make, car.describe());\nconsole.log(Object.getPrototypeOf(car) === Car.prototype);",
+    "output": "Eagle Eagle (1993)\ntrue",
+    "explanation": "`new` created the object, ran `Car` with `this` set to it, and linked it to `Car.prototype`, where `describe` lives."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 2,
+    "title": "Return rules",
+    "language": "javascript",
+    "code": "function BigUser() {\n  this.name = \"John\";\n  return { name: \"Godzilla\" };  // an object replaces this\n}\nfunction SmallUser() {\n  this.name = \"John\";\n  return 42;                    // a primitive is ignored\n}\nconsole.log(new BigUser().name, new SmallUser().name);",
+    "output": "Godzilla John",
+    "explanation": "Only a returned object overrides the new instance."
+  },
+  {
+    "question_ID": "function-as-constructor",
+    "position": 3,
+    "title": "Forgetting new, and new.target",
+    "language": "javascript",
+    "code": "\"use strict\";\nfunction User(name) {\n  if (!new.target) return new User(name);  // repair a call without new\n  this.name = name;\n}\nconsole.log(User(\"Ann\").name, new User(\"Bob\").name);\n\nfunction Plain(name) {\n  this.name = name;\n}\ntry {\n  Plain(\"Cleo\");\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\n\nconst Arrow = () => {};\ntry {\n  new Arrow();\n} catch (e) {\n  console.log(e.message);\n}",
+    "output": "Ann Bob\nTypeError: Cannot set properties of undefined (setting 'name')\nArrow is not a constructor",
+    "explanation": "Without `new`, `this` is `undefined` in strict mode, so `Plain` throws. `User` checks `new.target` and fixes the call. Arrow functions can't be constructed at all."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 1,
+    "title": "One function, two objects",
+    "language": "javascript",
+    "code": "function sayHi() {\n  return `Hello, my name is ${this.name}`;\n}\nconst manager = { name: \"Karina\", sayHi };\nconst intern = { name: \"Tyrone\", sayHi };\nconsole.log(manager.sayHi());\nconsole.log(intern.sayHi());",
+    "output": "Hello, my name is Karina\nHello, my name is Tyrone",
+    "explanation": "The same function returns different results, because `this` is the object before the dot."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 2,
+    "title": "Methods can change their object",
+    "language": "javascript",
+    "code": "const cart = {\n  items: [],\n  add(item) {\n    this.items.push(item);\n    return this;  // returning this allows chaining\n  },\n  count() {\n    return this.items.length;\n  }\n};\nconsole.log(cart.add(\"apple\").add(\"pear\").count());",
+    "output": "2",
+    "explanation": "`add` works on the object it was called on; returning `this` lets calls be chained."
+  },
+  {
+    "question_ID": "function-as-method",
+    "position": 3,
+    "title": "Losing this, and shorthand limits",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst user = {\n  name: \"John\",\n  sayHi() {\n    return \"Hi, \" + (this ? this.name : this);\n  },\n  arrow: () => typeof this\n};\nconst f = user.sayHi;\nconsole.log(user.sayHi(), f(), user.sayHi.bind(user)());\ntry {\n  new user.sayHi();\n} catch (e) {\n  console.log(e.message);\n}",
+    "output": "Hi, John Hi, undefined Hi, John\nuser.sayHi is not a constructor",
+    "explanation": "Called without `user`, `this` is `undefined`; `bind` restores it. Shorthand methods can't be used with `new`."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 1,
+    "title": "Classes and parent classes",
+    "language": "javascript",
+    "code": "class A {}\nclass B extends A {}\nconst a = new A();\nconst b = new B();\nconsole.log(a instanceof A, a instanceof B);\nconsole.log(b instanceof A, b instanceof B, b instanceof Object);",
+    "output": "true false\ntrue true true",
+    "explanation": "`b` is an instance of `B`, of its parent `A`, and of `Object`, because all three prototypes are in its chain."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 2,
+    "title": "Primitives and prototype-less objects",
+    "language": "javascript",
+    "code": "console.log(\"text\" instanceof String, new String(\"text\") instanceof String);\nconsole.log({} instanceof Object, Object.create(null) instanceof Object);\nconsole.log([] instanceof Array, [] instanceof Object);",
+    "output": "false true\ntrue false\ntrue true",
+    "explanation": "A string primitive is not an object. An object made with `Object.create(null)` has no `Object.prototype` in its chain."
+  },
+  {
+    "question_ID": "instanceof-operator",
+    "position": 3,
+    "title": "The result follows the prototype chain",
+    "language": "javascript",
+    "code": "function C() {}\nconst o = new C();\nconsole.log(o instanceof C);\nC.prototype = {};      // replace the prototype\nconsole.log(o instanceof C, new C() instanceof C);\n\nclass Even {\n  static [Symbol.hasInstance](n) {\n    return n % 2 === 0;\n  }\n}\nconsole.log(2 instanceof Even, 3 instanceof Even);\nconsole.log(!(o instanceof C), !o instanceof C);",
+    "output": "true\nfalse true\ntrue false\ntrue false",
+    "explanation": "After the replacement, the old object no longer has `C.prototype` in its chain. `Symbol.hasInstance` decides the result for `Even`. The last line shows the negation pitfall."
+  },
+  {
+    "question_ID": "iife",
+    "position": 1,
+    "title": "A private scope",
+    "language": "javascript",
+    "code": "(function () {\n  var message = \"Hello\";\n  console.log(message);\n})();\nconsole.log(typeof message);",
+    "output": "Hello\nundefined",
+    "explanation": "`message` exists only inside the IIFE; nothing leaks out."
+  },
+  {
+    "question_ID": "iife",
+    "position": 2,
+    "title": "Module pattern: private state",
+    "language": "javascript",
+    "code": "const counter = (() => {\n  let count = 0;            // private\n  return {\n    increment: () => ++count,\n    get value() {\n      return count;\n    }\n  };\n})();\ncounter.increment();\ncounter.increment();\nconsole.log(counter.value, counter.count);",
+    "output": "2 undefined",
+    "explanation": "Only the returned methods can reach `count`; `counter.count` is `undefined`."
+  },
+  {
+    "question_ID": "iife",
+    "position": 3,
+    "title": "A const value from several statements, and async",
+    "language": "javascript",
+    "code": "const config = (() => {\n  try {\n    return JSON.parse('{\"debug\": true}');\n  } catch {\n    return { debug: false };\n  }\n})();\nconsole.log(config);\n\n(async () => {\n  const result = await Promise.resolve(42);\n  console.log(\"awaited\", result);\n})();",
+    "output": "{ debug: true }\nawaited 42",
+    "explanation": "The first IIFE lets `config` be a `const` even though computing it needs `try`/`catch`. The async IIFE allows `await` in a non-async context."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 1,
+    "title": "The pyramid",
+    "language": "javascript",
+    "code": "function doStep(init, add, callback) {\n  setTimeout(() => callback(null, init + add), 10);\n}\n\ndoStep(0, 1, (err1, result1) => {\n  if (err1) return console.log(err1);\n  doStep(result1, 2, (err2, result2) => {\n    if (err2) return console.log(err2);\n    doStep(result2, 3, (err3, result3) => {\n      if (err3) return console.log(err3);\n      console.log(\"callbacks:\", result3);\n    });\n  });\n});",
+    "output": "callbacks: 6",
+    "explanation": "Each step nests inside the previous one, and each level needs its own error check."
+  },
+  {
+    "question_ID": "callback-hell",
+    "position": 2,
+    "title": "The same steps with promises and async/await",
+    "language": "javascript",
+    "code": "const doStep = (init, add) =>\n  new Promise((resolve) => setTimeout(() => resolve(init + add), 10));\n\ndoStep(0, 1)\n  .then((r1) => doStep(r1, 2))\n  .then((r2) => doStep(r2, 3))\n  .then((r3) => console.log(\"promises:\", r3))\n  .catch((error) => console.log(error));\n\n(async () => {\n  try {\n    const r1 = await doStep(0, 1);\n    const r2 = await doStep(r1, 2);\n    const r3 = await doStep(r2, 3);\n    console.log(\"async/await:\", r3);\n  } catch (error) {\n    console.log(error);\n  }\n})();",
+    "output": "promises: 6\nasync/await: 6",
+    "explanation": "Both versions are flat and handle errors in one place. The result is the same: 0 + 1 + 2 + 3 = 6."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 1,
+    "title": "Base case and recursive step",
+    "language": "javascript",
+    "code": "function factorial(n) {\n  if (n <= 1) return 1;        // base case\n  return n * factorial(n - 1); // recursive step\n}\nconsole.log(factorial(5), factorial(10));\n\nfunction countdown(n) {\n  if (n === 0) return console.log(\"lift off\");\n  console.log(n);\n  countdown(n - 1);\n}\ncountdown(3);",
+    "output": "120 3628800\n3\n2\n1\nlift off",
+    "explanation": "Each call works on a smaller number until the base case stops the recursion."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 2,
+    "title": "Walking a nested structure",
+    "language": "javascript",
+    "code": "const company = {\n  sales: [{ name: \"John\", salary: 1000 }, { name: \"Alice\", salary: 1600 }],\n  development: {\n    sites: [{ name: \"Peter\", salary: 2000 }, { name: \"Alex\", salary: 1800 }],\n    internals: [{ name: \"Jack\", salary: 1300 }]\n  }\n};\n\nfunction sumSalaries(department) {\n  if (Array.isArray(department)) {\n    return department.reduce((sum, person) => sum + person.salary, 0);\n  }\n  let sum = 0;\n  for (const sub of Object.values(department)) sum += sumSalaries(sub);\n  return sum;\n}\nconsole.log(sumSalaries(company));",
+    "output": "7700",
+    "explanation": "An array of people is the base case. An object of departments is handled by calling the function on each sub-department, however deep the nesting goes."
+  },
+  {
+    "question_ID": "recursion",
+    "position": 3,
+    "title": "No base case: stack overflow",
+    "language": "javascript",
+    "code": "function loop(x) {\n  return loop(x + 1);  // never stops\n}\ntry {\n  loop(0);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "RangeError: Maximum call stack size exceeded",
+    "explanation": "Every call adds a frame to the call stack until the engine's limit is reached."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 1,
+    "title": "Declaration vs expressions",
+    "language": "javascript",
+    "code": "console.log(declared());\nfunction declared() {\n  return \"declared works\";\n}\n\ntry {\n  viaVar();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nvar viaVar = function () {};\n\ntry {\n  viaConst();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nconst viaConst = () => {};",
+    "output": "declared works\nTypeError: viaVar is not a function\nReferenceError: Cannot access 'viaConst' before initialization",
+    "explanation": "Only the declaration can be called early. The `var` holds `undefined` until its line runs; the `const` can't be touched at all."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 2,
+    "title": "Hoisting inside a block in strict mode",
+    "language": "javascript",
+    "code": "\"use strict\";\n{\n  console.log(inner());  // works: hoisted to the top of the block\n  function inner() {\n    return \"inner\";\n  }\n}\nconsole.log(typeof inner);  // not visible outside the block",
+    "output": "inner\nundefined",
+    "explanation": "In strict mode the declaration belongs to its block."
+  },
+  {
+    "question_ID": "function-hoisting",
+    "position": 3,
+    "title": "Main code first, helpers below",
+    "language": "javascript",
+    "code": "console.log(formatTotal([10, 20, 5]));\n\nfunction formatTotal(prices) {\n  return `Total: ${sum(prices)} EUR`;\n}\nfunction sum(numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}",
+    "output": "Total: 35 EUR",
+    "explanation": "Because declarations are hoisted, the top of the file can read like a summary while the details follow below."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 1,
+    "title": "Push and pop",
+    "language": "javascript",
+    "code": "const stack = [];\nfunction enter(name) {\n  stack.push(name);\n  console.log(\"call  \", stack.join(\" > \"));\n}\nfunction leave() {\n  console.log(\"return\", stack.join(\" > \"));\n  stack.pop();\n}\n\nfunction sayHi() {\n  enter(\"sayHi\");\n  leave();\n}\nfunction greeting() {\n  enter(\"greeting\");\n  sayHi();\n  leave();\n}\ngreeting();",
+    "output": "call   greeting\ncall   greeting > sayHi\nreturn greeting > sayHi\nreturn greeting",
+    "explanation": "This simulates the real stack: `greeting` is pushed, then `sayHi` on top of it. `sayHi` returns first, then `greeting` resumes and returns."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 2,
+    "title": "Asynchronous callbacks wait for an empty stack",
+    "language": "javascript",
+    "code": "function main() {\n  setTimeout(() => console.log(\"3. timeout callback\"), 0);\n  console.log(\"1. main runs\");\n  helper();\n}\nfunction helper() {\n  console.log(\"2. helper runs\");\n}\nmain();",
+    "output": "1. main runs\n2. helper runs\n3. timeout callback",
+    "explanation": "The `setTimeout` callback runs only after `main` and `helper` have finished and been popped."
+  },
+  {
+    "question_ID": "call-stack",
+    "position": 3,
+    "title": "Overflow",
+    "language": "javascript",
+    "code": "let depth = 0;\nfunction dive() {\n  depth++;\n  dive();\n}\ntry {\n  dive();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n  console.log(\"depth reached:\", depth > 1000);\n}",
+    "output": "RangeError: Maximum call stack size exceeded\ndepth reached: true",
+    "explanation": "Without a base case, frames pile up until the limit; the exact depth depends on the engine."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 1,
+    "title": "Gathering arguments",
+    "language": "javascript",
+    "code": "function showName(firstName, lastName, ...titles) {\n  return `${firstName} ${lastName}: ${titles.join(\", \")} (${titles.length})`;\n}\nconsole.log(showName(\"Julius\", \"Caesar\", \"Consul\", \"Imperator\"));\n\nconst sum = (...numbers) => numbers.reduce((total, n) => total + n, 0);\nconsole.log(sum(1, 2, 3), sum(), sum.length);",
+    "output": "Julius Caesar: Consul, Imperator (2)\n6 0 0",
+    "explanation": "`titles` gets only the extra arguments. `numbers` is an empty array when nothing is passed and doesn't count in `length`."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 2,
+    "title": "Destructured rest parameter",
+    "language": "javascript",
+    "code": "function ignoreFirst(...[, b, c]) {\n  return b + c;\n}\nconsole.log(ignoreFirst(1, 2, 3));\n\nfunction sortAll(...items) {\n  return items.sort((a, b) => a - b);\n}\nconsole.log(sortAll(5, 3, 7, 1));",
+    "output": "5\n[ 1, 3, 5, 7 ]",
+    "explanation": "The gathered array is unpacked right in the parameter list, skipping the first value. Being a real array, `items` can be sorted directly."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 3,
+    "title": "Rest in destructuring",
+    "language": "javascript",
+    "code": "const [first, ...others] = [1, 2, 3];\nconsole.log(first, others);\n\nconst user = { id: 7, name: \"Ana\", password: \"secret\" };\nconst { password, ...publicData } = user;\nconsole.log(publicData, user.password);\n\nfunction save(id, { password, ...data }) {\n  return `saving ${id}: ${JSON.stringify(data)}`;\n}\nconsole.log(save(7, user));",
+    "output": "1 [ 2, 3 ]\n{ id: 7, name: 'Ana' } secret\nsaving 7: {\"id\":7,\"name\":\"Ana\"}",
+    "explanation": "`...publicData` gathers every property except `password` into a new object; `user` itself is unchanged."
+  },
+  {
+    "question_ID": "rest-parameters",
+    "position": 4,
+    "title": "Rest vs spread",
+    "language": "javascript",
+    "code": "const max = (...nums) => Math.max(...nums);  // rest, then spread\nconst arr = [3, 5, 1];\nconsole.log(Math.max(arr), Math.max(...arr), max(...arr, 9));",
+    "output": "NaN 5 9",
+    "explanation": "In the parameter list `...` gathers; in the call it expands. `Math.max(arr)` gets one array and returns `NaN`."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 1,
+    "title": "The prototype chain",
+    "language": "javascript",
+    "code": "const animal = { eats: true, walk() { return `${this.name} walks`; } };\nconst rabbit = { jumps: true, name: \"Rabbit\", __proto__: animal };\nconst longEar = { earLength: 10, name: \"Long Ear\", __proto__: rabbit };\n\nconsole.log(longEar.walk(), longEar.jumps, longEar.eats);\nconsole.log(Object.keys(longEar));\nlongEar.eats = false;   // creates an own property\nconsole.log(longEar.eats, animal.eats);",
+    "output": "Long Ear walks true true\n[ 'earLength', 'name' ]\nfalse true",
+    "explanation": "Reads go up the chain; `this` in `walk` is `longEar`. Writing `eats` creates an own property and doesn't change `animal`."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 2,
+    "title": "Constructor functions vs. classes",
+    "language": "javascript",
+    "code": "function Base(name) { this.name = name; }\nBase.prototype.hello = function () { return \"Hi, \" + this.name; };\nfunction Derived(name) { Base.call(this, name); }\nObject.setPrototypeOf(Derived.prototype, Base.prototype);\nconsole.log(new Derived(\"old style\").hello());\n\nclass Animal {\n  constructor(name) { this.name = name; }\n  hello() { return \"Hi, \" + this.name; }\n}\nclass Rabbit extends Animal {\n  hello() { return super.hello() + \" (rabbit)\"; }\n}\nconst r = new Rabbit(\"class style\");\nconsole.log(r.hello(), r instanceof Animal);",
+    "output": "Hi, old style\nHi, class style (rabbit) true",
+    "explanation": "Both build the same kind of chain. The class version is shorter and gives `super` for calling the parent method."
+  },
+  {
+    "question_ID": "prototypal-inheritance",
+    "position": 3,
+    "title": "Object.create",
+    "language": "javascript",
+    "code": "const proto = { greet() { return \"Hello from \" + this.id; } };\nconst obj = Object.create(proto);\nobj.id = 1;\nconsole.log(obj.greet(), Object.getPrototypeOf(obj) === proto);\n\nconst dict = Object.create(null);\nconsole.log(typeof dict.toString);",
+    "output": "Hello from 1 true\nundefined",
+    "explanation": "`Object.create` sets the prototype directly. With `null` the object inherits nothing, not even `toString`."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 1,
+    "title": "Taking a function",
+    "language": "javascript",
+    "code": "function repeat(times, action) {\n  for (let i = 0; i < times; i++) action(i);\n}\nrepeat(3, (i) => console.log(\"step\", i));\n\nconst words = [\"pear\", \"fig\", \"banana\"];\nconsole.log(words.toSorted((a, b) => a.length - b.length));",
+    "output": "step 0\nstep 1\nstep 2\n[ 'fig', 'pear', 'banana' ]",
+    "explanation": "`repeat` and `toSorted` are higher-order: they run the logic you pass in."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 2,
+    "title": "Returning a function (factory)",
+    "language": "javascript",
+    "code": "function makeAdder(x) {\n  return (y) => x + y;\n}\nconst add5 = makeAdder(5);\nconst add10 = makeAdder(10);\nconsole.log(add5(2), add10(2));",
+    "output": "7 12",
+    "explanation": "Each returned function remembers its own `x` through a closure."
+  },
+  {
+    "question_ID": "higher-order-functions",
+    "position": 3,
+    "title": "A decorator: takes and returns a function",
+    "language": "javascript",
+    "code": "function withLogging(fn) {\n  return function (...args) {\n    const result = fn.apply(this, args);\n    console.log(`${fn.name}(${args.join(\", \")}) = ${result}`);\n    return result;\n  };\n}\nconst multiply = (a, b) => a * b;\nconst loggedMultiply = withLogging(multiply);\nloggedMultiply(3, 4);",
+    "output": "multiply(3, 4) = 12",
+    "explanation": "`withLogging` adds behaviour around any function without changing it."
+  },
+  {
+    "question_ID": "currying",
+    "position": 1,
+    "title": "Simple curry for two arguments",
+    "language": "javascript",
+    "code": "const curry = (f) => (a) => (b) => f(a, b);\nconst sum = (a, b) => a + b;\nconst curriedSum = curry(sum);\nconsole.log(curriedSum(1)(2));\nconst add10 = curriedSum(10);\nconsole.log(add10(5), add10(7));",
+    "output": "3\n15 17",
+    "explanation": "`curriedSum(10)` returns a function that remembers `10` and waits for the second number."
+  },
+  {
+    "question_ID": "currying",
+    "position": 2,
+    "title": "Advanced curry using fn.length",
+    "language": "javascript",
+    "code": "function curry(func) {\n  return function curried(...args) {\n    if (args.length >= func.length) return func.apply(this, args);\n    return (...more) => curried.apply(this, args.concat(more));\n  };\n}\nconst sum3 = (a, b, c) => a + b + c;\nconst curried = curry(sum3);\nconsole.log(curried(1, 2, 3), curried(1)(2, 3), curried(1)(2)(3));",
+    "output": "6 6 6",
+    "explanation": "The wrapper collects arguments until there are as many as `sum3` declares, then calls it."
+  },
+  {
+    "question_ID": "currying",
+    "position": 3,
+    "title": "Specialised loggers",
+    "language": "javascript",
+    "code": "function curry(func) {\n  return function curried(...args) {\n    if (args.length >= func.length) return func(...args);\n    return (...more) => curried(...args, ...more);\n  };\n}\nconst log = curry((date, importance, message) =>\n  console.log(`[${date}] ${importance}: ${message}`));\n\nconst logToday = log(\"2026-12-07\");\nconst debugToday = logToday(\"DEBUG\");\ndebugToday(\"cache miss\");\nlogToday(\"INFO\", \"server started\");\nlog(\"2026-12-08\", \"WARN\", \"disk almost full\");",
+    "output": "[2026-12-07] DEBUG: cache miss\n[2026-12-07] INFO: server started\n[2026-12-08] WARN: disk almost full",
+    "explanation": "Fixing the first arguments step by step creates `logToday` and `debugToday`; the full call still works."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 1,
+    "title": "A memoize decorator",
+    "language": "javascript",
+    "code": "function memoize(fn) {\n  const cache = new Map();\n  return function (arg) {\n    if (cache.has(arg)) return cache.get(arg);\n    const result = fn.call(this, arg);\n    cache.set(arg, result);\n    return result;\n  };\n}\n\nlet calls = 0;\nconst slowSquare = (n) => { calls++; return n * n; };\nconst fastSquare = memoize(slowSquare);\nconsole.log(fastSquare(9), fastSquare(9), fastSquare(4));\nconsole.log(\"real calls:\", calls);",
+    "output": "81 81 16\nreal calls: 2",
+    "explanation": "The second `fastSquare(9)` comes from the cache, so the real function ran only twice."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 2,
+    "title": "Recursion with memoization",
+    "language": "javascript",
+    "code": "let plainCalls = 0;\nfunction fib(n) {\n  plainCalls++;\n  return n <= 2 ? 1 : fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(25), \"calls:\", plainCalls);\n\nconst memo = new Map();\nlet memoCalls = 0;\nfunction fibMemo(n) {\n  memoCalls++;\n  if (n <= 2) return 1;\n  if (memo.has(n)) return memo.get(n);\n  const result = fibMemo(n - 1) + fibMemo(n - 2);\n  memo.set(n, result);\n  return result;\n}\nconsole.log(fibMemo(25), \"calls:\", memoCalls);",
+    "output": "75025 calls: 150049\n75025 calls: 47",
+    "explanation": "Without a cache, the same Fibonacci numbers are computed again and again; with it, each is computed once."
+  },
+  {
+    "question_ID": "memoization",
+    "position": 3,
+    "title": "Several arguments: build a key",
+    "language": "javascript",
+    "code": "function memoizeMany(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = args.join(\",\");\n    if (!cache.has(key)) cache.set(key, fn(...args));\n    return cache.get(key);\n  };\n}\nconst power = memoizeMany((base, exp) => base ** exp);\nconsole.log(power(2, 10), power(2, 10), power(3, 3));",
+    "output": "1024 1024 27",
+    "explanation": "The arguments are joined into one string key, because a `Map` entry has a single key."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 1,
+    "title": "Partial functions with bind",
+    "language": "javascript",
+    "code": "function mul(a, b) {\n  return a * b;\n}\nconst double = mul.bind(null, 2);\nconst triple = mul.bind(null, 3);\nconsole.log(double(3), double(5), triple(4));\n\nfunction list(...args) {\n  return args;\n}\nconst withLeading37 = list.bind(null, 37);\nconsole.log(withLeading37(), withLeading37(1, 2, 3));",
+    "output": "6 10 12\n[ 37 ] [ 37, 1, 2, 3 ]",
+    "explanation": "The fixed arguments always come first; later arguments are appended."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 2,
+    "title": "A partial helper that keeps this",
+    "language": "javascript",
+    "code": "function partial(func, ...argsBound) {\n  return function (...args) {\n    return func.call(this, ...argsBound, ...args);\n  };\n}\nconst user = {\n  name: \"John\",\n  say(time, phrase) {\n    return `[${time}] ${this.name}: ${phrase}`;\n  }\n};\nuser.sayNow = partial(user.say, \"10:00\");\nconsole.log(user.sayNow(\"Hello!\"));",
+    "output": "[10:00] John: Hello!",
+    "explanation": "The time is fixed, while `this` is still the object the method is called on."
+  },
+  {
+    "question_ID": "partial-application",
+    "position": 3,
+    "title": "Callbacks that carry data",
+    "language": "javascript",
+    "code": "const user = {\n  name: \"John\",\n  login(result) {\n    return `${this.name} ${result ? \"logged in\" : \"failed to log in\"}`;\n  }\n};\nfunction askPassword(ok, fail, correct) {\n  return correct ? ok() : fail();\n}\nconsole.log(askPassword(user.login.bind(user, true), user.login.bind(user, false), true));\nconsole.log(askPassword(user.login.bind(user, true), user.login.bind(user, false), false));",
+    "output": "John logged in\nJohn failed to log in",
+    "explanation": "Each callback already knows its `this` and its first argument."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 1,
+    "title": "Exports and a namespace object",
+    "language": "javascript",
+    "code": "// node: modules are simulated here as objects created by functions\nconst square = (() => {\n  const name = \"square\";            // private to the module\n  const draw = (size) => `${name} ${size}x${size}`;\n  return { draw };                   // what it exports\n})();\nconst circle = (() => {\n  const draw = (r) => `circle r=${r}`;\n  return { draw };\n})();\n\n// like: import * as Square from \"./square.js\"; import * as Circle from \"./circle.js\";\nconsole.log(square.draw(3), circle.draw(2), square.name);",
+    "output": "square 3x3 circle r=2 undefined",
+    "explanation": "Both modules export a `draw` without clashing, because each sits in its own namespace object; the private `name` isn't exported."
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 2,
+    "title": "Importing a real ES module as a namespace object",
+    "language": "javascript",
+    "code": "const squareModule =\n  'export const name = \"square\";' +\n  'export function draw(s) { return \"square \" + s + \"x\" + s; }' +\n  'export default function area(s) { return s * s; }';\n\n(async () => {\n  // like: import * as Square from \"./square.js\"\n  const Square = await import(\"data:text/javascript,\" + encodeURIComponent(squareModule));\n  console.log(Object.keys(Square));\n  console.log(Square.name, Square.draw(3), Square.default(4));\n})();",
+    "output": "[ 'default', 'draw', 'name' ]\nsquare square 3x3 16",
+    "explanation": "A dynamic `import()` returns the module namespace object: every export, including `default`, is a property of it. (The module source comes from a `data:` URL so the example runs as one file.)"
+  },
+  {
+    "question_ID": "modules-namespacing",
+    "position": 3,
+    "title": "The old global-object namespace",
+    "language": "javascript",
+    "code": "var MyApp = MyApp || {};\nMyApp.utils = {\n  formatPrice: (n) => `${n.toFixed(2)} EUR`\n};\nMyApp.cart = {\n  items: [9.5, 20],\n  total() {\n    return MyApp.utils.formatPrice(this.items.reduce((a, b) => a + b, 0));\n  }\n};\nconsole.log(MyApp.cart.total());",
+    "output": "29.50 EUR",
+    "explanation": "Before modules, one global object grouped everything so only one global name (`MyApp`) was used."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 1,
+    "title": "Impure vs. pure",
+    "language": "javascript",
+    "code": "let total = 0;\nfunction addToTotal(x) {   // impure: changes an outer variable\n  total += x;\n  return total;\n}\nconsole.log(addToTotal(5), addToTotal(5));  // same input, different results\n\nconst add = (a, b) => a + b; // pure\nconsole.log(add(5, 5), add(5, 5));",
+    "output": "5 10\n10 10",
+    "explanation": "The impure function gives different results for the same argument because it depends on and changes `total`."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 2,
+    "title": "Not changing the input",
+    "language": "javascript",
+    "code": "const scores = [40, 1, 5, 200];\n\nfunction sortedImpure(arr) {\n  return arr.sort((a, b) => a - b);    // sorts the caller's array!\n}\nfunction sortedPure(arr) {\n  return arr.toSorted((a, b) => a - b); // returns a new array\n}\n\nconsole.log(sortedPure(scores), scores);\nconsole.log(sortedImpure(scores), scores);",
+    "output": "[ 1, 5, 40, 200 ] [ 40, 1, 5, 200 ]\n[ 1, 5, 40, 200 ] [ 1, 5, 40, 200 ]",
+    "explanation": "`sortedPure` leaves `scores` alone; `sortedImpure` changes the array the caller passed in."
+  },
+  {
+    "question_ID": "pure-functions",
+    "position": 3,
+    "title": "Pure updates of objects",
+    "language": "javascript",
+    "code": "const user = Object.freeze({ name: \"Ana\", tags: [\"admin\"] });\nconst renamed = { ...user, name: \"Anna\" };\nconst tagged = { ...user, tags: [...user.tags, \"editor\"] };\nconsole.log(user, renamed, tagged);",
+    "output": "{ name: 'Ana', tags: [ 'admin' ] } { name: 'Anna', tags: [ 'admin' ] } { name: 'Ana', tags: [ 'admin', 'editor' ] }",
+    "explanation": "Each update creates a new object; the original stays unchanged (and frozen, so accidental changes would fail)."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 1,
+    "title": "Hard to test vs. easy to test",
+    "language": "javascript",
+    "code": "// hard: reads the clock and logs instead of returning\nfunction greetHard() {\n  const hour = new Date().getHours();\n  console.log(hour < 12 ? \"Good morning\" : \"Good afternoon\");\n}\n\n// easy: input in, result out\nfunction greeting(hour) {\n  return hour < 12 ? \"Good morning\" : \"Good afternoon\";\n}\nconsole.log(greeting(9), \"|\", greeting(15));",
+    "output": "Good morning | Good afternoon",
+    "explanation": "`greeting` takes the hour as a parameter, so a test can check both cases without depending on the current time."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 2,
+    "title": "A minimal spec in the describe/it style",
+    "language": "javascript",
+    "code": "const assert = require(\"node:assert\");\nconst results = [];\nconst describe = (name, fn) => { results.push(name); fn(); };\nconst it = (name, fn) => {\n  try { fn(); results.push(\"  ok   \" + name); }\n  catch (e) { results.push(\"  FAIL \" + name + \": \" + e.message); }\n};\n\nfunction pow(x, n) {\n  if (n < 0 || !Number.isInteger(n)) return NaN;\n  let result = 1;\n  for (let i = 0; i < n; i++) result *= x;\n  return result;\n}\n\ndescribe(\"pow\", () => {\n  it(\"2 raised to power 3 is 8\", () => assert.equal(pow(2, 3), 8));\n  it(\"3 raised to power 4 is 81\", () => assert.equal(pow(3, 4), 81));\n  it(\"for negative n the result is NaN\", () => assert.ok(Number.isNaN(pow(2, -1))));\n});\nconsole.log(results.join(\"\\n\"));",
+    "output": "pow\n  ok   2 raised to power 3 is 8\n  ok   3 raised to power 4 is 81\n  ok   for negative n the result is NaN",
+    "explanation": "A tiny stand-in for Mocha's `describe`/`it` shows the structure: one use case per test, each with a readable title."
+  },
+  {
+    "question_ID": "testable-code",
+    "position": 3,
+    "title": "Passing a dependency in",
+    "language": "javascript",
+    "code": "function isExpired(token, now = Date.now()) {\n  return token.expiresAt < now;\n}\nconst token = { expiresAt: 1000 };\nconsole.log(isExpired(token, 500), isExpired(token, 2000));",
+    "output": "false true",
+    "explanation": "Production code can call `isExpired(token)`; a test passes a fixed `now` and gets a predictable result."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 1,
+    "title": "Object mixin with Object.assign",
+    "language": "javascript",
+    "code": "const sayHiMixin = {\n  sayHi() { return `Hello ${this.name}`; },\n  sayBye() { return `Bye ${this.name}`; }\n};\nclass Person {}\nclass User extends Person {\n  constructor(name) { super(); this.name = name; }\n}\nObject.assign(User.prototype, sayHiMixin);\n\nconst user = new User(\"Dude\");\nconsole.log(user.sayHi(), user.sayBye(), user instanceof Person);",
+    "output": "Hello Dude Bye Dude true",
+    "explanation": "`User` still extends `Person`, and gets the mixin's methods copied into its prototype."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 2,
+    "title": "An event mixin",
+    "language": "javascript",
+    "code": "const eventMixin = {\n  on(name, handler) {\n    (this._handlers ??= {})[name] ??= [];\n    this._handlers[name].push(handler);\n  },\n  trigger(name, ...args) {\n    for (const handler of this._handlers?.[name] ?? []) handler.apply(this, args);\n  }\n};\nclass Menu {\n  choose(value) { this.trigger(\"select\", value); }\n}\nObject.assign(Menu.prototype, eventMixin);\n\nconst menu = new Menu();\nmenu.on(\"select\", (value) => console.log(\"selected:\", value));\nmenu.choose(\"123\");",
+    "output": "selected: 123",
+    "explanation": "Any class can get event support by mixing in `eventMixin`; `Menu` only has to call `trigger`."
+  },
+  {
+    "question_ID": "mixins",
+    "position": 3,
+    "title": "Class-factory mixins",
+    "language": "javascript",
+    "code": "const Serializable = (Base) => class extends Base {\n  toJSONString() { return JSON.stringify(this); }\n};\nconst Comparable = (Base) => class extends Base {\n  equals(other) { return this.toJSONString() === other.toJSONString(); }\n};\nclass Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n}\nclass SmartPoint extends Comparable(Serializable(Point)) {}\n\nconst a = new SmartPoint(1, 2);\nconsole.log(a.toJSONString(), a.equals(new SmartPoint(1, 2)), a instanceof Point);",
+    "output": "{\"x\":1,\"y\":2} true true",
+    "explanation": "Each mixin wraps the class it receives; stacking them adds both capabilities."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 1,
+    "title": "Prototypal: shared methods",
+    "language": "javascript",
+    "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {\n  speak() { return `${super.speak()}: woof`; }\n}\nconst a = new Dog(\"Rex\");\nconst b = new Dog(\"Max\");\nconsole.log(a.speak(), a.speak === b.speak, a instanceof Animal);",
+    "output": "Rex makes a sound: woof true true",
+    "explanation": "Both dogs share one `speak` method from `Dog.prototype`; `super` and `instanceof` work."
+  },
+  {
+    "question_ID": "functional-vs-prototypal-inheritance",
+    "position": 2,
+    "title": "Functional: factories and closures",
+    "language": "javascript",
+    "code": "function createAnimal(name) {\n  let sounds = 0;                          // private\n  return {\n    speak() { sounds++; return `${name} makes a sound`; },\n    soundCount() { return sounds; }\n  };\n}\nfunction createDog(name) {\n  const dog = createAnimal(name);          // \"inherit\"\n  const parentSpeak = dog.speak;\n  dog.speak = () => `${parentSpeak()}: woof`;\n  return dog;\n}\nconst a = createDog(\"Rex\");\nconst b = createDog(\"Max\");\nconsole.log(a.speak(), a.soundCount(), a.sounds);\nconsole.log(a.speak === b.speak, Object.getPrototypeOf(a) === Object.prototype);",
+    "output": "Rex makes a sound: woof 1 undefined\nfalse true",
+    "explanation": "`sounds` is truly private. Each dog has its own `speak` function, and there is no prototype to check with `instanceof`."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 1,
+    "title": "Creating functions from strings",
+    "language": "javascript",
+    "code": "const sum = new Function(\"a\", \"b\", \"return a + b\");\nconsole.log(sum(2, 6), sum.name);\n\nconst greet = Function(\"name = 'world'\", \"return 'Hello, ' + name\");\nconsole.log(greet(), greet(\"Ana\"));",
+    "output": "8 anonymous\nHello, world Hello, Ana",
+    "explanation": "Parameters and body are strings. It works with and without `new`, and default parameters are allowed."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 2,
+    "title": "Only the global scope is visible",
+    "language": "javascript",
+    "code": "globalThis.value = \"global\";\nfunction makeFunctions() {\n  const value = \"local\";\n  const normal = () => value;\n  const dynamic = new Function(\"return value\");\n  return [normal(), dynamic()];\n}\nconsole.log(makeFunctions());",
+    "output": "[ 'local', 'global' ]",
+    "explanation": "The arrow function sees the local `value`; the `Function`-created one only sees the global one."
+  },
+  {
+    "question_ID": "function-constructor",
+    "position": 3,
+    "title": "Turning text into a function once",
+    "language": "javascript",
+    "code": "function compile(template) {\n  const body = \"return `\" + template + \"`;\";\n  return new Function(\"data\", body);\n}\nconst render = compile(\"Hello ${data.name}, you have ${data.count} messages\");\nconsole.log(render({ name: \"Ana\", count: 3 }));\nconsole.log(render({ name: \"Ben\", count: 0 }));",
+    "output": "Hello Ana, you have 3 messages\nHello Ben, you have 0 messages",
+    "explanation": "The template text is turned into a function once and then reused; values come in through the `data` parameter. Never do this with untrusted template text."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 1,
+    "title": "Imperative vs. functional",
+    "language": "javascript",
+    "code": "const orders = [\n  { item: \"book\", price: 12, paid: true },\n  { item: \"pen\", price: 2, paid: false },\n  { item: \"lamp\", price: 30, paid: true }\n];\n\n// imperative: step by step, changing variables\nlet total = 0;\nfor (const order of orders) {\n  if (order.paid) total += order.price;\n}\n\n// functional: describe the result by combining functions\nconst paidTotal = orders\n  .filter((order) => order.paid)\n  .map((order) => order.price)\n  .reduce((sum, price) => sum + price, 0);\n\nconsole.log(total, paidTotal);",
+    "output": "42 42",
+    "explanation": "Both give 42. The functional version has no changing variable and reads as a description of the result."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 2,
+    "title": "Composing small functions",
+    "language": "javascript",
+    "code": "const compose = (...fns) => (x) => fns.reduceRight((value, fn) => fn(value), x);\nconst trim = (s) => s.trim();\nconst lower = (s) => s.toLowerCase();\nconst slugify = (s) => s.replace(/\\s+/g, \"-\");\n\nconst toSlug = compose(slugify, lower, trim);\nconsole.log(toSlug(\"  Hello Functional World \"));",
+    "output": "hello-functional-world",
+    "explanation": "`compose` is a higher-order function; `toSlug` is built from three small, reusable functions."
+  },
+  {
+    "question_ID": "functional-programming",
+    "position": 3,
+    "title": "Immutable updates",
+    "language": "javascript",
+    "code": "const state = Object.freeze({ count: 1, items: [\"a\"] });\nconst next = { ...state, count: state.count + 1, items: [...state.items, \"b\"] };\nconsole.log(state, next, Object.isFrozen(state));",
+    "output": "{ count: 1, items: [ 'a' ] } { count: 2, items: [ 'a', 'b' ] } true",
+    "explanation": "The new state is a new object; the old one stays unchanged, so earlier references stay valid."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 1,
+    "title": "The same task in OOP style",
+    "language": "javascript",
+    "code": "class Cart {\n  #items = [];\n  add(item) {\n    this.#items.push(item);\n    return this;\n  }\n  total() {\n    return this.#items.reduce((sum, i) => sum + i.price, 0);\n  }\n}\nconst cart = new Cart().add({ price: 10 }).add({ price: 5 });\nconsole.log(cart.total());",
+    "output": "15",
+    "explanation": "Data (`#items`) and behaviour (`add`, `total`) live together in the object; the object's state changes over time."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 2,
+    "title": "The same task in FP style",
+    "language": "javascript",
+    "code": "const addItem = (items, item) => [...items, item];\nconst total = (items) => items.reduce((sum, i) => sum + i.price, 0);\n\nconst empty = [];\nconst withTwo = addItem(addItem(empty, { price: 10 }), { price: 5 });\nconsole.log(total(withTwo), empty.length);",
+    "output": "15 0",
+    "explanation": "Data is a plain array; functions return new arrays instead of changing them, so `empty` is still empty."
+  },
+  {
+    "question_ID": "oop-vs-fp",
+    "position": 3,
+    "title": "Mixing both",
+    "language": "javascript",
+    "code": "class TodoList {\n  #todos = [];\n  add(text) {\n    this.#todos = [...this.#todos, { text, done: false }];\n  }\n  complete(text) {\n    this.#todos = this.#todos.map((t) => (t.text === text ? { ...t, done: true } : t));\n  }\n  get open() {\n    return this.#todos.filter((t) => !t.done).map((t) => t.text);\n  }\n}\nconst list = new TodoList();\nlist.add(\"write tests\");\nlist.add(\"ship\");\nlist.complete(\"write tests\");\nconsole.log(list.open);",
+    "output": "[ 'ship' ]",
+    "explanation": "A class gives the list an identity and encapsulated state, while the updates inside it are done functionally with `map` and `filter`."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 1,
+    "title": "Parent and child factories",
+    "language": "javascript",
+    "code": "function createCounter(start = 0) {\n  let count = start;                         // private\n  return {\n    increment() { count++; return count; },\n    value() { return count; }\n  };\n}\n\nfunction createStepCounter(start, step) {\n  const counter = createCounter(start);      // \"inherit\"\n  const parentIncrement = counter.increment; // keep the parent method\n  counter.increment = () => {                // override\n    for (let i = 0; i < step; i++) parentIncrement();\n    return counter.value();\n  };\n  return counter;\n}\n\nconst c = createStepCounter(0, 5);\nc.increment();\nconsole.log(c.increment(), c.value(), c.count);",
+    "output": "10 10 undefined",
+    "explanation": "`count` can only be reached through the methods. The child factory keeps the parent's `increment` in a variable and builds on it."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 2,
+    "title": "No lost this",
+    "language": "javascript",
+    "code": "function createUser(name) {\n  return {\n    greet: () => `Hi, I'm ${name}`\n  };\n}\nconst user = createUser(\"Ana\");\nconst greet = user.greet;           // extracted method\nsetTimeout(user.greet, 0);          // passed as a callback\nconsole.log(greet());\nsetTimeout(() => console.log(\"callback:\", user.greet()), 0);",
+    "output": "Hi, I'm Ana\ncallback: Hi, I'm Ana",
+    "explanation": "The methods use the closure variable `name`, not `this`, so extracting or passing them around doesn't break them."
+  },
+  {
+    "question_ID": "functional-inheritance",
+    "position": 3,
+    "title": "The memory cost",
+    "language": "javascript",
+    "code": "function createPoint(x, y) {\n  return { getX: () => x, getY: () => y };\n}\nclass Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n  getX() { return this.x; }\n}\nconst f1 = createPoint(1, 2), f2 = createPoint(3, 4);\nconst p1 = new Point(1, 2), p2 = new Point(3, 4);\nconsole.log(\"factory shares methods:\", f1.getX === f2.getX);\nconsole.log(\"class shares methods:\", p1.getX === p2.getX);",
+    "output": "factory shares methods: false\nclass shares methods: true",
+    "explanation": "Each factory-made point has its own `getX` function; class instances share one through the prototype."
   }
 ]

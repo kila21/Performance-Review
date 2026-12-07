@@ -4,7 +4,8 @@
  * Answer texts use a small Markdown subset (see `.claude/rules/data-format.md`):
  * - blocks are separated by a blank line;
  * - a block starting with `### ` is a subheading;
- * - a block whose lines all start with `- ` is a bullet list;
+ * - a block wrapped in ``` lines is a code block (no blank lines inside);
+ * - a block whose lines all start with `- ` is a bullet list, `1. ` a numbered list;
  * - any other block is a paragraph;
  * - inline: `backticks` mark code, `**double stars**` mark bold text.
  * These functions turn that into the HTML subset that `sap.m.FormattedText` and
@@ -38,18 +39,25 @@ const inlineHtml = (text: string): string => {
 };
 
 /**
- * Formats one block of an answer text: a subheading, a bullet list or a paragraph.
+ * Formats one block of an answer text: a code block, a subheading, a list or a paragraph.
  *
  * @param block - The block's text, without the surrounding blank lines.
- * @returns `<h4>`, `<ul>` or `<p>` HTML.
+ * @returns `<pre>`, `<h4>`, `<ul>`, `<ol>` or `<p>` HTML.
  */
 const blockHtml = (block: string): string => {
+  if (block.startsWith("```") && block.endsWith("```")) {
+    const code = block.slice(3, -3).replace(/^[^\n]*\n/, "").replace(/\n$/, "");
+    return `<pre><code>${escapeHtml(code)}</code></pre>`;
+  }
   if (block.startsWith("### ")) {
     return `<h4>${inlineHtml(block.slice(4))}</h4>`;
   }
   const lines = block.split("\n");
   if (lines.every((line) => line.startsWith("- "))) {
     return `<ul>${lines.map((line) => `<li>${inlineHtml(line.slice(2))}</li>`).join("")}</ul>`;
+  }
+  if (lines.every((line) => /^\d+\. /.test(line))) {
+    return `<ol>${lines.map((line) => `<li>${inlineHtml(line.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
   }
   return `<p>${inlineHtml(block)}</p>`;
 };
