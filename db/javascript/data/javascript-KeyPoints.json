@@ -1948,5 +1948,305 @@
     "question_ID": "global-scope-pollution",
     "position": 5,
     "text": "Fixes: modules, block/function scope, IIFEs in old code, few explicit globals."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 1,
+    "text": "`setTimeout`: run once after a delay; `setInterval`: run repeatedly."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 2,
+    "text": "Both return an ID for `clearTimeout` / `clearInterval`."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 3,
+    "text": "They schedule and return at once; the callback runs later, after the current code."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 4,
+    "text": "The delay is a minimum: nesting (4 ms), inactive tabs and a busy thread make it longer."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 5,
+    "text": "Nested `setTimeout` guarantees a delay between calls; `setInterval` doesn't."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 6,
+    "text": "Passing a method loses `this`; wrap it or use `bind`."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 1,
+    "text": "`setTimeout(fn, 0)` runs `fn` after the current code, as a new task."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 2,
+    "text": "Promise callbacks (microtasks) run before it."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 3,
+    "text": "The delay is not really 0: at least 4 ms after nested timers."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 4,
+    "text": "Used to split heavy work so the page stays responsive."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 5,
+    "text": "Used to let the browser paint (progress) between chunks."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 6,
+    "text": "Used to run code after the current event has been fully handled."
+  },
+  {
+    "question_ID": "promises",
+    "position": 1,
+    "text": "A promise represents the future result or failure of an async operation."
+  },
+  {
+    "question_ID": "promises",
+    "position": 2,
+    "text": "States: pending, fulfilled, rejected; settled promises don't change."
+  },
+  {
+    "question_ID": "promises",
+    "position": 3,
+    "text": "`then`/`catch`/`finally` return new promises, so steps chain flatly."
+  },
+  {
+    "question_ID": "promises",
+    "position": 4,
+    "text": "One `catch` handles errors from all steps above it."
+  },
+  {
+    "question_ID": "promises",
+    "position": 5,
+    "text": "`Promise.all`: all values in input order; rejects on the first failure."
+  },
+  {
+    "question_ID": "promises",
+    "position": 6,
+    "text": "`Promise.race`: settles like the first promise to settle (e.g. timeouts)."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 1,
+    "text": "An `async` function always returns a promise."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 2,
+    "text": "`await` pauses the function until the promise settles; rejection throws."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 3,
+    "text": "The function runs synchronously until its first `await`."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 4,
+    "text": "Errors are handled with normal `try...catch`."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 5,
+    "text": "`await` only inside `async` functions or at a module's top level."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 6,
+    "text": "Independent operations: `await Promise.all([...])`, not one by one."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 1,
+    "text": "A `throw` in an executor or handler rejects the promise."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 2,
+    "text": "Rejections skip `then` handlers until the next `catch`."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 3,
+    "text": "After `catch` the chain continues; rethrow to pass the error on."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 4,
+    "text": "With `await`, rejections throw, so `try...catch` works."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 5,
+    "text": "`try...catch` doesn't catch a promise that isn't awaited."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 6,
+    "text": "Unhandled rejections are reported (`unhandledrejection` event)."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 1,
+    "text": "Promisification: callback-taking function → promise-returning function."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 2,
+    "text": "Wrap the call in `new Promise`; resolve or reject from the callback."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 3,
+    "text": "A generic `promisify(f)` works for error-first callbacks `(err, result)`."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 4,
+    "text": "Node.js has `util.promisify` built in."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 5,
+    "text": "Wrap once, at the lowest level, then use only the promise version."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 6,
+    "text": "Only for callbacks called once; later calls are ignored."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 1,
+    "text": "One thread, one job at a time; each job runs to completion."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 2,
+    "text": "Tasks: scripts, events, timers. Microtasks: promise callbacks, code after `await`, `queueMicrotask`."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 3,
+    "text": "After each task, all microtasks run, then the browser may render."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 4,
+    "text": "`setTimeout(f)` schedules a new task; `queueMicrotask(f)` a microtask."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 5,
+    "text": "Long tasks block input and rendering."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 6,
+    "text": "Heavy work: split it with `setTimeout` or move it to a Web Worker."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 1,
+    "text": "Awaiting independent steps one by one adds up their times; use `Promise.all`."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 2,
+    "text": "Async code still runs on one thread: long calculations block everything."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 3,
+    "text": "Split heavy work with `setTimeout` or move it to a Web Worker."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 4,
+    "text": "Endless microtasks starve rendering and other tasks."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 5,
+    "text": "Clear unused timers and intervals: they keep memory alive."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 6,
+    "text": "`Promise.all`/`race` don't cancel the other operations."
+  },
+  {
+    "question_ID": "generators",
+    "position": 1,
+    "text": "Calling a `function*` returns a generator; the body doesn't run yet."
+  },
+  {
+    "question_ID": "generators",
+    "position": 2,
+    "text": "`next()` runs to the next `yield` and returns `{ value, done }`."
+  },
+  {
+    "question_ID": "generators",
+    "position": 3,
+    "text": "`return` or the end of the body sets `done: true`."
+  },
+  {
+    "question_ID": "generators",
+    "position": 4,
+    "text": "Generators are iterable: `for...of`, spread; only once."
+  },
+  {
+    "question_ID": "generators",
+    "position": 5,
+    "text": "`next(value)` sends a value in as the result of `yield`."
+  },
+  {
+    "question_ID": "generators",
+    "position": 6,
+    "text": "Uses: custom iterables, lazy/infinite sequences, async streams with `for await`."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 1,
+    "text": "An error inside the body is thrown out of `next()`; the generator is then done."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 2,
+    "text": "`throw(err)` throws at the paused `yield`."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 3,
+    "text": "A `try...catch` around the `yield` can handle it and continue."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 4,
+    "text": "Unhandled, the error comes out of `throw()` and the generator is done."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 5,
+    "text": "`return(value)` finishes early; `finally` blocks still run."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 6,
+    "text": "Breaking out of `for...of` calls `return()`, so cleanup runs."
   }
 ]

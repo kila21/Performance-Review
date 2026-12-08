@@ -2275,5 +2275,302 @@
     "code": "function setTotal() {\n  let total = 0;\n  totl = 10; // typo\n  return total;\n}\nsetTotal();\nconsole.log(globalThis.totl);",
     "output": "10",
     "explanation": "In sloppy mode the misspelled name becomes a global property instead of an error. In strict mode this line throws a `ReferenceError`."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 1,
+    "title": "Scheduling doesn't block",
+    "language": "javascript",
+    "code": "setTimeout(() => console.log(\"first (300 ms)\"), 300);\nsetTimeout(() => console.log(\"second (200 ms)\"), 200);\nsetTimeout(() => console.log(\"third (100 ms)\"), 100);\nconsole.log(\"after the setTimeout calls\");",
+    "output": "after the setTimeout calls\nthird (100 ms)\nsecond (200 ms)\nfirst (300 ms)",
+    "explanation": "The synchronous line runs first. The callbacks then run in the order their delays end, not the order they were scheduled."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 2,
+    "title": "setInterval and clearInterval",
+    "language": "javascript",
+    "code": "let ticks = 0;\nconst id = setInterval(() => {\n  ticks++;\n  console.log(\"tick\", ticks);\n  if (ticks === 3) {\n    clearInterval(id);\n    console.log(\"stopped\");\n  }\n}, 50);",
+    "output": "tick 1\ntick 2\ntick 3\nstopped",
+    "explanation": "The interval keeps running until `clearInterval` is called with its ID."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 3,
+    "title": "Cancelling and passing arguments",
+    "language": "javascript",
+    "code": "const id = setTimeout(() => console.log(\"never runs\"), 100);\nclearTimeout(id);\nsetTimeout((a, b) => console.log(\"sum:\", a + b), 10, 2, 3);",
+    "output": "sum: 5",
+    "explanation": "The first timer is cancelled before it fires. Arguments after the delay are passed to the callback."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 4,
+    "title": "Losing this",
+    "language": "javascript",
+    "code": "const counter = {\n  count: 0,\n  inc() {\n    this.count++;\n    console.log(\"count:\", this.count);\n  }\n};\nsetTimeout(counter.inc, 0);              // this is not counter\nsetTimeout(() => counter.inc(), 10);     // called as a method\nsetTimeout(counter.inc.bind(counter), 20);",
+    "output": "count: NaN\ncount: 1\ncount: 2",
+    "explanation": "Passed alone, the method is called without `counter` as `this`, so `this.count` is not the counter's property. An arrow function or `bind` keeps it."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 1,
+    "title": "Zero delay still waits for the current code",
+    "language": "javascript",
+    "code": "setTimeout(() => console.log(\"timeout\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"code\");",
+    "output": "code\npromise\ntimeout",
+    "explanation": "Synchronous code runs first, then the promise callback (a microtask), then the timeout (a task)."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 2,
+    "title": "Splitting work into chunks",
+    "language": "javascript",
+    "code": "let i = 0;\nfunction countChunk() {\n  do {\n    i++;\n  } while (i % 250000 !== 0);\n  console.log(\"chunk done at\", i);\n  if (i < 1000000) {\n    setTimeout(countChunk, 0);\n  }\n}\nsetTimeout(() => console.log(\"other task ran\"), 0);\ncountChunk();",
+    "output": "chunk done at 250000\nother task ran\nchunk done at 500000\nchunk done at 750000\nchunk done at 1000000",
+    "explanation": "After the first chunk, the waiting task gets its turn before the next chunk. In a browser, clicks and repaints can happen between chunks the same way."
+  },
+  {
+    "question_ID": "promises",
+    "position": 1,
+    "title": "Chaining and error propagation",
+    "language": "javascript",
+    "code": "Promise.resolve(1)\n  .then((x) => x + 1)\n  .then((x) => {\n    throw new Error(\"failed at \" + x);\n  })\n  .then(() => console.log(\"skipped\"))\n  .catch((e) => console.log(\"caught:\", e.message))\n  .then(() => console.log(\"chain continues\"));",
+    "output": "caught: failed at 2\nchain continues",
+    "explanation": "The error skips the next `then` and goes to `catch`. After `catch` handles it, the chain continues normally."
+  },
+  {
+    "question_ID": "promises",
+    "position": 2,
+    "title": "Promise.all: input order and fail-fast",
+    "language": "javascript",
+    "code": "const wait = (ms, value) =>\n  new Promise((resolve) => setTimeout(() => resolve(value), ms));\nPromise.all([wait(30, \"a\"), wait(10, \"b\"), 42])\n  .then((values) => console.log(\"all:\", values));\nPromise.all([wait(30, \"a\"), Promise.reject(new Error(\"b failed\"))])\n  .catch((e) => console.log(\"all rejected:\", e.message));",
+    "output": "all rejected: b failed\nall: [ 'a', 'b', 42 ]",
+    "explanation": "Values come in input order even though `b` finishes first; plain values like `42` are passed through. One rejection rejects the whole result at once."
+  },
+  {
+    "question_ID": "promises",
+    "position": 3,
+    "title": "Promise.race as a timeout",
+    "language": "javascript",
+    "code": "const wait = (ms, value) =>\n  new Promise((resolve) => setTimeout(() => resolve(value), ms));\nconst timeout = (ms) =>\n  new Promise((_, reject) => setTimeout(() => reject(new Error(\"timed out\")), ms));\nPromise.race([wait(50, \"slow result\"), timeout(20)])\n  .then(console.log, (e) => console.log(\"race 1:\", e.message));\nPromise.race([wait(10, \"fast result\"), timeout(20)])\n  .then((v) => console.log(\"race 2:\", v));",
+    "output": "race 2: fast result\nrace 1: timed out",
+    "explanation": "Whichever promise settles first decides the result: the fast operation wins the second race, the timeout wins the first."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 1,
+    "title": "An async function returns a promise",
+    "language": "javascript",
+    "code": "async function f() {\n  return 1;\n}\nconst p = f();\nconsole.log(p instanceof Promise);\np.then((v) => console.log(\"value:\", v));\nconsole.log(\"sync code ends\");",
+    "output": "true\nsync code ends\nvalue: 1",
+    "explanation": "The returned `1` is wrapped in a promise, and its value arrives after the synchronous code."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 2,
+    "title": "Runs synchronously until the first await",
+    "language": "javascript",
+    "code": "async function task() {\n  console.log(\"2: task starts\");\n  await null;\n  console.log(\"4: after await\");\n}\nconsole.log(\"1: before\");\ntask();\nconsole.log(\"3: after the call\");",
+    "output": "1: before\n2: task starts\n3: after the call\n4: after await",
+    "explanation": "The part before `await` runs immediately; the rest waits until the caller's code has finished."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 3,
+    "title": "The same steps with then and with await",
+    "language": "javascript",
+    "code": "const wait = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));\nfunction withThen() {\n  return wait(10, 2)\n    .then((x) => wait(10, x * 3))\n    .then((y) => \"then: \" + y);\n}\nasync function withAwait() {\n  const x = await wait(10, 2);\n  const y = await wait(10, x * 3);\n  return \"await: \" + y;\n}\nwithThen().then(console.log);\nwithAwait().then(console.log);",
+    "output": "then: 6\nawait: 6",
+    "explanation": "Both do the same; the `await` version reads like ordinary sequential code with normal variables."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 1,
+    "title": "Catch, rethrow, finally",
+    "language": "javascript",
+    "code": "new Promise(() => {\n  throw new Error(\"in executor\");\n})\n  .catch((e) => {\n    console.log(\"1st catch:\", e.message);\n    throw new Error(\"rethrown\");\n  })\n  .catch((e) => console.log(\"2nd catch:\", e.message))\n  .finally(() => console.log(\"finally runs\"));",
+    "output": "1st catch: in executor\n2nd catch: rethrown\nfinally runs",
+    "explanation": "The `throw` in the executor rejects the promise. The first `catch` rethrows, so the second one gets the new error; `finally` always runs."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 2,
+    "title": "try...catch needs await",
+    "language": "javascript",
+    "code": "const fail = () =>\n  new Promise((_, reject) => setTimeout(() => reject(new Error(\"boom\")), 10));\nasync function withoutAwait() {\n  try {\n    return fail();\n  } catch (e) {\n    console.log(\"never here\");\n  }\n}\nasync function withAwait() {\n  try {\n    return await fail();\n  } catch (e) {\n    return \"handled inside: \" + e.message;\n  }\n}\nwithoutAwait().catch((e) => console.log(\"caller had to catch:\", e.message));\nwithAwait().then(console.log);",
+    "output": "caller had to catch: boom\nhandled inside: boom",
+    "explanation": "Without `await`, the function's `try` is already over when the promise rejects, so the error reaches the caller. With `await`, the local `catch` handles it."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 3,
+    "title": "Errors in a later callback: call reject",
+    "language": "javascript",
+    "code": "function loadLater() {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      try {\n        JSON.parse(\"not json\");\n      } catch (e) {\n        reject(e);   // a throw here would not reject the promise\n      }\n    }, 10);\n  });\n}\nloadLater().catch((e) => console.log(\"rejected with:\", e.name));",
+    "output": "rejected with: SyntaxError",
+    "explanation": "The executor's implicit `try...catch` only covers synchronous code, so errors in the timer callback must be passed to `reject` explicitly."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 4,
+    "title": "allSettled reports every failure",
+    "language": "javascript",
+    "code": "Promise.allSettled([\n  Promise.resolve(1),\n  Promise.reject(new Error(\"x failed\")),\n  Promise.reject(new Error(\"y failed\"))\n]).then((results) =>\n  results.forEach((r) =>\n    console.log(r.status, r.status === \"fulfilled\" ? r.value : r.reason.message)\n  )\n);",
+    "output": "fulfilled 1\nrejected x failed\nrejected y failed",
+    "explanation": "Unlike `Promise.all`, `allSettled` never rejects and every outcome, including each error, is handled."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 1,
+    "title": "Promisifying setTimeout",
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nasync function demo() {\n  console.log(\"waiting...\");\n  await wait(50);\n  console.log(\"done waiting\");\n}\ndemo();",
+    "output": "waiting...\ndone waiting",
+    "explanation": "`setTimeout` never fails, so only `resolve` is needed. The wrapped version can be used with `await`."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 2,
+    "title": "A generic promisify helper",
+    "language": "javascript",
+    "code": "function promisify(f) {\n  return function (...args) {\n    return new Promise((resolve, reject) => {\n      f.call(this, ...args, (err, result) => {\n        if (err) reject(err);\n        else resolve(result);\n      });\n    });\n  };\n}\n// an old error-first callback API\nfunction loadUser(id, callback) {\n  setTimeout(() => {\n    if (id > 0) callback(null, { id, name: \"Ana\" });\n    else callback(new Error(\"invalid id \" + id));\n  }, 10);\n}\nconst loadUserAsync = promisify(loadUser);\nloadUserAsync(1).then((user) => console.log(\"loaded:\", user.name));\nloadUserAsync(-1).catch((e) => console.log(\"failed:\", e.message));",
+    "output": "loaded: Ana\nfailed: invalid id -1",
+    "explanation": "The helper adds an error-first callback and turns its two outcomes into `reject` and `resolve`."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 3,
+    "title": "Only the first callback call counts",
+    "language": "javascript",
+    "code": "function emitTwice(callback) {\n  callback(null, \"first\");\n  callback(null, \"second\");\n}\nnew Promise((resolve, reject) =>\n  emitTwice((err, value) => (err ? reject(err) : resolve(value)))\n).then((value) => console.log(\"got:\", value));",
+    "output": "got: first",
+    "explanation": "A promise settles once, so the second call is ignored. Callbacks that fire repeatedly don't fit promisification."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 1,
+    "title": "Tasks vs microtasks",
+    "language": "javascript",
+    "code": "console.log(1);\nsetTimeout(() => console.log(2));\nPromise.resolve().then(() => console.log(3));\nPromise.resolve().then(() => setTimeout(() => console.log(4)));\nPromise.resolve().then(() => console.log(5));\nsetTimeout(() => console.log(6));\nconsole.log(7);",
+    "output": "1\n7\n3\n5\n2\n6\n4",
+    "explanation": "Synchronous code first (1, 7), then microtasks (3, 5), then tasks in order (2, 6), and last the task scheduled from a microtask (4)."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 2,
+    "title": "Microtasks added by microtasks run first",
+    "language": "javascript",
+    "code": "setTimeout(() => console.log(\"task\"), 0);\nqueueMicrotask(() => {\n  console.log(\"microtask 1\");\n  queueMicrotask(() => console.log(\"microtask 2 (added by 1)\"));\n});\nconsole.log(\"sync\");",
+    "output": "sync\nmicrotask 1\nmicrotask 2 (added by 1)\ntask",
+    "explanation": "The microtask queue is emptied completely, including new entries, before the next task runs."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 3,
+    "title": "await lets other code run in between",
+    "language": "javascript",
+    "code": "async function foo(name) {\n  console.log(name, \"start\");\n  await console.log(name, \"middle\");\n  console.log(name, \"end\");\n}\nfoo(\"First\");\nfoo(\"Second\");",
+    "output": "First start\nFirst middle\nSecond start\nSecond middle\nFirst end\nSecond end",
+    "explanation": "Each `await` hands control back; the rest of each function runs later as a microtask, so the two calls interleave."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 1,
+    "title": "Sequential vs parallel",
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst round = (ms) => Math.round(ms / 100) * 100;\nasync function sequential() {\n  const t = Date.now();\n  await wait(200);\n  await wait(200);\n  return Date.now() - t;\n}\nasync function parallel() {\n  const t = Date.now();\n  await Promise.all([wait(200), wait(200)]);\n  return Date.now() - t;\n}\n(async () => {\n  console.log(\"sequential: about\", round(await sequential()), \"ms\");\n  console.log(\"parallel: about\", round(await parallel()), \"ms\");\n})();",
+    "output": "sequential: about 400 ms\nparallel: about 200 ms",
+    "explanation": "Two independent 200 ms waits take about 400 ms in sequence but about 200 ms when started together."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 2,
+    "title": "Blocking work delays everything",
+    "language": "javascript",
+    "code": "const start = Date.now();\nsetTimeout(() => {\n  const late = Math.round((Date.now() - start) / 100) * 100;\n  console.log(\"0 ms timer ran after about\", late, \"ms\");\n}, 0);\nwhile (Date.now() - start < 300) {\n  // busy work blocks the event loop\n}\nconsole.log(\"busy work done\");",
+    "output": "busy work done\n0 ms timer ran after about 300 ms",
+    "explanation": "The timer can't run until the synchronous loop has finished, so it fires about 300 ms late. In a browser, clicks and repaints wait the same way."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 3,
+    "title": "Promise.all doesn't stop the others",
+    "language": "javascript",
+    "code": "const work = (ms, label) =>\n  new Promise((resolve) =>\n    setTimeout(() => {\n      console.log(\"still finished:\", label);\n      resolve(label);\n    }, ms)\n  );\nPromise.all([work(30, \"slow job\"), Promise.reject(new Error(\"fast failure\"))])\n  .catch((e) => console.log(\"all rejected:\", e.message));",
+    "output": "all rejected: fast failure\nstill finished: slow job",
+    "explanation": "The result is already a rejection, but the slow job keeps running and finishes anyway."
+  },
+  {
+    "question_ID": "generators",
+    "position": 1,
+    "title": "Step by step with next()",
+    "language": "javascript",
+    "code": "function* steps() {\n  yield \"one\";\n  yield \"two\";\n  return \"done\";\n}\nconst gen = steps();\nconsole.log(gen.next());\nconsole.log(gen.next());\nconsole.log(gen.next());\nconsole.log(gen.next());",
+    "output": "{ value: 'one', done: false }\n{ value: 'two', done: false }\n{ value: 'done', done: true }\n{ value: undefined, done: true }",
+    "explanation": "Each `next()` resumes the body until the next `yield`; `return` gives `done: true`, and later calls return `undefined`."
+  },
+  {
+    "question_ID": "generators",
+    "position": 2,
+    "title": "Iterable and infinite",
+    "language": "javascript",
+    "code": "function* ids() {\n  let id = 1;\n  while (true) {\n    yield id++;\n  }\n}\nfor (const id of ids()) {\n  if (id > 3) break;\n  console.log(\"id\", id);\n}\nfunction* range(from, to) {\n  for (let i = from; i <= to; i++) yield i;\n  return \"ignored by spread\";\n}\nconsole.log([...range(1, 5)]);",
+    "output": "id 1\nid 2\nid 3\n[ 1, 2, 3, 4, 5 ]",
+    "explanation": "The infinite generator only computes values when asked; `break` stops it. Spread collects yielded values and ignores the `return` value."
+  },
+  {
+    "question_ID": "generators",
+    "position": 3,
+    "title": "Sending values in with next()",
+    "language": "javascript",
+    "code": "function* quiz() {\n  const a = yield \"2 + 2 = ?\";\n  console.log(\"answer 1:\", a);\n  const b = yield \"3 * 3 = ?\";\n  console.log(\"answer 2:\", b);\n}\nconst q = quiz();\nconsole.log(q.next().value);\nconsole.log(q.next(4).value);\nconsole.log(q.next(9).done);",
+    "output": "2 + 2 = ?\nanswer 1: 4\n3 * 3 = ?\nanswer 2: 9\ntrue",
+    "explanation": "The value passed to `next()` becomes the result of the `yield` the generator is paused at."
+  },
+  {
+    "question_ID": "generators",
+    "position": 4,
+    "title": "Async generator for paged data",
+    "language": "javascript",
+    "code": "const pages = [[\"a\", \"b\"], [\"c\", \"d\"], [\"e\"]];\nconst fetchPage = (n) =>\n  new Promise((resolve) => setTimeout(() => resolve(pages[n]), 10));\nasync function* items() {\n  for (let page = 0; page < pages.length; page++) {\n    const data = await fetchPage(page);\n    yield* data;\n  }\n}\n(async () => {\n  for await (const item of items()) {\n    console.log(\"item\", item);\n  }\n})();",
+    "output": "item a\nitem b\nitem c\nitem d\nitem e",
+    "explanation": "The async generator loads one page at a time and yields its items; `for await...of` consumes them as they arrive."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 1,
+    "title": "An error inside the body",
+    "language": "javascript",
+    "code": "function* parse(lines) {\n  for (const line of lines) {\n    yield JSON.parse(line);\n  }\n}\nconst gen = parse(['{\"a\":1}', \"broken\"]);\nconsole.log(gen.next().value);\ntry {\n  gen.next();\n} catch (e) {\n  console.log(\"next() threw:\", e.name);\n}\nconsole.log(gen.next());",
+    "output": "{ a: 1 }\nnext() threw: SyntaxError\n{ value: undefined, done: true }",
+    "explanation": "The `SyntaxError` comes out of the `next()` that ran the failing line, and the generator is finished afterwards."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 2,
+    "title": "throw() handled inside the generator",
+    "language": "javascript",
+    "code": "function* worker() {\n  while (true) {\n    try {\n      yield \"working\";\n    } catch (e) {\n      console.log(\"generator caught:\", e.message);\n    }\n  }\n}\nconst w = worker();\nconsole.log(w.next().value);\nconsole.log(w.throw(new Error(\"stop that\")).value);\nconsole.log(w.next().done);",
+    "output": "working\ngenerator caught: stop that\nworking\nfalse",
+    "explanation": "The error is thrown at the paused `yield`, caught by the `try...catch` around it, and the generator keeps going."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 3,
+    "title": "throw() not handled",
+    "language": "javascript",
+    "code": "function* simple() {\n  yield 1;\n  yield 2;\n}\nconst s = simple();\ns.next();\ntry {\n  s.throw(new Error(\"from outside\"));\n} catch (e) {\n  console.log(\"caller caught:\", e.message);\n}\nconsole.log(s.next());",
+    "output": "caller caught: from outside\n{ value: undefined, done: true }",
+    "explanation": "With no `try...catch` inside, the error falls out to the caller and the generator is done."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 4,
+    "title": "return() and finally",
+    "language": "javascript",
+    "code": "function* withCleanup() {\n  try {\n    yield 1;\n    yield 2;\n  } finally {\n    console.log(\"cleanup runs\");\n  }\n}\nconst g = withCleanup();\nconsole.log(g.next());\nconsole.log(g.return(\"stopped early\"));\nconsole.log(g.next());\nfor (const v of withCleanup()) {\n  console.log(\"loop got\", v);\n  break;\n}",
+    "output": "{ value: 1, done: false }\ncleanup runs\n{ value: 'stopped early', done: true }\n{ value: undefined, done: true }\nloop got 1\ncleanup runs",
+    "explanation": "`return()` finishes the generator and runs `finally`. Breaking out of `for...of` does the same automatically."
   }
 ]

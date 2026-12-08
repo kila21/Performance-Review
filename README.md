@@ -13,13 +13,13 @@ An interview-prep project: practice questions per subject, taken from the skill-
   - **Sources**: links to the official pages the answer is based on.
 - **Levels** come from the doc's columns: Basic, Advanced, Expert.
 
-Answers so far: the 14 Syntax questions, all 24 Arrays questions (3 of them partly answered), all 33 Functions questions (5 partly answered) and all 9 Scope & closure questions. Every answer comes from an opened official source (see `.claude/rules/content-sources.md`).
+Answers so far: the 14 Syntax questions, all 24 Arrays questions (3 of them partly answered), all 33 Functions questions (5 partly answered), all 9 Scope & closure questions and all 10 Async behavior questions. Every answer comes from an opened official source (see `.claude/rules/content-sources.md`).
 
 ## Content
 
 | Subject    | Topics | Questions | Levels | Where |
 |------------|-------:|----------:|--------|-------|
-| JavaScript | 16     | 196       | 126 basic, 45 advanced, 25 expert; answered: Syntax (14 questions, 52 examples), Arrays (24 questions, 3 partly answered, 75 examples), Functions (33 questions, 5 partly answered, 100 examples), Scope & closure (9 questions, 26 examples) | `db/javascript/data/` (CAP) |
+| JavaScript | 16     | 196       | 126 basic, 45 advanced, 25 expert; answered: Syntax (14 questions, 52 examples), Arrays (24 questions, 3 partly answered, 75 examples), Functions (33 questions, 5 partly answered, 100 examples), Scope & closure (9 questions, 26 examples), Async behavior (10 questions, 33 examples) | `db/javascript/data/` (CAP) |
 | SAPUI5     | 28     | 264       | 136 elementary, 128 basic | old app, `app/performance-review/webapp/model/data/` |
 | SAP BTP    | 28     | 94        | 20 elementary, 56 basic, 18 advanced (12 pending) | old app |
 | OData      | 18     | 67        | 33 elementary, 34 basic | old app |

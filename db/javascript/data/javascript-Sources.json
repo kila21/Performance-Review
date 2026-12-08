@@ -2302,5 +2302,263 @@
     "position": 5,
     "title": "javascript.info: Global object",
     "url": "https://javascript.info/global-object"
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 1,
+    "title": "MDN: setTimeout()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 2,
+    "title": "MDN: setInterval()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 3,
+    "title": "javascript.info: Scheduling: setTimeout and setInterval",
+    "url": "https://javascript.info/settimeout-setinterval"
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 1,
+    "title": "MDN: setTimeout()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout"
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 2,
+    "title": "javascript.info: Scheduling: setTimeout and setInterval",
+    "url": "https://javascript.info/settimeout-setinterval"
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 3,
+    "title": "javascript.info: Event loop: microtasks and macrotasks",
+    "url": "https://javascript.info/event-loop"
+  },
+  {
+    "question_ID": "promises",
+    "position": 1,
+    "title": "MDN: Using promises",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+    "question_ID": "promises",
+    "position": 2,
+    "title": "MDN: Promise",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  },
+  {
+    "question_ID": "promises",
+    "position": 3,
+    "title": "MDN: Promise.all()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+  },
+  {
+    "question_ID": "promises",
+    "position": 4,
+    "title": "MDN: Promise.race()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race"
+  },
+  {
+    "question_ID": "async-await",
+    "position": 1,
+    "title": "MDN: async function",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+  },
+  {
+    "question_ID": "async-await",
+    "position": 2,
+    "title": "MDN: await",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await"
+  },
+  {
+    "question_ID": "async-await",
+    "position": 3,
+    "title": "javascript.info: Async/await",
+    "url": "https://javascript.info/async-await"
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 1,
+    "title": "javascript.info: Error handling with promises",
+    "url": "https://javascript.info/promise-error-handling"
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 2,
+    "title": "javascript.info: Async/await",
+    "url": "https://javascript.info/async-await"
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 3,
+    "title": "MDN: Using promises",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 4,
+    "title": "MDN: await",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await"
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 5,
+    "title": "MDN: Promise",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  },
+  {
+    "question_ID": "promisification",
+    "position": 1,
+    "title": "javascript.info: Promisification",
+    "url": "https://javascript.info/promisify"
+  },
+  {
+    "question_ID": "promisification",
+    "position": 2,
+    "title": "MDN: Using promises",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 1,
+    "title": "MDN: JavaScript execution model",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 2,
+    "title": "MDN: Using microtasks with queueMicrotask()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 3,
+    "title": "javascript.info: Event loop: microtasks and macrotasks",
+    "url": "https://javascript.info/event-loop"
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 4,
+    "title": "MDN: await",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 1,
+    "title": "MDN: async function",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 2,
+    "title": "MDN: await",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 3,
+    "title": "MDN: JavaScript execution model",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 4,
+    "title": "MDN: Using microtasks with queueMicrotask()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 5,
+    "title": "MDN: setInterval()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 6,
+    "title": "javascript.info: Event loop: microtasks and macrotasks",
+    "url": "https://javascript.info/event-loop"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 7,
+    "title": "javascript.info: Scheduling: setTimeout and setInterval",
+    "url": "https://javascript.info/settimeout-setinterval"
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 8,
+    "title": "MDN: Promise.all()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all"
+  },
+  {
+    "question_ID": "generators",
+    "position": 1,
+    "title": "MDN: Generator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator"
+  },
+  {
+    "question_ID": "generators",
+    "position": 2,
+    "title": "MDN: function*",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*"
+  },
+  {
+    "question_ID": "generators",
+    "position": 3,
+    "title": "MDN: Iterators and generators",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+  },
+  {
+    "question_ID": "generators",
+    "position": 4,
+    "title": "javascript.info: Generators",
+    "url": "https://javascript.info/generators"
+  },
+  {
+    "question_ID": "generators",
+    "position": 5,
+    "title": "javascript.info: Async iteration and generators",
+    "url": "https://javascript.info/async-iterators-generators"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 1,
+    "title": "MDN: Generator.prototype.throw()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 2,
+    "title": "MDN: Generator.prototype.return()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator/return"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 3,
+    "title": "MDN: function*",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 4,
+    "title": "MDN: Iterators and generators",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 5,
+    "title": "MDN: for...of",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of"
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 6,
+    "title": "javascript.info: Generators",
+    "url": "https://javascript.info/generators"
   }
 ]

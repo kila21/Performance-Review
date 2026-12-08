@@ -1474,5 +1474,185 @@
     "position": 3,
     "kind_code": "pitfall",
     "text": "Assigning to an undeclared name in sloppy mode creates a global without any warning."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use a nested `setTimeout` instead of `setInterval` when the callback may take longer than the interval, for example a network request."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't rely on the exact delay: nesting, inactive tabs and busy code all make timers fire later."
+  },
+  {
+    "question_ID": "settimeout-setinterval",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Always keep the ID and clear intervals and timers you no longer need; they keep their callbacks and outer variables in memory."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Split long loops into chunks with `setTimeout` so the page can react and repaint between them."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`setTimeout(fn, 0)` doesn't run before promise callbacks: microtasks come first."
+  },
+  {
+    "question_ID": "settimeout-zero",
+    "position": 3,
+    "kind_code": "note",
+    "text": "For heavy calculations that shouldn't run on the main thread at all, javascript.info suggests a Web Worker."
+  },
+  {
+    "question_ID": "promises",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Always **return** promises created inside a `then` handler; otherwise the next step runs before they finish (a floating promise)."
+  },
+  {
+    "question_ID": "promises",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "End every chain with a `catch()`, or hand the promise to code that does."
+  },
+  {
+    "question_ID": "promises",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`Promise.all` and `Promise.race` don't cancel the other operations; use `AbortController` on the operation itself to stop it."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Start independent operations together and `await Promise.all([...])` instead of awaiting them one after another."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Forgetting `await` gives you a pending promise instead of the value, and its errors escape your `try...catch`."
+  },
+  {
+    "question_ID": "async-await",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Prefer `return await promise` inside `try` blocks and for clearer stack traces; MDN says it is at least as fast as `return promise`."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Put `catch` where you can actually handle the error, and rethrow errors you don't know how to handle."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A `throw` inside a `setTimeout` callback in a promise executor doesn't reject the promise; call `reject(error)`."
+  },
+  {
+    "question_ID": "async-exception-handling",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Add a global `unhandledrejection` handler (browser) to log errors nobody caught."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Promisify once at the lowest level and use only the promise version afterwards."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "In Node.js, use the built-in `util.promisify` for error-first callback functions."
+  },
+  {
+    "question_ID": "promisification",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't promisify callbacks that are called many times: only the first call reaches the promise."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't run long synchronous work on the main thread: no clicks are handled and nothing is painted until it ends."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Microtasks that keep queuing microtasks never let the loop reach the next task or render."
+  },
+  {
+    "question_ID": "event-loop",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use `queueMicrotask` for \"right after this code\", and `setTimeout` when the browser should paint or handle events first."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Start independent requests together and `await Promise.all([...])`."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Marking a function `async` doesn't move its work off the main thread; heavy loops still freeze the page."
+  },
+  {
+    "question_ID": "async-performance",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Clear intervals and timeouts when the component or page that needs them goes away."
+  },
+  {
+    "question_ID": "generators",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write custom iterables with a generator method `*[Symbol.iterator]()`."
+  },
+  {
+    "question_ID": "generators",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A generator object can be iterated only once; call the generator function again for a new run."
+  },
+  {
+    "question_ID": "generators",
+    "position": 3,
+    "kind_code": "note",
+    "text": "`for...of` and spread ignore the value of `return`; only `yield` values are iterated."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Put cleanup in a `try...finally` inside the generator: it runs on normal end, `return()`, and `break` in `for...of`."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "After an uncaught error the generator is finished; it can't be resumed."
+  },
+  {
+    "question_ID": "generator-error-handling",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Calling `return(value)` on a finished generator just returns `{ value, done: true }` again."
   }
 ]
