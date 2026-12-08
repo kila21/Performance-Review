@@ -1,6 +1,6 @@
 [
-  {"code": "elementary", "name": "Elementary", "criticality": 3},
-  {"code": "basic", "name": "Basic", "criticality": 3},
-  {"code": "advanced", "name": "Advanced", "criticality": 2},
-  {"code": "expert", "name": "Expert", "criticality": 1}
+  {"code": "elementary", "name": "Elementary", "criticality": 3, "sortOrder": 1},
+  {"code": "basic", "name": "Basic", "criticality": 3, "sortOrder": 2},
+  {"code": "advanced", "name": "Advanced", "criticality": 2, "sortOrder": 3},
+  {"code": "expert", "name": "Expert", "criticality": 1, "sortOrder": 4}
 ]

@@ -2080,5 +2080,227 @@
     "position": 3,
     "title": "MDN: extends",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 1,
+    "title": "MDN: Scope",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 3,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 1,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 2,
+    "title": "MDN: for",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for"
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 3,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 1,
+    "title": "MDN: Global scope",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Global_scope"
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 2,
+    "title": "MDN: Global object",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Global_object"
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 3,
+    "title": "MDN: globalThis",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis"
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 4,
+    "title": "MDN: Scope",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 5,
+    "title": "javascript.info: Global object",
+    "url": "https://javascript.info/global-object"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 1,
+    "title": "MDN: Hoisting",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 2,
+    "title": "MDN: var",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 3,
+    "title": "MDN: let",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 4,
+    "title": "MDN: function",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 5,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 6,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 1,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 2,
+    "title": "MDN: Block statement",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block"
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 3,
+    "title": "MDN: for",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for"
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 4,
+    "title": "MDN: Scope",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Scope"
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 5,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 1,
+    "title": "MDN: var",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 2,
+    "title": "MDN: let",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 3,
+    "title": "MDN: const",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 4,
+    "title": "MDN: Block statement",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block"
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 5,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 1,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 3,
+    "title": "MDN: Strict mode",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 1,
+    "title": "javascript.info: Variable scope, closure",
+    "url": "https://javascript.info/closure"
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 2,
+    "title": "MDN: Closures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 1,
+    "title": "MDN: JavaScript modules",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 2,
+    "title": "MDN: IIFE",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/IIFE"
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 3,
+    "title": "MDN: Strict mode",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 4,
+    "title": "MDN: var",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 5,
+    "title": "javascript.info: Global object",
+    "url": "https://javascript.info/global-object"
   }
 ]

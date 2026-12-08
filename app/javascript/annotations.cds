@@ -39,12 +39,11 @@ annotate service.Questions with @(
     }
   ],
 
+  // No SortOrder here: the default order (topic groups, then level, then ID) is added before every
+  // table request by webapp/ext/controller/ListReportHandlers.ts (manifest: beforeRebindTable).
+  // A SortOrder here would come first, because the handler can only append sorters.
   UI.PresentationVariant: {
     MaxItems      : 20,
-    SortOrder     : [
-      {Property: topicSortOrder},
-      {Property: ID}
-    ],
     Visualizations: ['@UI.LineItem']
   },
 
@@ -95,6 +94,7 @@ annotate service.Questions with {
   ID             @title: '{i18n>Question}'  @UI.Hidden;
   title          @title: '{i18n>Question}';
   topicSortOrder @UI.Hidden;
+  levelSortOrder @UI.Hidden;
   topic          @(
     title                          : '{i18n>Topic}',
     Common.Text                    : topic.title,

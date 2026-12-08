@@ -1,5 +1,5 @@
-/* Styles for the custom Object Page sections (ext/fragment). Uses UI5 theme parameters
-   (CSS variables) so it follows light and dark themes. */
+/* App styles: the custom Object Page sections (ext/fragment) and the highlighted open row in the
+   List Report. Uses UI5 theme parameters (CSS variables) so it follows light and dark themes. */
 
 .jsSection {
   max-width: 60rem;
@@ -97,4 +97,16 @@
 .jsProse pre code {
   padding: 0;
   background: none;
+}
+
+/* List Report: highlight the row whose question is open in the Object Page.
+   Fiori elements marks that row as navigated (a thin bar at its right edge, .sapMLIBNavigated);
+   give the whole row the theme's selection background as well, including its popin sub-row. */
+.sapMListTblRow:has(.sapMLIBNavigated),
+.sapMListTblRow:has(.sapMLIBNavigated) + .sapMListTblSubRow {
+  background: var(--sapList_SelectionBackgroundColor);
+}
+.sapMListTblRow.sapMLIBHoverable:has(.sapMLIBNavigated):hover,
+.sapMListTblRow:has(.sapMLIBNavigated) + .sapMListTblSubRow:hover {
+  background: var(--sapList_Hover_SelectionBackground);
 }

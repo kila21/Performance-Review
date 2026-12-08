@@ -1312,5 +1312,167 @@
     "position": 3,
     "kind_code": "note",
     "text": "Classes with `#private` fields give privacy and shared methods; prefer them unless you need the factory style."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't expect a function to see the variables of the code that **calls** it: it sees the variables of the place where it was **written**."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 2,
+    "kind_code": "note",
+    "text": "The lexical environment is a specification object. Engines may optimise it as long as the visible behaviour stays the same."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Declare variables in the smallest scope that needs them: block scope with `let` and `const`."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Creating callbacks in a loop with `var` makes them all see the last value. Use `let`, `const`, or `for...of` with `const`."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "A reachable closure keeps its whole outer environment alive. Remove event listeners and timers you no longer need."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Avoid reusing outer variable names in inner scopes; distinct names make it clear which variable is meant."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `globalThis` instead of `window`, `self` or `global` in code that may run in more than one environment."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`globalThis.x` doesn't find a top-level `let x` or `const x`: they are not properties of the global object."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 3,
+    "kind_code": "note",
+    "text": "In a module, top-level `var` doesn't create a global property: the module has its own scope."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `const` and `let` instead of `var`: the TDZ turns use-before-declaration into a clear error instead of a silent `undefined`."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`typeof x` on a `let` or `const` in its temporal dead zone throws a `ReferenceError`; it doesn't return `\"undefined\"`."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't declare functions inside blocks in non-strict code: engines behave differently. In strict mode they are scoped to the block."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 1,
+    "kind_code": "note",
+    "text": "An environment is created each time the code runs, not once per place in the source: calling a function twice gives two separate environments."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use a block with `let` or `const` to keep helper variables private, instead of an IIFE."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "A `var` inside a block is visible in the whole function: the block doesn't create a scope for it."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `const` by default and `let` only for variables you reassign."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`const` doesn't make objects immutable: their properties can still change."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "In a `switch`, all cases share one block, so `let` in two cases with the same name clashes. Wrap each case body in braces."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use strict mode (modules are strict automatically) so a typo in an assignment throws instead of creating a global."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 2,
+    "kind_code": "note",
+    "text": "A closure sees the variable's current value, not the value from when the closure was created."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "An inner variable with the same name makes the outer one unreachable by name in that scope."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 1,
+    "kind_code": "note",
+    "text": "The `[[Environment]]` is fixed where the function is created; passing the function somewhere else doesn't change what it can see."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use a closure over local variables to keep state private and expose only the functions that should change it."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Because the outer environment is shared, closures created in the same call (or the same `var` loop) all see the same variables."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write new code as modules: top-level names stay in the module and strict mode is on automatically."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "When a global is really needed, set it explicitly with `globalThis.name = ...` so it is clearly intentional."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Assigning to an undeclared name in sloppy mode creates a global without any warning."
   }
 ]

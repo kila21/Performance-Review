@@ -2041,5 +2041,239 @@
     "code": "function createPoint(x, y) {\n  return { getX: () => x, getY: () => y };\n}\nclass Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n  getX() { return this.x; }\n}\nconst f1 = createPoint(1, 2), f2 = createPoint(3, 4);\nconst p1 = new Point(1, 2), p2 = new Point(3, 4);\nconsole.log(\"factory shares methods:\", f1.getX === f2.getX);\nconsole.log(\"class shares methods:\", p1.getX === p2.getX);",
     "output": "factory shares methods: false\nclass shares methods: true",
     "explanation": "Each factory-made point has its own `getX` function; class instances share one through the prototype."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 1,
+    "title": "Inner sees outer, not the other way round",
+    "language": "javascript",
+    "code": "const outer = \"outer value\";\nfunction show() {\n  const inner = \"inner value\";\n  console.log(outer);\n}\nshow();\ntry {\n  console.log(inner);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "outer value\nReferenceError: inner is not defined",
+    "explanation": "`show` can read `outer` from the enclosing scope, but `inner` exists only inside `show`."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 2,
+    "title": "Scope is decided where code is written",
+    "language": "javascript",
+    "code": "const name = \"global\";\nfunction showName() {\n  console.log(name);\n}\nfunction run() {\n  const name = \"local to run\";\n  showName();\n}\nrun();",
+    "output": "global",
+    "explanation": "`showName` is written at the top level, so it sees the top-level `name`. The `name` inside `run`, the caller, doesn't matter."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 1,
+    "title": "A chain of scopes",
+    "language": "javascript",
+    "code": "const e = 10;\nfunction sum(a) {\n  return function (b) {\n    return function (c) {\n      return function (d) {\n        return a + b + c + d + e;\n      };\n    };\n  };\n}\nconsole.log(sum(1)(2)(3)(4));",
+    "output": "20",
+    "explanation": "The innermost function reads `a`, `b`, `c` from three enclosing functions and `e` from the global scope."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 2,
+    "title": "Closures in a loop: var vs let",
+    "language": "javascript",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(\"var:\", i), 0);\n}\nfor (let j = 0; j < 3; j++) {\n  setTimeout(() => console.log(\"let:\", j), 0);\n}",
+    "output": "var: 3\nvar: 3\nvar: 3\nlet: 0\nlet: 1\nlet: 2",
+    "explanation": "All `var` callbacks share one `i`, which is `3` when they run. With `let`, each iteration has its own `j`."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 3,
+    "title": "An inner name hides the outer one",
+    "language": "javascript",
+    "code": "let count = 1;\nfunction update() {\n  let count = 0;   // a new variable, not the outer one\n  count += 5;\n  console.log(\"inner:\", count);\n}\nupdate();\nconsole.log(\"outer:\", count);",
+    "output": "inner: 5\nouter: 1",
+    "explanation": "The inner `let count` creates a separate variable, so the outer `count` is never changed."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 1,
+    "title": "Which globals are on the global object",
+    "language": "javascript",
+    "code": "var a = \"var\";\nlet b = \"let\";\nfunction c() {}\nconsole.log(globalThis.a);\nconsole.log(globalThis.b);\nconsole.log(typeof globalThis.c);\nconsole.log(b);",
+    "output": "var\nundefined\nfunction\nlet",
+    "explanation": "Run as a classic script. `a` and `c` become properties of the global object; `b` is a global variable but not a property."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 2,
+    "title": "Reaching a hidden global",
+    "language": "javascript",
+    "code": "var color = \"global red\";\nfunction paint() {\n  const color = \"local blue\";\n  console.log(color);\n  console.log(globalThis.color);\n}\npaint();",
+    "output": "local blue\nglobal red",
+    "explanation": "Inside `paint`, the name `color` finds the local variable first. `globalThis.color` goes to the global object instead."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 3,
+    "title": "Local variables stay local",
+    "language": "javascript",
+    "code": "function f() {\n  const secret = 42;\n}\nf();\ntry {\n  console.log(secret);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "ReferenceError: secret is not defined",
+    "explanation": "`secret` exists only while `f` runs, and only inside it."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 1,
+    "title": "var vs let before the declaration",
+    "language": "javascript",
+    "code": "console.log(a);\nvar a = 1;\ntry {\n  console.log(b);\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nlet b = 2;",
+    "output": "undefined\nReferenceError: Cannot access 'b' before initialization",
+    "explanation": "`a` is hoisted with the value `undefined`. `b` is in the temporal dead zone until `let b = 2` runs."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 2,
+    "title": "Function declaration vs function expression",
+    "language": "javascript",
+    "code": "console.log(declared());\ntry {\n  expressed();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\nfunction declared() {\n  return \"declared works\";\n}\nvar expressed = function () {\n  return \"expressed works\";\n};",
+    "output": "declared works\nTypeError: expressed is not a function",
+    "explanation": "The declaration is hoisted with its value. For the expression only `var expressed` is hoisted, so it is `undefined` and can't be called."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 3,
+    "title": "var inside a block that never runs",
+    "language": "javascript",
+    "code": "function test() {\n  if (false) {\n    var phrase = \"Hello\";\n  }\n  console.log(phrase);\n}\ntest();",
+    "output": "undefined",
+    "explanation": "The `var` declaration is processed when the function starts, even though the `if` body never runs. Only the assignment is skipped."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 1,
+    "title": "Every call creates a new environment",
+    "language": "javascript",
+    "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst counter1 = makeCounter();\nconst counter2 = makeCounter();\nconsole.log(counter1(), counter1(), counter2());",
+    "output": "1 2 1",
+    "explanation": "Each `makeCounter()` call creates its own environment with its own `count`, so the counters are independent."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 2,
+    "title": "Blocks scope let and const, not var",
+    "language": "javascript",
+    "code": "{\n  var v = \"var\";\n  const c = \"const\";\n}\nconsole.log(v);\nconsole.log(typeof c);",
+    "output": "var\nundefined",
+    "explanation": "`v` leaks out of the block; `c` lived only in the block's environment."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 3,
+    "title": "A new scope for each loop iteration",
+    "language": "javascript",
+    "code": "const fns = [];\nfor (let i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns.map((f) => f()));",
+    "output": "[ 0, 1, 2 ]",
+    "explanation": "Each iteration has its own `i`, and each arrow function remembers the one from its iteration."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 1,
+    "title": "Block scope: var vs let",
+    "language": "javascript",
+    "code": "var x = 1;\nlet y = 1;\nif (true) {\n  var x = 2;\n  let y = 2;\n}\nconsole.log(x);\nconsole.log(y);",
+    "output": "2\n1",
+    "explanation": "The inner `var x` is the same variable as the outer one and overwrites it. The inner `let y` is a separate variable in the block."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 2,
+    "title": "Redeclaration",
+    "language": "javascript",
+    "code": "var a = 1;\nvar a = 2;\nconsole.log(a);\ntry {\n  eval(\"let b = 1; let b = 2;\");\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "2\nSyntaxError: Identifier 'b' has already been declared",
+    "explanation": "`var` can be declared twice. Two `let` declarations of the same name are an early `SyntaxError` (run through `eval` here so the error can be caught)."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 3,
+    "title": "const: fixed binding, changeable object",
+    "language": "javascript",
+    "code": "const list = [1, 2];\nlist.push(3);\nconsole.log(list);\ntry {\n  list = [];\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "[ 1, 2, 3 ]\nTypeError: Assignment to constant variable.",
+    "explanation": "Changing the array's contents is allowed; making `list` point to another value is not."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 1,
+    "title": "The closest variable wins",
+    "language": "javascript",
+    "code": "const level = \"global\";\nfunction outer() {\n  const level = \"outer\";\n  function inner() {\n    console.log(level);\n  }\n  inner();\n}\nouter();\nconsole.log(level);",
+    "output": "outer\nglobal",
+    "explanation": "`inner` has no `level`, so the lookup goes one step out and finds `outer`'s. The global `level` is never reached from `inner`."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 2,
+    "title": "The current value is used",
+    "language": "javascript",
+    "code": "let name = \"John\";\nfunction sayHi() {\n  console.log(\"Hi, \" + name);\n}\nname = \"Pete\";\nsayHi();",
+    "output": "Hi, Pete",
+    "explanation": "`sayHi` looks up `name` when it runs, so it sees the value assigned after the function was created."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 3,
+    "title": "Name not found: sloppy vs strict",
+    "language": "javascript",
+    "code": "function sloppy() {\n  typo = 1;\n}\nfunction strict() {\n  \"use strict\";\n  typo2 = 2;\n}\nsloppy();\nconsole.log(\"accidental global:\", globalThis.typo);\ntry {\n  strict();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "accidental global: 1\nReferenceError: typo2 is not defined",
+    "explanation": "In sloppy code, assigning to an undeclared name creates a global property. In strict code it throws."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 1,
+    "title": "Shared outer variables (private state)",
+    "language": "javascript",
+    "code": "const counter = (function () {\n  let privateCounter = 0;\n  function changeBy(val) {\n    privateCounter += val;\n  }\n  return {\n    increment() { changeBy(1); },\n    decrement() { changeBy(-1); },\n    value() { return privateCounter; }\n  };\n})();\nconsole.log(counter.value());\ncounter.increment();\ncounter.increment();\nconsole.log(counter.value());\ncounter.decrement();\nconsole.log(counter.value());",
+    "output": "0\n2\n1",
+    "explanation": "All three methods were created in the same call, so they share one outer environment and one `privateCounter`. Code outside can't reach it."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 2,
+    "title": "Each call gives a different parent",
+    "language": "javascript",
+    "code": "function makeAdder(x) {\n  return function (y) {\n    return x + y;\n  };\n}\nconst add5 = makeAdder(5);\nconst add10 = makeAdder(10);\nconsole.log(add5(2));\nconsole.log(add10(2));",
+    "output": "7\n12",
+    "explanation": "`add5` and `add10` have the same code, but each remembers the environment of its own `makeAdder` call."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 3,
+    "title": "Siblings can't see each other",
+    "language": "javascript",
+    "code": "function parent() {\n  const shared = \"from parent\";\n  function a() {\n    const onlyA = \"a's variable\";\n    return shared;\n  }\n  function b() {\n    return typeof onlyA;\n  }\n  console.log(a());\n  console.log(b());\n}\nparent();",
+    "output": "from parent\nundefined",
+    "explanation": "Both `a` and `b` see `parent`'s variables, but `b` can't see `onlyA`, which lives in `a`'s environment."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 1,
+    "title": "Two scripts, one global name",
+    "language": "javascript",
+    "code": "// script A\nvar count = 0;\nfunction increment() {\n  count++;\n}\n// script B, written by someone else\nvar count = \"none\";\n// back in script A\nincrement();\nconsole.log(count);",
+    "output": "NaN",
+    "explanation": "Both scripts use the global `count`. The second `var` doesn't fail, it reuses the same variable, so script A's `count++` now runs on the string `\"none\"` and gives `NaN`."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 2,
+    "title": "Keeping helpers out of the global scope",
+    "language": "javascript",
+    "code": "const counterModule = (function () {\n  let count = 0;\n  return {\n    increment() { return ++count; }\n  };\n})();\nconsole.log(counterModule.increment());\nconsole.log(typeof count);\nconsole.log(typeof globalThis.counterModule);",
+    "output": "1\nundefined\nundefined",
+    "explanation": "Only `counterModule` is global, and as a `const` it is not even a property of the global object. `count` stays inside the IIFE."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 3,
+    "title": "Accidental global from a typo",
+    "language": "javascript",
+    "code": "function setTotal() {\n  let total = 0;\n  totl = 10; // typo\n  return total;\n}\nsetTotal();\nconsole.log(globalThis.totl);",
+    "output": "10",
+    "explanation": "In sloppy mode the misspelled name becomes a global property instead of an error. In strict mode this line throws a `ReferenceError`."
   }
 ]

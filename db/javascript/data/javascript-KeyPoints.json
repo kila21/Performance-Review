@@ -1688,5 +1688,265 @@
     "question_ID": "functional-inheritance",
     "position": 5,
     "text": "Each object has its own method copies (more memory than prototypes)."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 1,
+    "text": "Scope = where a variable is visible; kinds: global, module, function, block."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 2,
+    "text": "Lexical environment = Environment Record (the variables) + reference to the outer environment."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 3,
+    "text": "Lexical scoping: visibility depends on where code is written, not where it is called."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 4,
+    "text": "Inner scopes see outer ones; outer scopes can't see inner ones."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 5,
+    "text": "Every function call and every block gets a new lexical environment."
+  },
+  {
+    "question_ID": "lexical-environment-scope",
+    "position": 6,
+    "text": "The lexical environment is a spec concept; code can't access it directly."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 1,
+    "text": "Each nested function or block has an environment that points to its enclosing one."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 2,
+    "text": "Lookup goes from the innermost environment outward to the global one."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 3,
+    "text": "`var` in a loop: all closures share one variable and see its last value."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 4,
+    "text": "An inner declaration with the same name hides the outer variable."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 5,
+    "text": "Closures keep their outer environments in memory while they are reachable."
+  },
+  {
+    "question_ID": "nested-lexical-environments",
+    "position": 6,
+    "text": "Fixes: `let`/`const` in loops, function factories, fewer needless inner functions."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 1,
+    "text": "Global scope: visible in all other scopes; shared by all classic scripts."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 2,
+    "text": "Local scope: function scope and block scope; visible only inside."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 3,
+    "text": "Top-level `var` and function declarations become properties of the global object; `let`, `const`, `class` don't."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 4,
+    "text": "Reach a hidden global with `globalThis.name` (works in browsers, workers and Node.js)."
+  },
+  {
+    "question_ID": "global-vs-local-scope",
+    "position": 5,
+    "text": "Modules have their own scope: their top-level variables are not global."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 1,
+    "text": "Hoisting: declarations act as if moved to the top of their scope."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 2,
+    "text": "Function declarations: callable before their line."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 3,
+    "text": "`var`: exists before its line with value `undefined`; the assignment stays in place."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 4,
+    "text": "`let`, `const`, `class`: reserved but in the temporal dead zone; access throws `ReferenceError`."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 5,
+    "text": "`typeof` on a variable in the TDZ also throws."
+  },
+  {
+    "question_ID": "hoisting",
+    "position": 6,
+    "text": "Function expressions are not hoisted with their value."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 1,
+    "text": "Created at script start, on every function call, and on every block run."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 2,
+    "text": "`for (let ...)` creates a new scope for each iteration."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 3,
+    "text": "Pre-filled with all declared names; function declarations ready at once."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 4,
+    "text": "`let`/`const` are uninitialised until their declaration line runs."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 5,
+    "text": "Functions scope everything; blocks scope only `let`, `const`, `class`."
+  },
+  {
+    "question_ID": "creating-lexical-environments",
+    "position": 6,
+    "text": "A function's outer environment is where it was created (`[[Environment]]`)."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 1,
+    "text": "`var`: function-scoped, ignores blocks, hoisted as `undefined`, redeclarable."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 2,
+    "text": "`let`/`const`: block-scoped, temporal dead zone, no redeclaration in the same scope."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 3,
+    "text": "Top-level `var` becomes a global object property; `let`/`const` don't."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 4,
+    "text": "`const` must be initialised and can't be reassigned."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 5,
+    "text": "A `const` object can still be mutated; `Object.freeze()` prevents that."
+  },
+  {
+    "question_ID": "declarations-and-scope",
+    "position": 6,
+    "text": "Default to `const`, use `let` when reassigning, avoid `var`."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 1,
+    "text": "Lookup order: current environment → outer → ... → global."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 2,
+    "text": "The first variable with the name wins; inner names hide outer ones."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 3,
+    "text": "\"Outer\" means where the function was created, not where it is called."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 4,
+    "text": "The lookup gives the variable's current value, not a copy from creation time."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 5,
+    "text": "Not found: reading throws `ReferenceError`; assigning throws in strict mode."
+  },
+  {
+    "question_ID": "scope-chain-lookup",
+    "position": 6,
+    "text": "Sloppy-mode assignment to an undeclared name creates an accidental global."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 1,
+    "text": "Inheritance is a reference to the outer environment, not a copy."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 2,
+    "text": "A function's `[[Environment]]` is set when it is created and never changes."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 3,
+    "text": "Each call's environment has the function's `[[Environment]]` as its outer."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 4,
+    "text": "Inner code sees and changes outer variables live."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 5,
+    "text": "Functions from the same call share outer variables; different calls don't."
+  },
+  {
+    "question_ID": "lexical-environment-inheritance",
+    "position": 6,
+    "text": "Outer and sibling scopes can't see inner variables."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 1,
+    "text": "All classic scripts share one global scope: names can clash."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 2,
+    "text": "Clashes with `var` and function declarations overwrite silently."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 3,
+    "text": "Code depending on globals is harder to read and test."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 4,
+    "text": "Sloppy-mode typos create accidental globals; strict mode prevents it."
+  },
+  {
+    "question_ID": "global-scope-pollution",
+    "position": 5,
+    "text": "Fixes: modules, block/function scope, IIFEs in old code, few explicit globals."
   }
 ]

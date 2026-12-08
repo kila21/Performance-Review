@@ -5,10 +5,13 @@ using {sap.common.CodeList} from '@sap/cds/common';
 /**
  * Question levels: the skill-matrix columns of docs/JavaScript.docx (plus elementary).
  * A code list (code + name + descr) so Fiori elements shows the name and a dropdown filter.
+ * sortOrder: the order of the doc's columns (elementary 1, basic 2, advanced 3, expert 4),
+ * used to sort the question list by level.
  */
 entity Levels : CodeList {
   key code        : String(10);
       criticality : Integer;
+      sortOrder   : Integer;
 }
 
 /** Kinds of tips shown as colored callouts on the question page. */

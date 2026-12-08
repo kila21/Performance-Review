@@ -131,7 +131,8 @@
                   "tableSettings": {
                     "type": "ResponsiveTable",
                     "selectionMode": "None",
-                    "enableExport": true
+                    "enableExport": true,
+                    "beforeRebindTable": "javascript.ext.controller.ListReportHandlers.onBeforeRebindTable"
                   }
                 }
               }

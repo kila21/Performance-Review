@@ -11,7 +11,8 @@ service JavaScriptService @(path: 'javascript') { // relative: served at /odata/
   @cds.search: {title}
   entity Questions as projection on javascript.Questions {
     *,
-    topic.sortOrder as topicSortOrder
+    topic.sortOrder as topicSortOrder,
+    level.sortOrder as levelSortOrder
   };
 
   entity Answers   as projection on javascript.Answers;
