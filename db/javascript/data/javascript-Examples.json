@@ -2572,5 +2572,1346 @@
     "code": "function* withCleanup() {\n  try {\n    yield 1;\n    yield 2;\n  } finally {\n    console.log(\"cleanup runs\");\n  }\n}\nconst g = withCleanup();\nconsole.log(g.next());\nconsole.log(g.return(\"stopped early\"));\nconsole.log(g.next());\nfor (const v of withCleanup()) {\n  console.log(\"loop got\", v);\n  break;\n}",
     "output": "{ value: 1, done: false }\ncleanup runs\n{ value: 'stopped early', done: true }\n{ value: undefined, done: true }\nloop got 1\ncleanup runs",
     "explanation": "`return()` finishes the generator and runs `finally`. Breaking out of `for...of` does the same automatically."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 1,
+    "title": "A variable changes type",
+    "language": "javascript",
+    "code": "let value = 42;\nconsole.log(typeof value);\nvalue = \"forty-two\";\nconsole.log(typeof value);\nvalue = { n: 42 };\nconsole.log(typeof value);",
+    "output": "number\nstring\nobject",
+    "explanation": "The same variable holds a number, then a string, then an object. `typeof` reports the type of the current value."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 2,
+    "title": "Weak typing: implicit conversion instead of an error",
+    "language": "javascript",
+    "code": "const foo = 42;\nconsole.log(foo + \"1\");\nconsole.log(foo - \"1\");\ntry {\n  console.log(1n + 1);\n} catch (e) {\n  console.log(e.constructor.name + \": \" + e.message);\n}",
+    "output": "421\n41\nTypeError: Cannot mix BigInt and other types, use explicit conversions",
+    "explanation": "`+` with a string concatenates, `-` converts the string to a number. Mixing a BigInt with a Number is one of the conversions JavaScript refuses, so it throws a `TypeError`."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 1,
+    "title": "Copy by value vs copy by reference",
+    "language": "javascript",
+    "code": "let message = \"Hello!\";\nlet phrase = message;\nphrase = \"Bye!\";\nconsole.log(message);\n\nconst user = { name: \"John\" };\nconst admin = user;\nadmin.name = \"Pete\";\nconsole.log(user.name);",
+    "output": "Hello!\nPete",
+    "explanation": "Re-assigning `phrase` doesn't touch `message`. `admin` and `user` hold the same reference, so the change made through `admin` is visible through `user`."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 2,
+    "title": "Comparison by reference",
+    "language": "javascript",
+    "code": "const a = {};\nconst b = a;\nconst c = {};\nconsole.log(a === b);\nconsole.log(a === c);\nconsole.log(\"abc\" === \"abc\");",
+    "output": "true\nfalse\ntrue",
+    "explanation": "`a` and `b` are the same object; `c` is another object that only looks the same. Primitive strings are compared by value."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 3,
+    "title": "Shallow vs deep copy",
+    "language": "javascript",
+    "code": "const user = { name: \"John\", sizes: { height: 182, width: 50 } };\nconst shallow = { ...user };\nconst deep = structuredClone(user);\nuser.sizes.width = 60;\nconsole.log(shallow.sizes.width);\nconsole.log(deep.sizes.width);",
+    "output": "60\n50",
+    "explanation": "The spread copy shares the nested `sizes` object, so it sees the change. `structuredClone` copied `sizes` too."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 1,
+    "title": "typeof for every type",
+    "language": "javascript",
+    "code": "console.log(typeof 42, typeof 3.14, typeof NaN);\nconsole.log(typeof 10n);\nconsole.log(typeof \"text\");\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(typeof null);\nconsole.log(typeof Symbol(\"id\"));\nconsole.log(typeof {}, typeof [], typeof function () {});",
+    "output": "number number number\nbigint\nstring\nboolean\nundefined\nobject\nsymbol\nobject object function",
+    "explanation": "Every primitive has its own `typeof` result except `null`, which reports `\"object\"`. Arrays are objects; functions are objects too but report `\"function\"`."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 2,
+    "title": "Number vs BigInt beyond the safe range",
+    "language": "javascript",
+    "code": "console.log(Number.MAX_SAFE_INTEGER);\nconsole.log(9007199254740991 + 1 === 9007199254740991 + 2);\nconsole.log(9007199254740991n + 1n === 9007199254740991n + 2n);",
+    "output": "9007199254740991\ntrue\nfalse",
+    "explanation": "Above 2^53 − 1 a Number can no longer store every integer, so two different sums give the same Number. BigInt keeps them exact."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 3,
+    "title": "undefined vs null",
+    "language": "javascript",
+    "code": "let notAssigned;\nconst user = { name: \"Ann\", middleName: null };\nconsole.log(notAssigned);\nconsole.log(user.age);\nconsole.log(user.middleName);\nconsole.log(user.middleName === null);",
+    "output": "undefined\nundefined\nnull\ntrue",
+    "explanation": "A declared but unassigned variable and a missing property are `undefined`. `null` was set on purpose to say \"there is no middle name\"."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 1,
+    "title": "Timestamps and the ISO format",
+    "language": "javascript",
+    "code": "const epoch = new Date(0);\nconsole.log(epoch.toISOString());\nconst day2 = new Date(24 * 3600 * 1000);\nconsole.log(day2.toISOString());\nconsole.log(Date.parse(\"2012-01-26T13:51:50.417-07:00\"));\nconsole.log(Date.parse(\"not a date\"));",
+    "output": "1970-01-01T00:00:00.000Z\n1970-01-02T00:00:00.000Z\n1327611110417\nNaN",
+    "explanation": "A Date is a timestamp: 0 is the epoch, and one day later is 86,400,000 ms. `Date.parse` returns a timestamp, or `NaN` when it can't read the string."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 2,
+    "title": "Months from 0 and autocorrection",
+    "language": "javascript",
+    "code": "const date = new Date(2016, 1, 28); // 28 February 2016\ndate.setDate(date.getDate() + 2);\nconsole.log(date.getDate(), date.getMonth() + 1, date.getFullYear());\n\nconst rollover = new Date(2013, 0, 32); // \"32 January\"\nconsole.log(rollover.getDate(), rollover.getMonth() + 1);\n\nconst lastDay = new Date(2016, 0, 2);\nlastDay.setDate(0);\nconsole.log(lastDay.getDate(), lastDay.getMonth() + 1, lastDay.getFullYear());",
+    "output": "1 3 2016\n1 2\n31 12 2015",
+    "explanation": "Month 1 is February. Adding 2 days to 28 Feb 2016 (a leap year) gives 1 March; day 32 of January becomes 1 February; day 0 is the last day of the previous month."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 3,
+    "title": "Difference between two dates",
+    "language": "javascript",
+    "code": "const start = new Date(Date.UTC(2024, 0, 1));\nconst end = new Date(Date.UTC(2024, 2, 1));\nconst ms = end - start;\nconsole.log(ms);\nconsole.log(ms / (24 * 3600 * 1000), \"days\");\nconsole.log(typeof Date.now());",
+    "output": "5184000000\n60 days\nnumber",
+    "explanation": "Subtracting dates converts them to timestamps. January and February 2024 have 31 + 29 days. `Date.UTC` builds the dates in UTC, so the result doesn't depend on the time zone."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 1,
+    "title": "parseInt and parseFloat",
+    "language": "javascript",
+    "code": "console.log(parseInt(\"15px\", 10));\nconsole.log(parseInt(\"1.9\"));\nconsole.log(parseInt(\"ff\", 16), parseInt(\"0xFF\"));\nconsole.log(parseInt(\"1111\", 2));\nconsole.log(parseInt(\"px15\"));\nconsole.log(parseFloat(\"3.14abc\"), parseFloat(\"314e-2\"));\nconsole.log(parseFloat(\"\"), Number(\"\"));",
+    "output": "15\n1\n255 255\n15\nNaN\n3.14 3.14\nNaN 0",
+    "explanation": "Both functions read from the start and stop at the first invalid character; if nothing can be read, the result is `NaN`. `parseFloat(\"\")` is `NaN`, while `Number(\"\")` is `0`."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 2,
+    "title": "parseInt is not Math.trunc",
+    "language": "javascript",
+    "code": "console.log(parseInt(0.0000005));\nconsole.log(String(0.0000005));\nconsole.log(Math.trunc(0.0000005));",
+    "output": "5\n5e-7\n0",
+    "explanation": "The number is first turned into the string `\"5e-7\"`, and `parseInt` stops at the `e`. `Math.trunc` works on the number itself."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 3,
+    "title": "isNaN vs Number.isNaN",
+    "language": "javascript",
+    "code": "console.log(isNaN(\"abc\"), Number.isNaN(\"abc\"));\nconsole.log(isNaN(undefined), Number.isNaN(undefined));\nconsole.log(isNaN(\"\"), isNaN(null), isNaN(true));\nconsole.log(Number.isNaN(NaN), Number.isNaN(0 / 0));",
+    "output": "true false\ntrue false\nfalse false false\ntrue true",
+    "explanation": "`isNaN` converts its argument first, so non-numbers like `\"abc\"` count as `NaN` while `\"\"` and `null` (converted to 0) don't. `Number.isNaN` is only `true` for the actual `NaN` value."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 4,
+    "title": "toFixed",
+    "language": "javascript",
+    "code": "const n = 12345.6789;\nconsole.log(n.toFixed(), n.toFixed(1), n.toFixed(6));\nconsole.log(typeof n.toFixed(2));\nconsole.log((2.35).toFixed(1), (2.55).toFixed(1));\nconsole.log((-2.34).toFixed(1));",
+    "output": "12346 12345.7 12345.678900\nstring\n2.4 2.5\n-2.3",
+    "explanation": "`toFixed` rounds or pads and always returns a string. `2.55` is stored as a binary value slightly below 2.55, so it rounds down to `\"2.5\"`."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 1,
+    "title": "Reading parts of a string",
+    "language": "javascript",
+    "code": "const str = \"The mirror\";\nconsole.log(str.charAt(4), str.charAt(99) === \"\", str[99]);\nconsole.log(str.slice(4, 8), str.substring(4, 8));\nconsole.log(str.slice(-6), str.substring(-6));\nconsole.log(str.slice(8, 4) === \"\", str.substring(8, 4));",
+    "output": "m true undefined\nmirr mirr\nmirror The mirror\ntrue mirr",
+    "explanation": "With normal indexes `slice` and `substring` agree. `slice(-6)` counts from the end, `substring(-6)` treats -6 as 0. With start > end, `slice` returns `\"\"` and `substring` swaps the arguments."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 2,
+    "title": "Searching",
+    "language": "javascript",
+    "code": "const text = \"Blue Whale, blue sky\";\nconsole.log(text.indexOf(\"Whale\"), text.indexOf(\"blue\"), text.indexOf(\"Blue\", 1));\nconsole.log(text.indexOf(\"green\") !== -1);\nconsole.log(text.search(/sky/), text.search(/[A-Z]h/), text.search(/cloud/));",
+    "output": "5 12 -1\nfalse\n17 5 -1",
+    "explanation": "`indexOf` is case-sensitive and accepts a start position. `search` takes a regular expression and returns the index of the first match."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 3,
+    "title": "split, replace and toUpperCase",
+    "language": "javascript",
+    "code": "const csv = \"red,green,blue\";\nconsole.log(csv.split(\",\"));\nconsole.log(csv.split(\",\", 2));\nconsole.log(\"a-b-c\".replace(\"-\", \"+\"));\nconsole.log(\"a-b-c\".replace(/-/g, \"+\"));\nconsole.log(\"John Smith\".replace(/(\\w+)\\s(\\w+)/, \"$2, $1\"));\nconsole.log(\"price: 10\".replace(/\\d+/, (m) => m * 2));\nconsole.log(csv.toUpperCase(), csv);",
+    "output": "[ 'red', 'green', 'blue' ]\n[ 'red', 'green' ]\na+b-c\na+b+c\nSmith, John\nprice: 20\nRED,GREEN,BLUE red,green,blue",
+    "explanation": "A string pattern replaces only the first match; `/-/g` replaces all. `$1` and `$2` insert capture groups, and a function computes the replacement. `toUpperCase` returns a new string; `csv` is unchanged."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 1,
+    "title": "Block scope vs function scope",
+    "language": "javascript",
+    "code": "if (true) {\n  var a = \"var\";\n  let b = \"let\";\n}\nconsole.log(a);\nconsole.log(typeof b);\n\nfor (var i = 0; i < 3; i++);\nconsole.log(i);",
+    "output": "var\nundefined\n3",
+    "explanation": "`var a` leaks out of the `if` block and `var i` out of the loop. `let b` exists only inside the block."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 2,
+    "title": "Hoisting and the temporal dead zone",
+    "language": "javascript",
+    "code": "function demo() {\n  console.log(early);\n  var early = 1;\n  try {\n    console.log(late);\n  } catch (e) {\n    console.log(e.constructor.name + \": \" + e.message);\n  }\n  let late = 2;\n}\ndemo();",
+    "output": "undefined\nReferenceError: Cannot access 'late' before initialization",
+    "explanation": "The `var` declaration is hoisted with the value `undefined`. Reading a `let` variable before its declaration line throws a `ReferenceError`."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 3,
+    "title": "const prevents re-assignment, not mutation",
+    "language": "javascript",
+    "code": "const list = [1, 2];\nlist.push(3);\nconsole.log(list);\ntry {\n  list = [];\n} catch (e) {\n  console.log(e.constructor.name + \": \" + e.message);\n}\nvar x = 1;\nvar x = 2;\nconsole.log(x);",
+    "output": "[ 1, 2, 3 ]\nTypeError: Assignment to constant variable.\n2",
+    "explanation": "Pushing into the array held by `const` works; assigning a new array throws. Redeclaring with `var` is silently allowed."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 1,
+    "title": "String vs number conversion",
+    "language": "javascript",
+    "code": "console.log(1 + \"2\");\nconsole.log(\"6\" / \"2\", \"5\" - 2, \"3\" * \"4\");\nconsole.log(1 + 2 + \"3\", \"1\" + 2 + 3);\nconsole.log(\"abc\" - 1, null + 1, undefined + 1);",
+    "output": "12\n3 3 12\n33 123\nNaN 1 NaN",
+    "explanation": "`+` concatenates as soon as one side is a string, evaluated left to right. Other operators convert to numbers: `null` becomes 0, `undefined` and `\"abc\"` become `NaN`."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 2,
+    "title": "Booleans in math and conditions",
+    "language": "javascript",
+    "code": "console.log(true + 1, false + 1);\nconsole.log(true == 1, false == 0);\nif (\"0\") console.log('\"0\" is truthy');\nif ([]) console.log(\"[] is truthy\");",
+    "output": "2 1\ntrue true\n\"0\" is truthy\n[] is truthy",
+    "explanation": "In math and `==`, booleans become 1 and 0. In conditions, any non-empty string and every object are truthy."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 3,
+    "title": "Objects: valueOf and toString",
+    "language": "javascript",
+    "code": "const price = {\n  valueOf() { return 42; },\n  toString() { return \"price object\"; }\n};\nconsole.log(price + 1);\nconsole.log(`${price}`);\nconsole.log(price > 40);\nconsole.log({} + [], [1, 2] + \"\", [] + 1);",
+    "output": "43\nprice object\ntrue\n[object Object] 1,2 1",
+    "explanation": "`+` and `>` use `valueOf` first, so the object acts as `42`. A template literal uses the \"string\" hint, so `toString` wins. Plain objects and arrays fall back to `toString`."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 4,
+    "title": "Symbol.toPrimitive and the hint",
+    "language": "javascript",
+    "code": "const user = {\n  [Symbol.toPrimitive](hint) {\n    console.log(\"hint:\", hint);\n    return hint === \"string\" ? \"John\" : 30;\n  }\n};\nconsole.log(String(user));\nconsole.log(+user);\nconsole.log(user + 1);",
+    "output": "hint: string\nJohn\nhint: number\n30\nhint: default\n31",
+    "explanation": "`Symbol.toPrimitive` gets the hint directly: `\"string\"` for `String()`, `\"number\"` for unary `+`, and `\"default\"` for binary `+`."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 1,
+    "title": "To string",
+    "language": "javascript",
+    "code": "console.log(String(123), String(true), String(null), String(undefined));\nconsole.log(String([1, 2]), String({}));\nconsole.log(String(Symbol(\"id\")));\nconsole.log(`${3.5}`);",
+    "output": "123 true null undefined\n1,2 [object Object]\nSymbol(id)\n3.5",
+    "explanation": "`String()` handles every value. Arrays join their elements, plain objects give `\"[object Object]\"`, and a Symbol gives its description."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 2,
+    "title": "To number",
+    "language": "javascript",
+    "code": "console.log(Number(\"  123  \"), Number(\"123z\"), Number(\"\"));\nconsole.log(Number(null), Number(undefined), Number(true));\nconsole.log(+\"3.5\", +\"0x1A\", +[]);\nconsole.log(parseInt(\"12px\", 10), parseFloat(\"2.5em\"));\nconsole.log(Number(10n));",
+    "output": "123 NaN 0\n0 NaN 1\n3.5 26 0\n12 2.5\n10",
+    "explanation": "`Number()` and `+` need the whole string to be a number (surrounding spaces are fine) and understand `0x`. `parseInt` and `parseFloat` stop at the first invalid character."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 3,
+    "title": "To boolean",
+    "language": "javascript",
+    "code": "console.log(Boolean(0), Boolean(\"\"), Boolean(null), Boolean(NaN));\nconsole.log(Boolean(\"0\"), Boolean(\" \"), Boolean([]), Boolean({}));\nconsole.log(!!\"hello\", !!0);\nconsole.log(typeof new Boolean(false), Boolean(new Boolean(false)));",
+    "output": "false false false false\ntrue true true true\ntrue false\nobject true",
+    "explanation": "Only the falsy values become `false`. Strings with content and all objects are `true`, including a `Boolean` object that wraps `false`."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 1,
+    "title": "== vs ===",
+    "language": "javascript",
+    "code": "console.log(0 == false, 0 === false);\nconsole.log(\"\" == 0, \"0\" == 0, \"0\" == false);\nconsole.log(null == undefined, null === undefined);\nconsole.log(null == 0, undefined == 0);\nconsole.log([] == false, [1] == 1, [1, 2] == \"1,2\");",
+    "output": "true false\ntrue true true\ntrue false\nfalse false\ntrue true true",
+    "explanation": "`==` converts strings and booleans to numbers and arrays to strings, while `null` and `undefined` only match each other. `===` returns `false` as soon as the types differ."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 2,
+    "title": "Relational comparisons",
+    "language": "javascript",
+    "code": "console.log(\"2\" > 1, \"10\" > 9);\nconsole.log(\"10\" > \"9\", \"Z\" < \"a\");\nconsole.log(null > 0, null == 0, null >= 0);\nconsole.log(undefined > 0, undefined < 0, undefined == 0);",
+    "output": "true true\nfalse true\nfalse false true\nfalse false false",
+    "explanation": "A string and a number compare as numbers, but two strings compare character by character, so `\"10\" > \"9\"` is `false`. `null` becomes 0 for `>=` but not for `==`; `undefined` becomes `NaN`, so every comparison is `false`."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 3,
+    "title": "NaN, zero and objects",
+    "language": "javascript",
+    "code": "console.log(NaN == NaN, NaN === NaN, Object.is(NaN, NaN));\nconsole.log(+0 === -0, Object.is(+0, -0));\nconsole.log({ a: 1 } == { a: 1 });\nconst obj = { a: 1 };\nconsole.log(obj === obj);",
+    "output": "false false true\ntrue false\nfalse\ntrue",
+    "explanation": "`NaN` is never equal with `==` or `===`; `Object.is` treats it as equal and separates `+0` and `-0`. Objects are equal only when they are the same object."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 1,
+    "title": "Falsy and truthy values",
+    "language": "javascript",
+    "code": "const values = [\n  [\"false\", false], [\"0\", 0], [\"-0\", -0], [\"0n\", 0n], [\"\\\"\\\"\", \"\"],\n  [\"null\", null], [\"undefined\", undefined], [\"NaN\", NaN],\n  [\"\\\"0\\\"\", \"0\"], [\"\\\"false\\\"\", \"false\"], [\"\\\" \\\"\", \" \"], [\"[]\", []], [\"{}\", {}]\n];\nfor (const [label, value] of values) {\n  console.log(label.padEnd(9), value ? \"truthy\" : \"falsy\");\n}",
+    "output": "false     falsy\n0         falsy\n-0        falsy\n0n        falsy\n\"\"        falsy\nnull      falsy\nundefined falsy\nNaN       falsy\n\"0\"       truthy\n\"false\"   truthy\n\" \"       truthy\n[]        truthy\n{}        truthy",
+    "explanation": "The first eight values are falsy. Strings with any content and all objects, even empty ones, are truthy."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 2,
+    "title": "|| vs ?? for defaults",
+    "language": "javascript",
+    "code": "const settings = { volume: 0, title: \"\" };\nconsole.log(settings.volume || 50, settings.volume ?? 50);\nconsole.log(settings.title || \"Untitled\", JSON.stringify(settings.title ?? \"Untitled\"));\nconsole.log(settings.missing || \"fallback\", settings.missing ?? \"fallback\");",
+    "output": "50 0\nUntitled \"\"\nfallback fallback",
+    "explanation": "`||` replaces every falsy value, so the real settings `0` and `\"\"` are lost. `??` keeps them and only replaces `undefined` (or `null`)."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 3,
+    "title": "&& and || return operands",
+    "language": "javascript",
+    "code": "console.log(0 && \"dog\", \"cat\" && \"dog\");\nconsole.log(null || \"default\", \"value\" || \"default\");\nconsole.log(!!\"text\", !!0);\nconsole.log([] == false, Boolean([]));",
+    "output": "0 dog\ndefault value\ntrue false\ntrue true",
+    "explanation": "`&&` returns the first falsy operand or the last one; `||` the first truthy operand or the last one. `!!` gives a real boolean. `[] == false` is `true` although `[]` is truthy."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 1,
+    "title": "Primitives are immutable",
+    "language": "javascript",
+    "code": "let str = \"hello\";\nstr[0] = \"J\";\nconsole.log(str);\nconst upper = str.toUpperCase();\nconsole.log(str, upper);\nstr = \"Jello\";\nconsole.log(str);",
+    "output": "hello\nhello HELLO\nJello",
+    "explanation": "Writing to a character does nothing and string methods return new strings. Only re-assigning the variable gives it a different value."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 2,
+    "title": "Objects and arrays are mutable",
+    "language": "javascript",
+    "code": "const user = { name: \"Ann\" };\nconst alias = user;\nalias.name = \"Bea\";\nuser.age = 30;\nconsole.log(user);\nconst list = [1, 2];\nlist.push(3);\nconsole.log(list);",
+    "output": "{ name: 'Bea', age: 30 }\n[ 1, 2, 3 ]",
+    "explanation": "Properties and elements change in place, and every reference to the object sees the change."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 3,
+    "title": "Object.freeze is shallow",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst config = Object.freeze({ port: 8080, db: { host: \"localhost\" } });\ntry {\n  config.port = 3000;\n} catch (e) {\n  console.log(e.constructor.name + \": \" + e.message);\n}\nconfig.db.host = \"example.org\";\nconsole.log(config.port, config.db.host, Object.isFrozen(config), Object.isFrozen(config.db));",
+    "output": "TypeError: Cannot assign to read only property 'port' of object '#<Object>'\n8080 example.org true false",
+    "explanation": "In strict mode writing to a frozen property throws a `TypeError`. The nested `db` object was not frozen, so it can still change."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 1,
+    "title": "Rounding functions",
+    "language": "javascript",
+    "code": "for (const x of [3.5, -1.1, -1.5, -1.6]) {\n  console.log(x, Math.floor(x), Math.ceil(x), Math.round(x), Math.trunc(x));\n}",
+    "output": "3.5 3 4 4 3\n-1.1 -2 -1 -1 -1\n-1.5 -2 -1 -1 -1\n-1.6 -2 -1 -2 -1",
+    "explanation": "Columns: value, `floor`, `ceil`, `round`, `trunc`. They differ most for negative numbers: `floor` goes down to -2, `trunc` only cuts the fraction."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 2,
+    "title": "Constants, min/max, powers and radians",
+    "language": "javascript",
+    "code": "console.log(Math.PI, Math.E);\nconsole.log(Math.max(3, 5, -10, 0, 1), Math.min(1, 2));\nconst nums = [4, 9, 16];\nconsole.log(Math.max(...nums), nums.map(Math.sqrt));\nconsole.log(Math.pow(2, 10), 2 ** 10, Math.abs(-7), Math.hypot(3, 4));\nconst degToRad = (deg) => deg * (Math.PI / 180);\nconsole.log(Math.sin(degToRad(90)));",
+    "output": "3.141592653589793 2.718281828459045\n5 1\n16 [ 2, 3, 4 ]\n1024 1024 7 5\n1",
+    "explanation": "`Math.max` takes separate arguments, so an array is spread. Trigonometric functions need radians, so degrees are converted first."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 3,
+    "title": "Random integer in a range",
+    "language": "javascript",
+    "code": "function randomInt(min, max) {\n  return Math.floor(min + Math.random() * (max - min + 1));\n}\nconst rolls = Array.from({ length: 1000 }, () => randomInt(1, 6));\nconsole.log(Math.min(...rolls), Math.max(...rolls));\nconst r = Math.random();\nconsole.log(r >= 0 && r < 1);",
+    "output": "1 6\ntrue",
+    "explanation": "`Math.random()` gives a value in [0, 1). Scaling it and rounding down with `Math.floor` gives whole numbers from `min` to `max`, both included."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 1,
+    "title": "stringify: what is kept and what is lost",
+    "language": "javascript",
+    "code": "const data = {\n  name: \"Ann\",\n  age: 30,\n  tags: [\"a\", undefined, () => 1],\n  skip: undefined,\n  fn() {},\n  ratio: NaN,\n  created: new Date(Date.UTC(2024, 0, 15))\n};\nconsole.log(JSON.stringify(data));",
+    "output": "{\"name\":\"Ann\",\"age\":30,\"tags\":[\"a\",null,null],\"ratio\":null,\"created\":\"2024-01-15T00:00:00.000Z\"}",
+    "explanation": "`undefined` and the function property are dropped, while inside the array they become `null`. `NaN` becomes `null`, and the date uses its `toJSON()`, an ISO string."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 2,
+    "title": "replacer, space and toJSON",
+    "language": "javascript",
+    "code": "const user = { name: \"Ann\", password: \"secret\", age: 30 };\nconsole.log(JSON.stringify(user, [\"name\", \"age\"]));\nconsole.log(JSON.stringify(user, (key, value) => (key === \"password\" ? undefined : value), 2));\nconst room = { number: 23, toJSON() { return `Room ${this.number}`; } };\nconsole.log(JSON.stringify({ room }));",
+    "output": "{\"name\":\"Ann\",\"age\":30}\n{\n  \"name\": \"Ann\",\n  \"age\": 30\n}\n{\"room\":\"Room 23\"}",
+    "explanation": "An array replacer whitelists properties; a function replacer can drop or change values. `space` = 2 indents the output. `toJSON` decides what an object turns into."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 3,
+    "title": "parse, reviver and errors",
+    "language": "javascript",
+    "code": "const text = '{\"title\":\"Meeting\",\"date\":\"2024-01-15T10:00:00.000Z\"}';\nconst plain = JSON.parse(text);\nconsole.log(typeof plain.date);\nconst revived = JSON.parse(text, (key, value) => (key === \"date\" ? new Date(value) : value));\nconsole.log(revived.date instanceof Date, revived.date.getUTCHours());\ntry {\n  JSON.parse(\"{name: 'Ann'}\");\n} catch (e) {\n  console.log(e.name);\n}\nconst circular = {};\ncircular.self = circular;\ntry {\n  JSON.stringify(circular);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "string\ntrue 10\nSyntaxError\nTypeError",
+    "explanation": "Dates come back as strings unless a reviver converts them. Unquoted keys and single quotes are not valid JSON, so `parse` throws a `SyntaxError`; a circular reference makes `stringify` throw a `TypeError`."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 1,
+    "title": "let vs var before the declaration",
+    "language": "javascript",
+    "code": "{\n  console.log(bar);\n  try {\n    console.log(foo);\n  } catch (e) {\n    console.log(e.name + \": \" + e.message);\n  }\n  var bar = 1;\n  let foo = 2;\n}",
+    "output": "undefined\nReferenceError: Cannot access 'foo' before initialization",
+    "explanation": "`bar` is hoisted with `undefined`. `foo` is in its TDZ until the `let` line runs, so reading it throws."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 2,
+    "title": "Temporal: execution order counts",
+    "language": "javascript",
+    "code": "{\n  const func = () => console.log(\"letVar is\", letVar);\n  let letVar = 3;\n  func();\n}",
+    "output": "letVar is 3",
+    "explanation": "The function is written before the declaration but called after it, outside the TDZ, so it works."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 3,
+    "title": "typeof and shadowing",
+    "language": "javascript",
+    "code": "console.log(typeof undeclaredVariable);\ntry {\n  typeof inTdz;\n  let inTdz = 1;\n} catch (e) {\n  console.log(e.name);\n}\nconst x = 1;\n{\n  try {\n    let x = x + 1;\n  } catch (e) {\n    console.log(e.name + \": \" + e.message);\n  }\n}",
+    "output": "undefined\nReferenceError\nReferenceError: Cannot access 'x' before initialization",
+    "explanation": "`typeof` is safe for undeclared names but throws in the TDZ. In the inner block, `x` already refers to the inner `let x`, which is still uninitialized when `x + 1` runs."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 1,
+    "title": "Escape sequences",
+    "language": "javascript",
+    "code": "console.log(\"Line 1\\nLine 2\\tTabbed\");\nconsole.log('I\\'m', \"say \\\"hi\\\"\", \"back\\\\slash\");\nconsole.log(\"\\x7A\", \"©\", \"\\u{1F60D}\");\nconsole.log(\"My\\n\".length);",
+    "output": "Line 1\nLine 2\tTabbed\nI'm say \"hi\" back\\slash\nz © 😍\n3",
+    "explanation": "Each escape sequence becomes one character. `\\x7A` is `z`, `©` is ©, and `\\u{...}` reaches code points above `FFFF`."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 2,
+    "title": "UTF-16 code units vs code points",
+    "language": "javascript",
+    "code": "const smile = \"😂\";\nconsole.log(smile.length);\nconsole.log(smile.charCodeAt(0).toString(16), smile.charCodeAt(1).toString(16));\nconsole.log(smile.codePointAt(0).toString(16));\nconsole.log([...\"hi😂\"].length, \"hi😂\".length);\nconsole.log(\"😄\".split(\"\").length, [...\"😄\"].length);",
+    "output": "2\nd83d de02\n1f602\n3 4\n2 1",
+    "explanation": "The emoji is one code point but two UTF-16 code units (a surrogate pair). `length` and `split(\"\")` count code units; spread counts code points."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 3,
+    "title": "UTF-8 bytes and normalization",
+    "language": "javascript",
+    "code": "const encoder = new TextEncoder();\nfor (const ch of [\"A\", \"é\", \"€\", \"😂\"]) {\n  console.log(ch, ch.length, encoder.encode(ch).length);\n}\nconst composed = \"é\";\nconst decomposed = \"é\";\nconsole.log(composed === decomposed, composed.normalize() === decomposed.normalize());",
+    "output": "A 1 1\né 1 2\n€ 1 3\n😂 2 4\nfalse true",
+    "explanation": "The columns are the character, its UTF-16 length and its UTF-8 byte count: ASCII takes 1 byte, `€` 3 and the emoji 4. Two ways of writing `é` only compare equal after `normalize()`."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 1,
+    "title": "Rounding errors",
+    "language": "javascript",
+    "code": "console.log(0.1 + 0.2);\nconsole.log(0.1 + 0.2 === 0.3);\nconsole.log(+(0.1 + 0.2).toFixed(2) === 0.3);\nconsole.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);\nconsole.log((0.1 * 100 + 0.2 * 100) / 100);\nconsole.log(9999999999999999);",
+    "output": "0.30000000000000004\nfalse\ntrue\ntrue\n0.3\n10000000000000000",
+    "explanation": "The binary rounding errors of 0.1 and 0.2 add up. Rounding with `toFixed`, comparing with a tolerance or computing in whole units avoids the problem. The last literal has more digits than a double can hold, so it is stored as the nearest value."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 2,
+    "title": "Limits and special values",
+    "language": "javascript",
+    "code": "console.log(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2);\nconsole.log(Number.MAX_VALUE, Number.MAX_VALUE * 2);\nconsole.log(Number.MIN_VALUE, Number.MIN_VALUE / 2);\nconsole.log(1 / 0, -1 / 0, \"abc\" / 2);\nconsole.log(NaN === NaN, Number.isNaN(NaN));\nconsole.log(0 === -0, 1 / -0, Object.is(0, -0));",
+    "output": "9007199254740991 true\n1.7976931348623157e+308 Infinity\n5e-324 0\nInfinity -Infinity NaN\nfalse true\ntrue -Infinity false",
+    "explanation": "Above the safe range, two different integers become the same Number. Going beyond `MAX_VALUE` gives `Infinity`, halving `MIN_VALUE` gives 0. `-0` equals `0` but shows itself through division and `Object.is`."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 3,
+    "title": "Bases and scientific notation",
+    "language": "javascript",
+    "code": "console.log(0b1010, 0o17, 0xff, 1_000_000);\nconsole.log(1e6, 1.5e-3, 1234e-2);\nconsole.log((255).toString(16), (255).toString(2), (123456).toString(36));\nconsole.log(parseInt(\"ff\", 16), parseInt(\"1010\", 2));\nconsole.log(2 ** 70, 0.0000001);",
+    "output": "10 15 255 1000000\n1000000 0.0015 12.34\nff 11111111 2n9c\n255 10\n1.1805916207174113e+21 1e-7",
+    "explanation": "Prefixed literals are ordinary numbers. `toString(base)` and `parseInt(str, base)` convert between bases. Very large and very small numbers are printed in scientific notation."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 1,
+    "title": "Auto-boxing",
+    "language": "javascript",
+    "code": "const str = \"hello\";\nconsole.log(str.toUpperCase(), str.length);\nconsole.log((1.23456).toFixed(2));\nconsole.log(typeof str);",
+    "output": "HELLO 5\n1.23\nstring",
+    "explanation": "Methods and properties work on primitives through temporary wrappers, and `str` stays a primitive string."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 2,
+    "title": "Properties on primitives are lost",
+    "language": "javascript",
+    "code": "let str = \"hi\";\nstr.custom = 5;\nconsole.log(str.custom);\ntry {\n  (function () {\n    \"use strict\";\n    const s = \"hi\";\n    s.custom = 5;\n  })();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "undefined\nTypeError: Cannot create property 'custom' on string 'hi'",
+    "explanation": "The property goes to a temporary wrapper that is thrown away. In strict mode the assignment throws."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 3,
+    "title": "Conversion vs wrapper objects",
+    "language": "javascript",
+    "code": "console.log(typeof Number(\"123\"), typeof new Number(123));\nconst zero = new Number(0);\nif (zero) console.log(\"new Number(0) is truthy\");\nconsole.log(new String(\"a\") === new String(\"a\"), \"a\" === \"a\");\ntry {\n  null.toString();\n} catch (e) {\n  console.log(e.name);\n}\ntry {\n  new Symbol(\"id\");\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "number object\nnew Number(0) is truthy\nfalse true\nTypeError\nTypeError: Symbol is not a constructor",
+    "explanation": "Without `new` you get a primitive; with `new`, an object that is truthy and compared by reference. `null` has no wrapper, so accessing a method throws, and `Symbol` refuses `new`."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 1,
+    "title": "Operators as functions",
+    "language": "javascript",
+    "code": "class Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n}\nconst p = Reflect.construct(Point, [1, 2]);\nconsole.log(p instanceof Point, Reflect.get(p, \"x\"));\nconsole.log(Reflect.has(p, \"y\"), Reflect.has(p, \"z\"));\nconsole.log(Reflect.set(p, \"x\", 10), p.x);\nconsole.log(Reflect.deleteProperty(p, \"y\"), p);\nconsole.log(Reflect.apply(Math.max, null, [3, 7, 5]));",
+    "output": "true 1\ntrue false\ntrue 10\ntrue Point { x: 10 }\n7",
+    "explanation": "`construct`, `get`, `has`, `set`, `deleteProperty` and `apply` do the same as `new`, reading, `in`, assigning, `delete` and calling a function."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 2,
+    "title": "ownKeys and boolean results",
+    "language": "javascript",
+    "code": "const sym = Symbol(\"id\");\nconst obj = { visible: 1, [sym]: 2 };\nObject.defineProperty(obj, \"hidden\", { value: 3, enumerable: false });\nconsole.log(Object.keys(obj));\nconsole.log(Reflect.ownKeys(obj));\nObject.freeze(obj);\nconsole.log(Reflect.defineProperty(obj, \"extra\", { value: 4 }));\ntry {\n  Object.defineProperty(obj, \"extra\", { value: 4 });\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "[ 'visible' ]\n[ 'visible', 'hidden', Symbol(id) ]\nfalse\nTypeError",
+    "explanation": "`Reflect.ownKeys` also lists the non-enumerable and Symbol keys. On a frozen object `Reflect.defineProperty` returns `false`, while `Object.defineProperty` throws."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 3,
+    "title": "Forwarding from a Proxy trap",
+    "language": "javascript",
+    "code": "const user = {\n  _name: \"Guest\",\n  get name() { return this._name; }\n};\nconst proxy = new Proxy(user, {\n  get(target, prop, receiver) {\n    console.log(\"GET\", prop);\n    return Reflect.get(target, prop, receiver);\n  }\n});\nconst admin = { __proto__: proxy, _name: \"Admin\" };\nconsole.log(admin.name);",
+    "output": "GET name\nAdmin",
+    "explanation": "The trap logs and then forwards with `Reflect.get`. Because `receiver` is passed on, the getter runs with `this` = `admin` and returns `\"Admin\"`; `target[prop]` would have returned `\"Guest\"`."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 1,
+    "title": "Default values with get",
+    "language": "javascript",
+    "code": "const dictionary = new Proxy({ Hello: \"Hola\", Bye: \"Adiós\" }, {\n  get(target, phrase) {\n    return phrase in target ? target[phrase] : phrase;\n  }\n});\nconsole.log(dictionary.Hello);\nconsole.log(dictionary[\"Welcome to Proxy\"]);",
+    "output": "Hola\nWelcome to Proxy",
+    "explanation": "The `get` trap returns the translation if it exists, otherwise the untranslated phrase instead of `undefined`."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 2,
+    "title": "Validation with set",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst numbers = new Proxy([], {\n  set(target, prop, value, receiver) {\n    if (prop !== \"length\" && typeof value !== \"number\") return false;\n    return Reflect.set(target, prop, value, receiver);\n  }\n});\nnumbers.push(1);\nnumbers.push(2);\nconsole.log(numbers.length, numbers.join(\",\"));\ntry {\n  numbers.push(\"three\");\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "2 1,2\nTypeError",
+    "explanation": "The `set` trap rejects non-numbers by returning `false`, which triggers a `TypeError`. Valid writes are forwarded with `Reflect.set`."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 3,
+    "title": "Logging, has and revoking",
+    "language": "javascript",
+    "code": "const range = { start: 1, end: 10 };\nconst logged = new Proxy(range, {\n  get(target, prop, receiver) {\n    console.log(\"read\", prop);\n    return Reflect.get(target, prop, receiver);\n  },\n  has(target, n) {\n    return n >= target.start && n <= target.end;\n  }\n});\nconsole.log(logged.end);\nconsole.log(5 in logged, 50 in logged);\n\nconst { proxy, revoke } = Proxy.revocable({ secret: 42 }, {});\nconsole.log(proxy.secret);\nrevoke();\ntry {\n  proxy.secret;\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "read end\n10\ntrue false\n42\nTypeError",
+    "explanation": "The `get` trap logs every read, and `has` turns `in` into a range check. A revocable proxy works until `revoke()` is called; after that every access throws."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 1,
+    "title": "Numbers and dates per locale",
+    "language": "javascript",
+    "code": "const count = 26254.39;\nconst date = new Date(\"2012-05-24\");\nfor (const locale of [\"en-US\", \"de-DE\"]) {\n  const d = new Intl.DateTimeFormat(locale, { timeZone: \"UTC\" }).format(date);\n  const n = new Intl.NumberFormat(locale).format(count);\n  console.log(locale, d, n);\n}\nconsole.log(new Intl.NumberFormat(\"de-DE\", { style: \"currency\", currency: \"EUR\" }).format(1234.5));\nconsole.log(new Intl.NumberFormat(\"ja-JP\", { style: \"currency\", currency: \"JPY\" }).format(1234.5));",
+    "output": "en-US 5/24/2012 26,254.39\nde-DE 24.5.2012 26.254,39\n1.234,50 €\n￥1,235",
+    "explanation": "The same date and number are written differently in the US and in Germany. Currency formatting places the symbol and decimals as each locale expects; yen have no decimals."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 2,
+    "title": "Sorting, plurals, relative time and lists",
+    "language": "javascript",
+    "code": "console.log([\"Z\", \"a\", \"z\", \"ä\"].sort(new Intl.Collator(\"de\").compare));\nconsole.log([\"Z\", \"a\", \"z\", \"ä\"].sort(new Intl.Collator(\"sv\").compare));\nconst plural = new Intl.PluralRules(\"en-US\");\nconsole.log(plural.select(1), plural.select(2));\nconst rtf = new Intl.RelativeTimeFormat(\"en\", { numeric: \"auto\" });\nconsole.log(rtf.format(-1, \"day\"), rtf.format(3, \"week\"));\nconsole.log(new Intl.ListFormat(\"en\", { type: \"conjunction\" }).format([\"red\", \"green\", \"blue\"]));",
+    "output": "[ 'a', 'ä', 'z', 'Z' ]\n[ 'a', 'z', 'Z', 'ä' ]\none other\nyesterday in 3 weeks\nred, green, and blue",
+    "explanation": "German and Swedish sort `ä` differently. `PluralRules` gives the plural category, `RelativeTimeFormat` writes phrases like \"yesterday\", and `ListFormat` joins a list the way the language does."
+  },
+  {
+    "question_ID": "operands",
+    "position": 1,
+    "title": "Unary, binary and ternary",
+    "language": "javascript",
+    "code": "let x = 3;\nconsole.log(-x, +\"4\", !true, typeof x);\nconsole.log(x + 2, x * 2, x === 3);\nconsole.log(x > 2 ? \"big\" : \"small\");",
+    "output": "-3 4 false number\n5 6 true\nbig",
+    "explanation": "The first line uses unary operators (one operand each), the second binary operators (two operands), the third the conditional operator (three operands)."
+  },
+  {
+    "question_ID": "operands",
+    "position": 2,
+    "title": "Same symbol, unary vs binary",
+    "language": "javascript",
+    "code": "const a = 5;\nconst b = 2;\nconsole.log(a - b);\nconsole.log(-b);\nconsole.log(a + \"1\", +\"1\" + a);",
+    "output": "3\n-2\n51 6",
+    "explanation": "Binary `-` subtracts, unary `-` negates. Binary `+` with a string concatenates, while unary `+` first turns `\"1\"` into a number."
+  },
+  {
+    "question_ID": "operands",
+    "position": 3,
+    "title": "Prefix and postfix",
+    "language": "javascript",
+    "code": "let n = 1;\nconsole.log(n++);\nconsole.log(n);\nconsole.log(++n);",
+    "output": "1\n2\n3",
+    "explanation": "Postfix `n++` returns the old value and then increments; prefix `++n` increments first and returns the new value."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 1,
+    "title": "The binary operators",
+    "language": "javascript",
+    "code": "console.log(7 + 2, 7 - 2, 7 * 2, 7 / 2);\nconsole.log(12 % 5, -12 % 5, 12 % -5, 5.5 % 2);\nconsole.log(2 ** 3, 10 ** -1, 4 ** 0.5, 2 ** 3 ** 2);\nconsole.log(1 / 0, 0 / 0, 5 % 0);",
+    "output": "9 5 14 3.5\n2 -2 2 1.5\n8 0.1 2 512\nInfinity NaN NaN",
+    "explanation": "`%` takes the sign of the left operand. `**` works with fractional and negative exponents and groups from the right. Dividing by zero gives `Infinity`, `0 / 0` and `% 0` give `NaN`."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 2,
+    "title": "Increment, decrement and unary operators",
+    "language": "javascript",
+    "code": "let counter = 1;\nconst a = counter++;\nconst b = ++counter;\nconsole.log(a, b, counter);\nlet d = 5;\nconsole.log(d--, --d);\nconsole.log(-\"3\", +\"3\", +true, +\"\", +\"abc\");",
+    "output": "1 3 3\n5 3\n-3 3 1 0 NaN",
+    "explanation": "Postfix returns the value before the change, prefix the value after. Unary `-` and `+` convert their operand to a number first."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 3,
+    "title": "Strings, BigInt and the ambiguous minus",
+    "language": "javascript",
+    "code": "console.log(\"3\" + 4, 3 + \"4\", \"3\" - 4, \"3\" * \"4\");\nconsole.log(10n ** 3n, 7n % 3n);\ntry {\n  console.log(1n + 1);\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log((-2) ** 2, -(2 ** 2));",
+    "output": "34 34 -1 12\n1000n 1n\nTypeError\n4 -4",
+    "explanation": "Only `+` concatenates with strings. BigInt arithmetic works with BigInt operands only. `-2 ** 2` would be a SyntaxError, so parentheses say which one you mean."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 1,
+    "title": "Arithmetic shorthands",
+    "language": "javascript",
+    "code": "let n = 2;\nn += 5;\nconsole.log(n);\nn *= 3 + 1;\nconsole.log(n);\nn -= 8; n /= 4; n **= 2; n %= 3;\nconsole.log(n);\nlet s = \"Hello\";\ns += \", world\";\nconsole.log(s);",
+    "output": "7\n28\n1\nHello, world",
+    "explanation": "Each shorthand updates `n` in place. `n *= 3 + 1` multiplies by 4 because the right side is evaluated first. `+=` also appends to strings."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 2,
+    "title": "Logical assignment",
+    "language": "javascript",
+    "code": "const config = { retries: 0, name: \"\", timeout: null };\nconfig.retries ||= 3;\nconfig.name ??= \"default\";\nconfig.timeout ??= 5000;\nconsole.log(config);\nlet user = { name: \"ann\" };\nuser &&= { ...user, name: user.name.toUpperCase() };\nconsole.log(user);",
+    "output": "{ retries: 3, name: '', timeout: 5000 }\n{ name: 'ANN' }",
+    "explanation": "`||=` replaced `0` because it is falsy. `??=` kept the empty string (not nullish) but filled in `null`. `&&=` assigned because `user` was truthy."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 3,
+    "title": "The left side is evaluated once",
+    "language": "javascript",
+    "code": "let calls = 0;\nconst obj = { a: 1 };\nconst key = () => { calls++; return \"a\"; };\nobj[key()] += 10;\nconsole.log(obj.a, \"key() called\", calls, \"time\");\nlet hits = 0;\nconst x = 1;\nconst value = x || (() => { hits++; return 2; })();\nconsole.log(value, \"right side evaluated\", hits, \"times\");",
+    "output": "11 key() called 1 time\n1 right side evaluated 0 times",
+    "explanation": "With `+=`, `key()` runs only once. With short-circuiting, the right side of `||` is never evaluated when the left side is truthy, which is what `||=` relies on."
+  },
+  {
+    "question_ID": "eval",
+    "position": 1,
+    "title": "Return value and argument types",
+    "language": "javascript",
+    "code": "console.log(eval(\"2 + 2\"));\nconsole.log(eval(\"let a = 5; a * 2\"));\nconsole.log(typeof eval(new String(\"2 + 2\")));\ntry {\n  eval(\"2 +\");\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "4\n10\nobject\nSyntaxError",
+    "explanation": "`eval` returns the value of the last expression. A `String` object is returned unchanged instead of being evaluated, and invalid code throws a `SyntaxError`."
+  },
+  {
+    "question_ID": "eval",
+    "position": 2,
+    "title": "Direct vs indirect eval",
+    "language": "javascript",
+    "code": "var x = \"global\";\nglobalThis.x = \"global\";\nfunction test() {\n  const x = \"local\";\n  console.log(eval(\"x\"));\n  const indirect = eval;\n  console.log(indirect(\"x\"));\n  console.log(eval?.(\"x\"));\n}\ntest();",
+    "output": "local\nglobal\nglobal",
+    "explanation": "The direct call sees the local `x`. The aliased call and `eval?.()` are indirect and only see the global `x`."
+  },
+  {
+    "question_ID": "eval",
+    "position": 3,
+    "title": "Direct eval can change local variables",
+    "language": "javascript",
+    "code": "function run(code) {\n  let balance = 100;\n  eval(code);\n  return balance;\n}\nconsole.log(run(\"balance = 0\"));\nconst safe = new Function(\"balance\", \"return balance * 2\");\nconsole.log(safe(100));\ntry {\n  (function () {\n    let secret = 42;\n    return new Function(\"return secret\")();\n  })();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "0\n200\nReferenceError: secret is not defined",
+    "explanation": "A string passed to direct `eval` overwrote the local `balance`. A function made with `new Function` only sees its parameters and globals, so it can't reach the local `secret`."
+  },
+  {
+    "question_ID": "eval",
+    "position": 4,
+    "title": "Alternatives for common cases",
+    "language": "javascript",
+    "code": "const obj = { a: 20, b: 30 };\nconst propName = \"b\";\nconsole.log(obj[propName]);\nconst data = JSON.parse('{\"items\":[1,2,3]}');\nconsole.log(data.items.length);",
+    "output": "30\n3",
+    "explanation": "Use bracket notation instead of building `obj.` + name for `eval`, and `JSON.parse` instead of evaluating data."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 1,
+    "title": "Loose vs strict",
+    "language": "javascript",
+    "code": "const var1 = 3;\nconsole.log(3 == var1, \"3\" == var1, 3 === var1, \"3\" === var1);\nconsole.log(var1 != 4, var1 !== \"3\", var1 != \"3\");\nconsole.log(0 == false, 0 === false, \"\" == 0, \"\" === 0);",
+    "output": "true true true false\ntrue true false\ntrue false true false",
+    "explanation": "`==` and `!=` convert `\"3\"` to a number, so it counts as equal to 3. `===` and `!==` treat a string and a number as different."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 2,
+    "title": "null, undefined and NaN",
+    "language": "javascript",
+    "code": "console.log(null == undefined, null === undefined);\nconsole.log(null == 0, undefined == false);\nconst value = undefined;\nconsole.log(value == null);\nconsole.log(NaN == NaN, NaN === NaN, Number.isNaN(NaN));",
+    "output": "true false\nfalse false\ntrue\nfalse false true",
+    "explanation": "`null` and `undefined` are loosely equal only to each other, which makes `value == null` a check for both. `NaN` is never equal; use `Number.isNaN`."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 3,
+    "title": "Objects compare by reference",
+    "language": "javascript",
+    "code": "const a = { id: 1 };\nconst b = { id: 1 };\nconst c = a;\nconsole.log(a == b, a === b, a === c);\nconsole.log([1, 2] === [1, 2], JSON.stringify([1, 2]) === JSON.stringify([1, 2]));",
+    "output": "false false true\nfalse true",
+    "explanation": "Two objects with the same content are still two objects. Comparing their JSON strings is a simple way to compare plain data by content."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 1,
+    "title": "Numbers and strings",
+    "language": "javascript",
+    "code": "const var1 = 3;\nconst var2 = 4;\nconsole.log(var2 > var1, \"12\" > 2, \"2\" < 12, var1 <= 3);\nconsole.log(\"Glow\" > \"Glee\", \"Bee\" > \"Be\", \"Z\" < \"a\");\nconsole.log(\"10\" < \"9\", 10 < 9, \"10\" < 9);",
+    "output": "true true true true\ntrue true true\ntrue false false",
+    "explanation": "A string compared with a number is converted to a number. Two strings are compared character by character, so `\"10\" < \"9\"` is `true`."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 2,
+    "title": "null, undefined, NaN and BigInt",
+    "language": "javascript",
+    "code": "console.log(null > 0, null >= 0, null == 0);\nconsole.log(undefined < 1, undefined >= 1);\nconsole.log(NaN < 1, NaN >= 1);\nconsole.log(1n < 2, 5n > \"3\", 2n > \"x\");",
+    "output": "false true false\nfalse false\nfalse false\ntrue true false",
+    "explanation": "`null` becomes 0, `undefined` and `NaN` make every comparison `false`. BigInts compare with numbers and with numeric strings; a string that isn't a valid BigInt gives `false`."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 3,
+    "title": "Objects and dates",
+    "language": "javascript",
+    "code": "const d1 = new Date(Date.UTC(2024, 0, 1));\nconst d2 = new Date(Date.UTC(2024, 5, 1));\nconsole.log(d1 < d2);\nconst box = { valueOf() { return 10; } };\nconsole.log(box > 5, [2] > 1, [1, 2] > 1);",
+    "output": "true\ntrue true false",
+    "explanation": "Objects are converted with `valueOf`, so dates compare by timestamp. `[2]` becomes `\"2\"` and then 2; `[1, 2]` becomes `\"1,2\"`, which is `NaN` as a number, so the comparison is `false`."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 1,
+    "title": "Returned values",
+    "language": "javascript",
+    "code": "console.log([true && \"Dog\", \"Cat\" && \"Dog\", \"\" && \"foo\", 2 && 0]);\nconsole.log([false || \"Cat\", 0 || \"\", null || 0 || \"last\"]);\nconsole.log(!true, !\"\", !\"Cat\");\nconsole.log(!!\"text\", !!0, !!{}, !!new Boolean(false));",
+    "output": "[ 'Dog', 'Dog', '', 0 ]\n[ 'Cat', '', 'last' ]\nfalse true false\ntrue false true true",
+    "explanation": "`&&` and `||` return one of their operands as is. `!` always returns a boolean, and `!!` gives the truthiness of a value; every object, even a `Boolean` wrapping `false`, is truthy."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 2,
+    "title": "Short-circuit evaluation",
+    "language": "javascript",
+    "code": "function A() { console.log(\"called A\"); return false; }\nfunction B() { console.log(\"called B\"); return true; }\nconsole.log(A() && B());\nconsole.log(B() || A());\nconst user = null;\nconsole.log(user && user.name);",
+    "output": "called A\nfalse\ncalled B\ntrue\nnull",
+    "explanation": "`A()` returns a falsy value, so `&&` never calls `B()`; `B()` returns truthy, so `||` never calls `A()`. The guard `user && user.name` stops at `null` instead of throwing."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 3,
+    "title": "Precedence",
+    "language": "javascript",
+    "code": "console.log(true || false && false);\nconsole.log((true || false) && false);\nconsole.log(!false && false);\nconsole.log(!(false && false));",
+    "output": "true\nfalse\nfalse\ntrue",
+    "explanation": "`&&` is evaluated before `||`, and `!` before both. Parentheses change the grouping and the result."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 1,
+    "title": "Choosing a value",
+    "language": "javascript",
+    "code": "const age = 26;\nconst beverage = age >= 21 ? \"Beer\" : \"Juice\";\nconsole.log(beverage);\nfunction getFee(isMember) {\n  return isMember ? \"$2.00\" : \"$10.00\";\n}\nconsole.log(getFee(true), getFee(null));",
+    "output": "Beer\n$2.00 $10.00",
+    "explanation": "`null` is falsy, so `getFee(null)` takes the second branch."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 2,
+    "title": "Handling a missing value",
+    "language": "javascript",
+    "code": "const greeting = (person) => `Howdy, ${person ? person.name : \"stranger\"}`;\nconsole.log(greeting({ name: \"Alice\" }));\nconsole.log(greeting(null));",
+    "output": "Howdy, Alice\nHowdy, stranger",
+    "explanation": "The ternary works inside a template literal and guards against `person` being `null`."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 3,
+    "title": "Only one branch runs",
+    "language": "javascript",
+    "code": "const pick = (flag) => flag ? (console.log(\"true branch\"), \"A\") : (console.log(\"false branch\"), \"B\");\nconsole.log(pick(1));\nconsole.log(pick(0));\nconst isAdult = 20 > 18;\nconsole.log(isAdult);",
+    "output": "true branch\nA\nfalse branch\nB\ntrue",
+    "explanation": "Each call evaluates only the branch it returns. A ternary that only returns `true` or `false` can be replaced by the comparison itself."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 1,
+    "title": "A chain of conditions",
+    "language": "javascript",
+    "code": "function greet(age) {\n  return age < 3 ? \"Hi, baby!\"\n    : age < 18 ? \"Hello!\"\n    : age < 100 ? \"Greetings!\"\n    : \"What an unusual age!\";\n}\nfor (const age of [1, 15, 40, 120]) console.log(age, greet(age));",
+    "output": "1 Hi, baby!\n15 Hello!\n40 Greetings!\n120 What an unusual age!",
+    "explanation": "Each age falls through the conditions until one is true; 120 matches none, so the last value is returned."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 2,
+    "title": "The same logic with if...else",
+    "language": "javascript",
+    "code": "function greetIf(age) {\n  if (age < 3) return \"Hi, baby!\";\n  else if (age < 18) return \"Hello!\";\n  else if (age < 100) return \"Greetings!\";\n  else return \"What an unusual age!\";\n}\nconsole.log([1, 15, 40, 120].map(greetIf).join(\" | \"));",
+    "output": "Hi, baby! | Hello! | Greetings! | What an unusual age!",
+    "explanation": "The ternary chain and this `if...else` chain return the same results."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 3,
+    "title": "Right-associativity",
+    "language": "javascript",
+    "code": "const a = true, b = false;\nconsole.log(a ? \"x\" : b ? \"y\" : \"z\");\nconsole.log(a ? \"x\" : (b ? \"y\" : \"z\"));\nconsole.log((a ? \"x\" : b) ? \"y\" : \"z\");",
+    "output": "x\nx\ny",
+    "explanation": "The first two lines are the same expression and return `\"x\"`. Grouping from the left gives a different meaning: the first ternary returns `\"x\"`, which is truthy and becomes the condition of the second, so the result is `\"y\"`."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 1,
+    "title": "Overriding precedence",
+    "language": "javascript",
+    "code": "const a = 1, b = 2, c = 3;\nconsole.log(a + b * c, a + (b * c));\nconsole.log((a + b) * c, a * c + b * c);",
+    "output": "7 7\n9 9",
+    "explanation": "Multiplication normally comes first; the parentheses make the addition run first."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 2,
+    "title": "Operands are still evaluated left to right",
+    "language": "javascript",
+    "code": "const log = (name, value) => { console.log(\"evaluate\", name); return value; };\nconst result = log(\"a\", 2) * (log(\"b\", 3) + log(\"c\", 4));\nconsole.log(result);",
+    "output": "evaluate a\nevaluate b\nevaluate c\n14",
+    "explanation": "The grouping makes `+` run before `*`, but `a` is still evaluated first, then `b`, then `c`."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 3,
+    "title": "Removing ambiguity",
+    "language": "javascript",
+    "code": "const f = () => ({ a: 1 });\nconst g = () => { a: 1 };\nconsole.log(f(), g());\nconsole.log((1).toString(), (function () { return \"IIFE\"; })());\nfunction sum(x, y) {\n  return (\n    x + y\n  );\n}\nfunction broken(x, y) {\n  return\n    x + y;\n}\nconsole.log(sum(1, 2), broken(1, 2));",
+    "output": "{ a: 1 } undefined\n1 IIFE\n3 undefined",
+    "explanation": "Without parentheses, `{ a: 1 }` is a function body with a label, so `g` returns `undefined`. `return` followed by a line break returns `undefined`; `return (` keeps the expression."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 1,
+    "title": "Arrays: position, skip, rest, swap",
+    "language": "javascript",
+    "code": "const [first, , third, ...rest] = [\"a\", \"b\", \"c\", \"d\", \"e\"];\nconsole.log(first, third, rest);\nconst [x = 1, y = 2] = [undefined, null];\nconsole.log(x, y);\nlet guest = \"Jane\", admin = \"Pete\";\n[guest, admin] = [admin, guest];\nconsole.log(guest, admin);\nconst [h, i] = \"hi\";\nconsole.log(h, i);",
+    "output": "a c [ 'd', 'e' ]\n1 null\nPete Jane\nh i",
+    "explanation": "Elements are taken by position, an empty slot skips one, and `...rest` collects the rest. The default replaces `undefined` but not `null`. Swapping works without a temporary variable, and strings can be destructured because they are iterable."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 2,
+    "title": "Objects: rename, defaults, rest, nesting",
+    "language": "javascript",
+    "code": "const user = { name: \"Ann\", age: 30, address: { city: \"Berlin\" }, role: \"admin\", active: true };\nconst { name: userName, age, country = \"unknown\", address: { city }, ...extra } = user;\nconsole.log(userName, age, country, city);\nconsole.log(extra);",
+    "output": "Ann 30 unknown Berlin\n{ role: 'admin', active: true }",
+    "explanation": "`name` is renamed to `userName`, `country` gets its default, `city` comes from the nested object, and `extra` collects the properties that weren't picked."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 3,
+    "title": "Parameters, loops and assignment",
+    "language": "javascript",
+    "code": "function greet({ name, greeting = \"Hello\" } = {}) {\n  return `${greeting}, ${name}!`;\n}\nconsole.log(greet({ name: \"Ann\" }), greet({ name: \"Bo\", greeting: \"Hi\" }));\nconst scores = new Map([[\"ann\", 90], [\"bo\", 75]]);\nfor (const [person, score] of scores) console.log(person, score);\nlet a, b;\n({ a, b } = { a: 1, b: 2 });\nconsole.log(a, b);",
+    "output": "Hello, Ann! Hi, Bo!\nann 90\nbo 75\n1 2",
+    "explanation": "A destructured parameter reads options by name with defaults. `for...of` over a Map destructures each `[key, value]` pair. Assigning to existing variables with an object pattern needs the surrounding parentheses."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 1,
+    "title": "Precedence in action",
+    "language": "javascript",
+    "code": "console.log(3 + 4 * 5, (3 + 4) * 5);\nconsole.log(4 * 3 ** 2);\nconsole.log(2 ** 3 / 3 ** 2);\nconsole.log(1 + 2 ** 3 * 4 / 5 >> 6, (1 + ((2 ** 3) * 4 / 5)) >> 6);\nconst a = 1, b = 2;\nconsole.log(typeof a + b);\nconsole.log(!true || true, !(true || true));",
+    "output": "23 35\n36\n0.8888888888888888\n0 0\nnumber2\ntrue false",
+    "explanation": "`**` beats `*` and `/`, which beat `+`, which beats `>>`. `typeof` is a unary operator, so it applies to `a` before `+`; `!` applies before `||`."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 2,
+    "title": "Operands are evaluated left to right",
+    "language": "javascript",
+    "code": "function echo(name, num) {\n  console.log(`Evaluating the ${name} side`);\n  return num;\n}\nconsole.log(echo(\"left\", 4) / echo(\"middle\", 3) ** echo(\"right\", 2));",
+    "output": "Evaluating the left side\nEvaluating the middle side\nEvaluating the right side\n0.4444444444444444",
+    "explanation": "`**` is grouped first, but the operands are still evaluated from left to right."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 3,
+    "title": "Short-circuiting skips grouped operands",
+    "language": "javascript",
+    "code": "const calls = [];\nconst f = (name, v) => { calls.push(name); return v; };\nconst r = f(\"a\", false) && (f(\"b\", 1) + f(\"c\", 2));\nconsole.log(r, calls);",
+    "output": "false [ 'a' ]",
+    "explanation": "`(b + c)` has higher precedence, but because `a` is falsy, `&&` short-circuits and neither `b` nor `c` is evaluated."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 1,
+    "title": "Left vs right associativity",
+    "language": "javascript",
+    "code": "console.log(10 - 5 - 2, 4 / 3 / 2);\nconsole.log(4 ** 3 ** 2, (4 ** 3) ** 2);\nlet a, b;\na = b = 5;\nconsole.log(a, b);",
+    "output": "3 0.6666666666666666\n262144 4096\n5 5",
+    "explanation": "Subtraction and division group from the left; `**` groups from the right. Chained assignment works because `b = 5` returns 5."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 2,
+    "title": "Chained comparisons",
+    "language": "javascript",
+    "code": "console.log(3 > 2 > 1);\nconsole.log((3 > 2) > 1, true > 1);\nconsole.log(1 < 2 < 3, 3 < 2 < 1);",
+    "output": "false\nfalse false\ntrue true",
+    "explanation": "`3 > 2 > 1` compares `true` with 1, and `true` becomes 1, so the result is `false`. `3 < 2 < 1` is `true` for the same reason: `false < 1`."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 3,
+    "title": "Grouping right to left, evaluation left to right",
+    "language": "javascript",
+    "code": "function f() { console.log(\"F!\"); return 2; }\nlet x, y;\ny = x = f();\nconsole.log(x, y);\nconst parts = [];\nconst log = (v) => (parts.push(v), v);\nconst r = log(2) ** log(3) ** log(2);\nconsole.log(r, parts);",
+    "output": "F!\n2 2\n512 [ 2, 3, 2 ]",
+    "explanation": "The assignments group from the right, and the exponents too (2 to the power of 9), but the operands `2`, `3`, `2` are still evaluated from left to right."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 1,
+    "title": "Objects and arrays",
+    "language": "javascript",
+    "code": "const car = { make: \"Honda\", model: \"Accord\", year: undefined };\nconsole.log(\"make\" in car, \"color\" in car);\nconsole.log(\"year\" in car, car.year !== undefined);\nconst trees = [\"redwood\", \"bay\", \"cedar\"];\nconsole.log(0 in trees, 3 in trees, \"bay\" in trees, \"length\" in trees);",
+    "output": "true false\ntrue false\ntrue false false true",
+    "explanation": "`year` exists even though its value is `undefined`. For arrays, `in` checks indexes and properties such as `length`, not values."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 2,
+    "title": "Inherited vs own, and delete",
+    "language": "javascript",
+    "code": "const obj = { own: 1 };\nconsole.log(\"own\" in obj, \"toString\" in obj);\nconsole.log(Object.hasOwn(obj, \"own\"), Object.hasOwn(obj, \"toString\"));\nobj.own = undefined;\nconsole.log(\"own\" in obj);\ndelete obj.own;\nconsole.log(\"own\" in obj);",
+    "output": "true true\ntrue false\ntrue\nfalse",
+    "explanation": "`in` sees the inherited `toString`; `Object.hasOwn` doesn't. Setting a property to `undefined` keeps it; `delete` removes it."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 3,
+    "title": "Private field check",
+    "language": "javascript",
+    "code": "class Point {\n  #x = 0;\n  static isPoint(obj) {\n    return #x in obj;\n  }\n}\nconsole.log(Point.isPoint(new Point()), Point.isPoint({ x: 0 }));\ntry {\n  console.log(\"a\" in \"abc\");\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "true false\nTypeError",
+    "explanation": "`#x in obj` tells real `Point` instances from look-alikes. Using `in` on a primitive string throws a `TypeError`."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 1,
+    "title": "Always undefined",
+    "language": "javascript",
+    "code": "console.log(void 0, void \"text\", void (1 + 2));\nlet count = 0;\nconst r = void count++;\nconsole.log(r, count);",
+    "output": "undefined undefined undefined\nundefined 1",
+    "explanation": "The expression is evaluated (so `count` is incremented), but `void` always returns `undefined`."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 2,
+    "title": "IIFE and precedence",
+    "language": "javascript",
+    "code": "void function () {\n  console.log(\"Executed!\");\n}();\nconsole.log(void 2 === \"2\");\nconsole.log(void (2 === \"2\"));",
+    "output": "Executed!\nfalse\nundefined",
+    "explanation": "`void` makes the `function` keyword start an expression, so the function runs immediately. Without parentheses, `void` applies only to `2`."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 1,
+    "title": "The basic operators",
+    "language": "javascript",
+    "code": "console.log(15 & 9, 15 | 9, 15 ^ 9, ~15, ~9);\nconsole.log((9).toString(2), (14).toString(2), (14 & 9).toString(2));\nconsole.log(9 << 2, 9 >> 2, 9 >>> 2);\nconsole.log(-9 >> 2, -9 >>> 2);",
+    "output": "9 15 6 -16 -10\n1001 1110 1000\n36 2 2\n-3 1073741821",
+    "explanation": "AND, OR and XOR combine bits one by one; `~x` is `-x - 1`. For positive numbers `>>` and `>>>` agree; for -9 only `>>` keeps the sign."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 2,
+    "title": "32-bit conversion",
+    "language": "javascript",
+    "code": "console.log(2 ** 32 | 0, (2 ** 31) | 0, 5.9 | 0, -5.9 | 0);\nconsole.log(Math.trunc(2 ** 32 + 0.5));\nconsole.log(14n & 9n);\ntry {\n  console.log(9n >>> 2n);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "0 -2147483648 5 -5\n4294967296\n8n\nTypeError",
+    "explanation": "Bitwise operators cut numbers to 32 bits, so large values wrap around; `Math.trunc` doesn't. BigInts work with `&` but not with `>>>`."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 3,
+    "title": "Flags in one number",
+    "language": "javascript",
+    "code": "const READ = 1;    // 0b001\nconst WRITE = 2;   // 0b010\nconst EXECUTE = 4; // 0b100\nconst permissions = READ | WRITE;\nconsole.log(permissions, permissions.toString(2));\nconsole.log((permissions & WRITE) !== 0, (permissions & EXECUTE) !== 0);\nconst readable = { read: true, write: true, execute: false };\nconsole.log(readable.write, readable.execute);",
+    "output": "3 11\ntrue false\ntrue false",
+    "explanation": "Each flag is a separate bit, `|` combines them and `&` tests one. The object version at the end is what MDN recommends in most cases: it says the same thing and is easier to read."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 1,
+    "title": "?? vs ||",
+    "language": "javascript",
+    "code": "const settings = { volume: 0, title: \"\", muted: false, theme: null };\nconsole.log(settings.volume ?? 50, settings.volume || 50);\nconsole.log(JSON.stringify(settings.title ?? \"Untitled\"), settings.title || \"Untitled\");\nconsole.log(settings.muted ?? true, settings.muted || true);\nconsole.log(settings.theme ?? \"light\", settings.missing ?? \"default\");\nconsole.log((null || undefined) ?? \"foo\");",
+    "output": "0 50\n\"\" Untitled\nfalse true\nlight default\nfoo",
+    "explanation": "`??` only replaces `null` and `undefined`, so the real settings `0`, `\"\"` and `false` survive. Mixing with `||` needs parentheses."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 2,
+    "title": "Optional chaining forms",
+    "language": "javascript",
+    "code": "const user = { name: \"Ann\", address: { city: \"Berlin\" }, greet() { return \"hi\"; } };\nconst guest = null;\nconsole.log(user?.address?.city, guest?.address?.city);\nconsole.log(user.address?.[\"city\"], user.phone?.number);\nconsole.log(user.greet?.(), user.sayBye?.());\nconsole.log(guest?.name ?? \"Guest\");",
+    "output": "Berlin undefined\nBerlin undefined\nhi undefined\nGuest",
+    "explanation": "Each `?.` checks the value on its left. Missing parts give `undefined` instead of a `TypeError`, and `??` turns that into a default."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 3,
+    "title": "Short-circuiting and limits",
+    "language": "javascript",
+    "code": "const obj = null;\nlet x = 0;\nconst prop = obj?.[x++];\nconsole.log(prop, x);\nconsole.log(obj?.a.b.c);\nconst api = { version: \"1.0\" };\ntry {\n  api.version?.();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}\ntry {\n  eval(\"undeclaredVar?.prop\");\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "undefined 0\nundefined\nTypeError: api.version is not a function\nReferenceError",
+    "explanation": "Once `obj` is nullish, nothing to the right is evaluated: `x++` doesn't run and `.b.c` doesn't throw. `?.()` doesn't protect against a property that isn't a function, and an undeclared variable still throws."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 1,
+    "title": "Literal, shorthand and computed names",
+    "language": "javascript",
+    "code": "const color = \"red\";\nconst wheels = 4;\nconst param = \"size\";\nconst car = {\n  color,\n  wheels,\n  [param]: 12,\n  [`mobile${param[0].toUpperCase()}${param.slice(1)}`]: 4,\n  describe() { return `${this.color} car with ${this.wheels} wheels`; },\n  \"max speed\": 180\n};\nconsole.log(car);\nconsole.log(car.describe(), car[\"max speed\"]);\nconsole.log({ x: 1 } === { x: 1 });",
+    "output": "{\n  color: 'red',\n  wheels: 4,\n  size: 12,\n  mobileSize: 4,\n  describe: [Function: describe],\n  'max speed': 180\n}\nred car with 4 wheels 180\nfalse",
+    "explanation": "Shorthand properties take the variables' names, computed keys are evaluated in brackets, and `describe` uses the shorthand method syntax. Two identical literals still create two different objects."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 2,
+    "title": "Object.create and new Object",
+    "language": "javascript",
+    "code": "const animalProto = {\n  type: \"Invertebrates\",\n  displayType() { return this.type; }\n};\nconst animal = Object.create(animalProto);\nconst fish = Object.create(animalProto);\nfish.type = \"Fishes\";\nconsole.log(animal.displayType(), fish.displayType());\nconsole.log(Object.getPrototypeOf(fish) === animalProto);\nconst empty = new Object();\nconst dict = Object.create(null);\nconsole.log(empty, typeof empty.toString, typeof dict.toString);",
+    "output": "Invertebrates Fishes\ntrue\n{} function undefined",
+    "explanation": "Both animals share `displayType` and the default `type` through their prototype; `fish` overrides `type` with its own property. An object made with `Object.create(null)` has no inherited methods."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 3,
+    "title": "Constructor function with new",
+    "language": "javascript",
+    "code": "function Car(make, model, year) {\n  this.make = make;\n  this.model = model;\n  this.year = year;\n}\nconst myCar = new Car(\"Eagle\", \"Talon TSi\", 1993);\nconst kenCar = new Car(\"Mazda\", \"Miata\", 1990);\nconsole.log(myCar, kenCar.model);\nconsole.log(myCar instanceof Car);",
+    "output": "Car { make: 'Eagle', model: 'Talon TSi', year: 1993 } Miata\ntrue",
+    "explanation": "`new Car(...)` creates a fresh object as `this`, fills it and returns it, so one function builds any number of similar objects."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 1,
+    "title": "Dot vs bracket",
+    "language": "javascript",
+    "code": "const user = { name: \"John\", \"likes birds\": true, $1: \"dollar\" };\nconsole.log(user.name, user[\"name\"]);\nconsole.log(user[\"likes birds\"], user.$1);\nconst key = \"name\";\nconst getKey = () => \"name\";\nconsole.log(user[key], user[getKey()]);\nuser.age = 30;\nuser[\"favorite color\"] = \"blue\";\nconsole.log(user);",
+    "output": "John John\ntrue dollar\nJohn John\n{\n  name: 'John',\n  'likes birds': true,\n  '$1': 'dollar',\n  age: 30,\n  'favorite color': 'blue'\n}",
+    "explanation": "Both notations read and write properties. Names with spaces and names stored in variables or returned by functions need brackets."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 2,
+    "title": "Keys become strings",
+    "language": "javascript",
+    "code": "const obj = {};\nobj[\"1\"] = \"value\";\nconsole.log(obj[1]);\nconst foo = { uniqueProp: 1 };\nconst bar = { uniqueProp: 2 };\nobj[foo] = \"first\";\nconsole.log(obj[bar], Object.keys(obj));\nconst sym = Symbol(\"id\");\nobj[sym] = 123;\nconsole.log(obj[sym]);",
+    "output": "value\nfirst [ '1', '[object Object]' ]\n123",
+    "explanation": "The number 1 and both objects are converted to strings, so `foo` and `bar` hit the same key `\"[object Object]\"`. Symbol keys stay symbols and need brackets."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 3,
+    "title": "Missing properties",
+    "language": "javascript",
+    "code": "const config = { db: { host: \"localhost\" } };\nconsole.log(config.port);\nconsole.log(config.cache?.size);\ntry {\n  console.log(config.cache.size);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "undefined\nundefined\nTypeError",
+    "explanation": "A missing property is just `undefined`; going one level deeper into it throws, unless optional chaining is used."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 1,
+    "title": "Assignment vs defineProperty",
+    "language": "javascript",
+    "code": "const obj = {};\nobj.a = 1;\nObject.defineProperty(obj, \"b\", { value: 2 });\nconsole.log(Object.getOwnPropertyDescriptor(obj, \"a\"));\nconsole.log(Object.getOwnPropertyDescriptor(obj, \"b\"));\nconsole.log(Object.keys(obj), obj.b);\nobj.b = 99;\nconsole.log(obj.b);",
+    "output": "{ value: 1, writable: true, enumerable: true, configurable: true }\n{ value: 2, writable: false, enumerable: false, configurable: false }\n[ 'a' ] 2\n2",
+    "explanation": "The assigned property has all flags `true`; the defined one has all flags `false`. `b` is readable but hidden from `Object.keys`, and the write is silently ignored outside strict mode."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 2,
+    "title": "Accessor property and strict mode",
+    "language": "javascript",
+    "code": "\"use strict\";\nconst user = { first: \"John\", last: \"Smith\" };\nObject.defineProperty(user, \"fullName\", {\n  get() { return `${this.first} ${this.last}`; },\n  set(value) { [this.first, this.last] = value.split(\" \"); },\n  enumerable: false\n});\nconsole.log(user.fullName);\nuser.fullName = \"Alice Cooper\";\nconsole.log(user.first, Object.keys(user));\nObject.defineProperty(user, \"id\", { value: 7, enumerable: true });\ntry {\n  user.id = 8;\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "John Smith\nAlice [ 'first', 'last' ]\nTypeError: Cannot assign to read only property 'id' of object '#<Object>'",
+    "explanation": "`fullName` runs functions on read and write but isn't listed by `Object.keys`. In strict mode writing to the non-writable `id` throws."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 3,
+    "title": "configurable: false",
+    "language": "javascript",
+    "code": "const settings = {};\nObject.defineProperty(settings, \"version\", { value: \"1.0\", configurable: false, writable: false });\nconsole.log(delete settings.version, settings.version);\ntry {\n  Object.defineProperty(settings, \"version\", { value: \"2.0\" });\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "false 1.0\nTypeError",
+    "explanation": "A non-configurable property can't be deleted, and redefining it with a different value throws."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 1,
+    "title": "All the ways",
+    "language": "javascript",
+    "code": "const counter = {\n  count: 0,\n  inc: function () { this.count++; return this.count; },\n  dec() { this.count--; return this.count; },\n  arrow: () => this === counter,\n  get double() { return this.count * 2; },\n  set value(v) { this.count = v; },\n  *steps() { yield this.count; yield this.count + 1; },\n  [\"re\" + \"set\"]() { this.count = 0; }\n};\ncounter.inc(); counter.inc(); counter.dec();\nconsole.log(counter.count, counter.double);\ncounter.value = 5;\nconsole.log([...counter.steps()], counter.arrow());\ncounter.reset();\ncounter.log = function () { return `count is ${this.count}`; };\nconsole.log(counter.log());",
+    "output": "1 2\n[ 5, 6 ] false\ncount is 0",
+    "explanation": "Function values, shorthand methods, a getter, a setter, a generator, a computed name and a method added later all work as methods. The arrow function doesn't get `counter` as `this`."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 2,
+    "title": "this depends on the call",
+    "language": "javascript",
+    "code": "\"use strict\";\nfunction sayHi() { return `Hi, ${this.name}`; }\nconst user = { name: \"John\", sayHi };\nconst admin = { name: \"Admin\", sayHi };\nconsole.log(user.sayHi(), admin.sayHi());\nconst detached = user.sayHi;\ntry {\n  detached();\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "Hi, John Hi, Admin\nTypeError",
+    "explanation": "The same function gives different results depending on the object before the dot. Called on its own in strict mode, the function gets `this` = `undefined`, so reading `this.name` throws a `TypeError`."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 3,
+    "title": "Shorthand vs function value",
+    "language": "javascript",
+    "code": "const proto = { hello() { return \"hello from proto\"; } };\nconst obj = {\n  __proto__: proto,\n  method() { return super.hello(); },\n  legacy: function () { this.created = true; }\n};\nconsole.log(obj.method());\nconsole.log(new obj.legacy().created);\ntry {\n  new obj.method();\n} catch (e) {\n  console.log(e.name + \": \" + e.message);\n}",
+    "output": "hello from proto\ntrue\nTypeError: obj.method is not a constructor",
+    "explanation": "The shorthand method can use `super`; the function value can be used with `new`, the shorthand method can't."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 1,
+    "title": "Deleting properties",
+    "language": "javascript",
+    "code": "const user = { name: \"Ann\", age: 30 };\nconsole.log(delete user.age, user);\nconsole.log(delete user.missing);\nconsole.log(delete Math.PI, Math.PI);\nconst proto = { greeting: \"inherited hello\" };\nconst obj = Object.create(proto);\nobj.greeting = \"own hello\";\ndelete obj.greeting;\nconsole.log(obj.greeting);",
+    "output": "true { name: 'Ann' }\ntrue\nfalse 3.141592653589793\ninherited hello",
+    "explanation": "Removing an existing or missing property returns `true`; `Math.PI` is non-configurable, so `delete` returns `false`. After the own `greeting` is gone, the inherited one is used."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 2,
+    "title": "Strict mode and variables",
+    "language": "javascript",
+    "code": "(function () {\n  \"use strict\";\n  const frozen = Object.freeze({ id: 1 });\n  try {\n    delete frozen.id;\n  } catch (e) {\n    console.log(e.name + \": \" + e.message);\n  }\n})();\ntry {\n  eval('\"use strict\"; let x = 1; delete x;');\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "TypeError: Cannot delete property 'id' of #<Object>\nSyntaxError",
+    "explanation": "In strict mode, deleting a non-configurable property throws a `TypeError`, and `delete` on a variable is a `SyntaxError`."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 3,
+    "title": "Arrays",
+    "language": "javascript",
+    "code": "const trees = [\"redwood\", \"bay\", \"cedar\", \"oak\"];\ndelete trees[3];\nconsole.log(trees, trees.length, 3 in trees);\nconst trees2 = [\"redwood\", \"bay\", \"cedar\", \"oak\"];\ntrees2.splice(3, 1);\nconsole.log(trees2, trees2.length);",
+    "output": "[ 'redwood', 'bay', 'cedar', <1 empty item> ] 4 false\n[ 'redwood', 'bay', 'cedar' ] 3",
+    "explanation": "`delete` leaves an empty slot and keeps the length; `splice` removes the element and shortens the array."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 4,
+    "title": "Only a reference is removed",
+    "language": "javascript",
+    "code": "const big = { data: new Array(5).fill(\"x\") };\nconst cache = { entry: big.data };\ndelete big.data;\nconsole.log(big.data, cache.entry.length);",
+    "output": "undefined 5",
+    "explanation": "`delete` removed the property from `big`, but `cache.entry` still points to the same array, so it is still reachable and can't be garbage-collected."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 1,
+    "title": "Copy, merge and override",
+    "language": "javascript",
+    "code": "const defaults = { theme: \"light\", lang: \"en\", fontSize: 14 };\nconst userPrefs = { lang: \"de\", fontSize: 16 };\nconst settings = { ...defaults, ...userPrefs, fontSize: 18 };\nconsole.log(settings);\nconst copy = { ...settings };\nconsole.log(copy === settings, copy);\nconst mergedObj = { x: 41, ...{ foo: \"bar\", x: 42 }, ...{ foo: \"baz\", y: 13 }, y: 9 };\nconsole.log(mergedObj);",
+    "output": "{ theme: 'light', lang: 'de', fontSize: 18 }\nfalse { theme: 'light', lang: 'de', fontSize: 18 }\n{ x: 42, foo: 'baz', y: 9 }",
+    "explanation": "Later values win, and a repeated key keeps its original position. The copy is a new object with the same properties."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 2,
+    "title": "Shallow copy and what is lost",
+    "language": "javascript",
+    "code": "class Point {\n  constructor(x) { this.x = x; this.meta = { tags: [\"a\"] }; }\n  get double() { return this.x * 2; }\n}\nconst p = new Point(2);\nObject.defineProperty(p, \"hidden\", { value: 1, enumerable: false });\nconst clone = { ...p };\nconsole.log(clone, clone instanceof Point, \"double\" in clone);\nclone.meta.tags.push(\"b\");\nconsole.log(p.meta.tags);",
+    "output": "{ x: 2, meta: { tags: [ 'a' ] } } false false\n[ 'a', 'b' ]",
+    "explanation": "The class prototype (with the getter) and the non-enumerable `hidden` aren't copied. `meta` is shared, so changing it through the clone changes the original."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 3,
+    "title": "Conditional properties and primitives",
+    "language": "javascript",
+    "code": "const isSummer = false;\nconst fruits = { apple: 10, ...(isSummer && { watermelon: 30 }) };\nconst fruits2 = { apple: 10, watermelon: isSummer ? 30 : undefined };\nconsole.log(fruits, Object.keys(fruits2));\nconsole.log({ ...\"hi\" }, { ...true, ...null }, { ...[7, 8] });\ntry {\n  console.log([...{ a: 1 }]);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "{ apple: 10 } [ 'apple', 'watermelon' ]\n{ '0': 'h', '1': 'i' } {} { '0': 7, '1': 8 }\nTypeError",
+    "explanation": "Spreading `false` adds nothing, while the ternary version always creates the key. Strings and arrays spread their indexes; `true` and `null` add nothing. Spreading a plain object into an array throws because it isn't iterable."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 4,
+    "title": "Spread vs Object.assign",
+    "language": "javascript",
+    "code": "const target = { set name(v) { console.log(\"setter called with\", v); } };\nObject.assign(target, { name: \"Ann\" });\nconst spread = { ...target, ...{ name: \"Bo\" } };\nconsole.log(spread.name, Object.getOwnPropertyDescriptor(spread, \"name\").set);",
+    "output": "setter called with Ann\nBo undefined",
+    "explanation": "`Object.assign` calls the setter on its target. Spread builds a new object and simply defines a normal `name` property."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 1,
+    "title": "hasOwnProperty and isPrototypeOf",
+    "language": "javascript",
+    "code": "const animal = { eats: true };\nconst rabbit = Object.create(animal);\nrabbit.jumps = true;\nconsole.log(rabbit.hasOwnProperty(\"jumps\"), rabbit.hasOwnProperty(\"eats\"), \"eats\" in rabbit);\nconsole.log(Object.hasOwn(rabbit, \"jumps\"));\nconsole.log(animal.isPrototypeOf(rabbit), Object.prototype.isPrototypeOf(rabbit), rabbit.isPrototypeOf(animal));\nconst dict = Object.create(null);\ndict.key = 1;\nconsole.log(Object.hasOwn(dict, \"key\"), typeof dict.hasOwnProperty);",
+    "output": "true false true\ntrue\ntrue true false\ntrue undefined",
+    "explanation": "`eats` is inherited, so only `in` finds it. `animal` and `Object.prototype` are both in `rabbit`'s chain. A null-prototype object has no `hasOwnProperty` method, but `Object.hasOwn` still works."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 2,
+    "title": "assign, create, defineProperties",
+    "language": "javascript",
+    "code": "const target = { a: 1 };\nconst result = Object.assign(target, { b: 2 }, { a: 3 });\nconsole.log(result === target, target);\nconst proto = { greet() { return `Hi, ${this.name}`; } };\nconst user = Object.create(proto, { name: { value: \"Ann\", enumerable: true } });\nconsole.log(user.greet(), Object.keys(user));\nconst point = {};\nObject.defineProperties(point, {\n  x: { value: 1, enumerable: true },\n  y: { value: 2, enumerable: true, writable: true }\n});\npoint.x = 100;\npoint.y = 200;\nconsole.log(point);",
+    "output": "true { a: 3, b: 2 }\nHi, Ann [ 'name' ]\n{ x: 1, y: 200 }",
+    "explanation": "`assign` changes and returns its target; the later `a: 3` wins. `create` sets the prototype and can define properties. `x` was defined without `writable`, so the assignment is ignored."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 3,
+    "title": "entries, fromEntries and freeze",
+    "language": "javascript",
+    "code": "const prices = { banana: 1, orange: 2, meat: 4 };\nconsole.log(Object.entries(prices));\nconst doubled = Object.fromEntries(Object.entries(prices).map(([key, value]) => [key, value * 2]));\nconsole.log(doubled);\nconsole.log(Object.fromEntries(new Map([[\"a\", 1], [\"b\", 2]])));\nconst frozen = Object.freeze({ list: [1] });\nfrozen.extra = true;\nfrozen.list.push(2);\nconsole.log(frozen, Object.isFrozen(frozen));",
+    "output": "[ [ 'banana', 1 ], [ 'orange', 2 ], [ 'meat', 4 ] ]\n{ banana: 2, orange: 4, meat: 8 }\n{ a: 1, b: 2 }\n{ list: [ 1, 2 ] } true",
+    "explanation": "`entries` and `fromEntries` convert between objects and pairs, which allows array methods on objects. The frozen object ignores the new property, but its nested array can still change."
+  },
+  {
+    "question_ID": "classes",
+    "position": 1,
+    "title": "A complete class",
+    "language": "javascript",
+    "code": "class BankAccount {\n  static #count = 0;\n  static bankName = \"JS Bank\";\n  #balance = 0;\n  owner;\n  constructor(owner, initial) {\n    this.owner = owner;\n    this.#deposit(initial);\n    BankAccount.#count++;\n  }\n  #deposit(amount) {\n    if (amount <= 0) throw new RangeError(\"Amount must be positive\");\n    this.#balance += amount;\n  }\n  deposit(amount) { this.#deposit(amount); return this; }\n  get balance() { return this.#balance; }\n  set balance(v) { throw new Error(\"Use deposit()\"); }\n  static get count() { return BankAccount.#count; }\n  static isAccount(obj) { return #balance in obj; }\n}\nconst acc = new BankAccount(\"Ann\", 100).deposit(50);\nconsole.log(acc.owner, acc.balance, BankAccount.bankName, BankAccount.count);\nconsole.log(Object.keys(acc), BankAccount.isAccount(acc), BankAccount.isAccount({}));\ntry { acc.balance = 1; } catch (e) { console.log(e.message); }\nconsole.log(typeof BankAccount, Object.getOwnPropertyNames(BankAccount.prototype));",
+    "output": "Ann 150 JS Bank 1\n[ 'owner' ] true false\nUse deposit()\nfunction [ 'constructor', 'deposit', 'balance' ]",
+    "explanation": "Only the public field `owner` is an own, visible key; `#balance` is hidden and checked with `#balance in obj`. Static members are read on the class. Methods and accessors are on the prototype."
+  },
+  {
+    "question_ID": "classes",
+    "position": 2,
+    "title": "extends and super",
+    "language": "javascript",
+    "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n  static create(name) { return new this(name); }\n}\nclass Dog extends Animal {\n  tricks = [];\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n  speak() { return `${super.speak()}, then barks`; }\n}\nconst d = new Dog(\"Rex\", \"Husky\");\nconsole.log(d.speak(), d instanceof Animal, d);\nconsole.log(Dog.create(\"Max\") instanceof Dog);\nclass Broken extends Animal {\n  constructor(name) { this.name = name; }\n}\ntry { new Broken(\"x\"); } catch (e) { console.log(e.name); }",
+    "output": "Rex makes a sound, then barks true Dog { name: 'Rex', tricks: [], breed: 'Husky' }\ntrue\nReferenceError",
+    "explanation": "`super(name)` runs the parent constructor; `super.speak()` reuses the parent method. The static `create` is inherited by `Dog`, and `new this(...)` there builds a `Dog`. Using `this` before `super()` throws a `ReferenceError`."
+  },
+  {
+    "question_ID": "classes",
+    "position": 3,
+    "title": "Calling without new, hoisting, preventing extension",
+    "language": "javascript",
+    "code": "\"use strict\";\nclass Point {\n  constructor(x, y) {\n    this.x = x;\n    this.y = y;\n    Object.preventExtensions(this);\n  }\n}\ntry { Point(1, 2); } catch (e) { console.log(e.name); }\nconst p = new Point(1, 2);\ntry { p.z = 3; } catch (e) { console.log(e.name + \": \" + e.message); }\np.x = 10;\nconsole.log(p, Object.isExtensible(p));\ntry { new Later(); } catch (e) { console.log(e.name); }\nclass Later {}",
+    "output": "TypeError\nTypeError: Cannot add property z, object is not extensible\nPoint { x: 10, y: 2 } false\nReferenceError",
+    "explanation": "A class can't be called without `new`. The instance can still change `x`, but adding `z` fails; in strict mode (as here, and always inside class bodies and modules) it throws a `TypeError`. Using `Later` before its declaration hits the temporal dead zone."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 1,
+    "title": "Changing an object's prototype",
+    "language": "javascript",
+    "code": "const animal = { eats: true, describe() { return \"an animal\"; } };\nconst bird = { flies: true, describe() { return \"a bird\"; } };\nconst pet = Object.create(animal);\nconsole.log(pet.eats, pet.describe());\nObject.setPrototypeOf(pet, bird);\nconsole.log(pet.eats, pet.flies, pet.describe());\nconst locked = Object.preventExtensions(Object.create(animal));\ntry {\n  Object.setPrototypeOf(locked, bird);\n} catch (e) {\n  console.log(e.name);\n}",
+    "output": "true an animal\nundefined true a bird\nTypeError",
+    "explanation": "After `setPrototypeOf`, `pet` looks up missing properties in `bird` instead of `animal`. A non-extensible object's prototype can't be changed."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 2,
+    "title": "Mutating a shared prototype",
+    "language": "javascript",
+    "code": "function Box(value) { this.value = value; }\nBox.prototype.getValue = function () { return this.value; };\nconst a = new Box(1);\nconst b = new Box(2);\nconsole.log(a.getValue(), b.getValue());\nBox.prototype.getValue = function () { return this.value * 100; };\nconsole.log(a.getValue(), b.getValue());",
+    "output": "1 2\n100 200",
+    "explanation": "Both boxes existed before the change, yet both use the new method, because they share `Box.prototype`."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 3,
+    "title": "Monkey patching vs a polyfill",
+    "language": "javascript",
+    "code": "Array.prototype.last = function () { return this[this.length - 1]; };\nconsole.log([1, 2, 3].last());\nconst keys = [];\nfor (const k in [10]) keys.push(k);\nconsole.log(keys);\ndelete Array.prototype.last;\nif (!Array.prototype.at) {\n  Array.prototype.at = function (i) { return this[i < 0 ? this.length + i : i]; };\n}\nconsole.log([1, 2, 3].at(-1), typeof Array.prototype.last);",
+    "output": "3\n[ '0', 'last' ]\n3 undefined",
+    "explanation": "The patch works on every array but also leaks into `for...in`. The polyfill only adds `at` if the engine lacks it; Node already has it, so the built-in is used."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 1,
+    "title": "Constructor, prototype and inheritance",
+    "language": "javascript",
+    "code": "function Shape() {\n  this.x = 0;\n  this.y = 0;\n}\nShape.prototype.move = function (x, y) {\n  this.x += x;\n  this.y += y;\n  return this;\n};\nfunction Rectangle(w, h) {\n  Shape.call(this);\n  this.w = w;\n  this.h = h;\n}\nRectangle.prototype = Object.create(Shape.prototype, {\n  constructor: { value: Rectangle, enumerable: false, writable: true, configurable: true }\n});\nRectangle.prototype.area = function () { return this.w * this.h; };\nconst rect = new Rectangle(2, 3).move(1, 1);\nconsole.log(rect, rect.area());\nconsole.log(rect instanceof Rectangle, rect instanceof Shape, rect.constructor === Rectangle);\nconst keys = [];\nfor (const k in rect) keys.push(k);\nconsole.log(keys);",
+    "output": "Rectangle { x: 1, y: 1, w: 2, h: 3 } 6\ntrue true true\n[ 'x', 'y', 'w', 'h', 'area', 'move' ]",
+    "explanation": "`Shape.call(this)` sets the parent's fields, `Object.create` links the prototypes, and `constructor` is restored. The prototype methods `move` and `area` are enumerable, so `for...in` lists them."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 2,
+    "title": "The modern linking and the class equivalent",
+    "language": "javascript",
+    "code": "function Base(name) { this.name = name; }\nBase.prototype.hello = function () { return `Hello from ${this.name}`; };\nfunction Derived(name) { Base.call(this, name); }\nObject.setPrototypeOf(Derived.prototype, Base.prototype);\nconst d = new Derived(\"derived\");\nconsole.log(d.hello(), d.constructor === Derived);\nclass BaseC { constructor(name) { this.name = name; } hello() { return `Hello from ${this.name}`; } }\nclass DerivedC extends BaseC {}\nconsole.log(new DerivedC(\"class\").hello());",
+    "output": "Hello from derived true\nHello from class",
+    "explanation": "Linking with `setPrototypeOf` keeps `Derived.prototype` and its `constructor`. The class version gives the same chain with less code."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 3,
+    "title": "Object.create, mixins and closures",
+    "language": "javascript",
+    "code": "const animal = { describe() { return `${this.name} (${this.sound})`; } };\nconst cat = Object.create(animal);\ncat.name = \"Cat\";\ncat.sound = \"meow\";\nconsole.log(cat.describe());\nconst sayHiMixin = { sayHi() { return `Hi ${this.name}`; } };\nfunction User(name) {\n  let visits = 0;\n  this.name = name;\n  this.visit = function () { visits++; return visits; };\n}\nObject.assign(User.prototype, sayHiMixin);\nconst u = new User(\"Dude\");\nu.visit(); u.visit();\nconsole.log(u.sayHi(), u.visit(), u.visits);",
+    "output": "Cat (meow)\nHi Dude 3 undefined",
+    "explanation": "`cat` delegates to `animal` without any constructor. The mixin adds `sayHi` to all users. `visits` lives in the constructor's closure: only `visit` can reach it, not outside code."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 1,
+    "title": "Detecting new",
+    "language": "javascript",
+    "code": "function Foo() {\n  if (!new.target) {\n    throw new Error(\"Foo() must be called with new\");\n  }\n  return \"unused\";\n}\nconsole.log(new Foo() instanceof Foo);\ntry { Foo(); } catch (e) { console.log(e.message); }\nfunction User(name) {\n  if (!new.target) return new User(name);\n  this.name = name;\n}\nconsole.log(User(\"John\"), new User(\"Ann\"));",
+    "output": "true\nFoo() must be called with new\nUser { name: 'John' } User { name: 'Ann' }",
+    "explanation": "`Foo` refuses normal calls. `User` adds the missing `new` itself, so both calls create a `User`."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 2,
+    "title": "In class constructors",
+    "language": "javascript",
+    "code": "class A {\n  constructor() {\n    console.log(\"constructing\", new.target.name);\n  }\n}\nclass B extends A {\n  constructor() {\n    super();\n  }\n}\nnew A();\nnew B();",
+    "output": "constructing A\nconstructing B",
+    "explanation": "`A`'s constructor runs both times, but `new.target` is `B` for `new B()`, because that is the class `new` was called on."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 3,
+    "title": "Abstract base class and Reflect.construct",
+    "language": "javascript",
+    "code": "class Shape {\n  constructor() {\n    if (new.target === Shape) {\n      throw new TypeError(\"Shape is abstract\");\n    }\n  }\n}\nclass Circle extends Shape {}\ntry { new Shape(); } catch (e) { console.log(e.message); }\nconsole.log(new Circle() instanceof Shape);\nfunction Plain() { this.target = new.target && new.target.name; }\nfunction Other() {}\nconst made = Reflect.construct(Plain, [], Other);\nconsole.log(made.target, Object.getPrototypeOf(made) === Other.prototype);",
+    "output": "Shape is abstract\ntrue\nOther true",
+    "explanation": "`Shape` can't be created directly, its subclasses can. `Reflect.construct` runs `Plain` with `new.target` set to `Other`, so the new object also gets `Other.prototype`."
   }
 ]

@@ -2560,5 +2560,1187 @@
     "position": 6,
     "title": "javascript.info: Generators",
     "url": "https://javascript.info/generators"
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 1,
+    "title": "MDN: Dynamic typing",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Dynamic_typing"
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 2,
+    "title": "MDN: Static typing",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Static_typing"
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 3,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 4,
+    "title": "javascript.info: Data types",
+    "url": "https://javascript.info/types"
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 1,
+    "title": "MDN: Primitive",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Primitive"
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 2,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 3,
+    "title": "javascript.info: Object references and copying",
+    "url": "https://javascript.info/object-copy"
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 1,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 2,
+    "title": "MDN: Primitive",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Primitive"
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 3,
+    "title": "javascript.info: Data types",
+    "url": "https://javascript.info/types"
+  },
+  {
+    "question_ID": "date-object",
+    "position": 1,
+    "title": "MDN: Date",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date"
+  },
+  {
+    "question_ID": "date-object",
+    "position": 2,
+    "title": "javascript.info: Date and time",
+    "url": "https://javascript.info/date"
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 1,
+    "title": "MDN: parseInt()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt"
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 2,
+    "title": "MDN: parseFloat()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat"
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 3,
+    "title": "MDN: isNaN()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/isNaN"
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 4,
+    "title": "MDN: Number.prototype.toFixed()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 1,
+    "title": "MDN: String.prototype.charAt()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charAt"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 2,
+    "title": "MDN: String.prototype.substring()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/substring"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 3,
+    "title": "MDN: String.prototype.slice()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 4,
+    "title": "MDN: String.prototype.indexOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 5,
+    "title": "MDN: String.prototype.split()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 6,
+    "title": "MDN: String.prototype.replace()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 7,
+    "title": "MDN: String.prototype.toUpperCase()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase"
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 8,
+    "title": "MDN: String.prototype.search()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/search"
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 1,
+    "title": "MDN: var",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var"
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 2,
+    "title": "MDN: let",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 3,
+    "title": "MDN: const",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 4,
+    "title": "javascript.info: The old \"var\"",
+    "url": "https://javascript.info/var"
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 1,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 2,
+    "title": "MDN: Number (number coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 3,
+    "title": "MDN: Boolean (boolean coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean"
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 4,
+    "title": "javascript.info: Type conversions",
+    "url": "https://javascript.info/type-conversions"
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 5,
+    "title": "javascript.info: Object to primitive conversion",
+    "url": "https://javascript.info/object-toprimitive"
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 1,
+    "title": "MDN: String (string coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String"
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 2,
+    "title": "MDN: Number (number coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 3,
+    "title": "MDN: Boolean (boolean coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean"
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 4,
+    "title": "javascript.info: Type conversions",
+    "url": "https://javascript.info/type-conversions"
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 1,
+    "title": "MDN: Equality comparisons and sameness",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 2,
+    "title": "MDN: Equality (==)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality"
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 3,
+    "title": "javascript.info: Comparisons",
+    "url": "https://javascript.info/comparison"
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 1,
+    "title": "MDN: Falsy",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Falsy"
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 2,
+    "title": "MDN: Truthy",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Truthy"
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 3,
+    "title": "MDN: Boolean (boolean coercion)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean"
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 4,
+    "title": "MDN: Nullish coalescing operator (??)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 1,
+    "title": "MDN: Mutable",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Mutable"
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 2,
+    "title": "MDN: Immutable",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Immutable"
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 3,
+    "title": "MDN: Object.freeze()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze"
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 4,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "math-object",
+    "position": 1,
+    "title": "MDN: Math",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math"
+  },
+  {
+    "question_ID": "math-object",
+    "position": 2,
+    "title": "MDN: Math.random()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random"
+  },
+  {
+    "question_ID": "math-object",
+    "position": 3,
+    "title": "MDN: Math.max()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max"
+  },
+  {
+    "question_ID": "math-object",
+    "position": 4,
+    "title": "javascript.info: Numbers (rounding and Math functions)",
+    "url": "https://javascript.info/number"
+  },
+  {
+    "question_ID": "json-object",
+    "position": 1,
+    "title": "MDN: JSON",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+  },
+  {
+    "question_ID": "json-object",
+    "position": 2,
+    "title": "MDN: JSON.stringify()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+  },
+  {
+    "question_ID": "json-object",
+    "position": 3,
+    "title": "MDN: JSON.parse()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 1,
+    "title": "MDN: let (temporal dead zone)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 2,
+    "title": "MDN: const",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 1,
+    "title": "MDN: String (UTF-16 characters, code points and grapheme clusters)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String"
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 2,
+    "title": "MDN: UTF-8",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/UTF-8"
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 3,
+    "title": "MDN: TextEncoder",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder"
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 4,
+    "title": "javascript.info: Strings",
+    "url": "https://javascript.info/string"
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 5,
+    "title": "javascript.info: Unicode, String internals",
+    "url": "https://javascript.info/unicode"
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 1,
+    "title": "MDN: Number",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 2,
+    "title": "MDN: Number.MAX_SAFE_INTEGER",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER"
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 3,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 4,
+    "title": "javascript.info: Numbers",
+    "url": "https://javascript.info/number"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 1,
+    "title": "MDN: Primitive",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Primitive"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 2,
+    "title": "MDN: JavaScript data types and data structures",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 3,
+    "title": "MDN: Boolean",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 4,
+    "title": "MDN: Strict mode (setting properties on primitive values)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 5,
+    "title": "MDN: Symbol",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol"
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 6,
+    "title": "javascript.info: Methods of primitives",
+    "url": "https://javascript.info/primitives-methods"
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 1,
+    "title": "MDN: Reflect",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect"
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 2,
+    "title": "MDN: Meta programming",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Meta_programming"
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 3,
+    "title": "javascript.info: Proxy and Reflect",
+    "url": "https://javascript.info/proxy"
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 1,
+    "title": "MDN: Proxy",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy"
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 2,
+    "title": "MDN: Meta programming",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Meta_programming"
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 3,
+    "title": "javascript.info: Proxy and Reflect",
+    "url": "https://javascript.info/proxy"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 1,
+    "title": "MDN: Intl",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 2,
+    "title": "MDN: Intl.NumberFormat",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 3,
+    "title": "MDN: Intl.DateTimeFormat",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 4,
+    "title": "MDN: Intl.Collator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 5,
+    "title": "MDN: Intl.PluralRules",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 6,
+    "title": "MDN: Intl.RelativeTimeFormat",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat"
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 7,
+    "title": "MDN: Intl.ListFormat",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat"
+  },
+  {
+    "question_ID": "operands",
+    "position": 1,
+    "title": "MDN: Expressions and operators",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "operands",
+    "position": 2,
+    "title": "javascript.info: Basic operators, maths",
+    "url": "https://javascript.info/operators"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 1,
+    "title": "MDN: Expressions and operators (arithmetic operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 2,
+    "title": "MDN: Remainder (%)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 3,
+    "title": "MDN: Exponentiation (**)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Exponentiation"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 4,
+    "title": "MDN: Increment (++)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 5,
+    "title": "MDN: Unary plus (+)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unary_plus"
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 6,
+    "title": "javascript.info: Basic operators, maths",
+    "url": "https://javascript.info/operators"
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 1,
+    "title": "MDN: Expressions and operators (assignment operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 2,
+    "title": "MDN: Addition assignment (+=)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment"
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 3,
+    "title": "MDN: Logical OR assignment (||=)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment"
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 4,
+    "title": "javascript.info: Basic operators, maths (modify-in-place)",
+    "url": "https://javascript.info/operators"
+  },
+  {
+    "question_ID": "eval",
+    "position": 1,
+    "title": "MDN: eval()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval"
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 1,
+    "title": "MDN: Expressions and operators (comparison operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 2,
+    "title": "MDN: Equality (==)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality"
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 3,
+    "title": "MDN: Strict equality (===)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality"
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 4,
+    "title": "MDN: Equality comparisons and sameness",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 5,
+    "title": "javascript.info: Comparisons",
+    "url": "https://javascript.info/comparison"
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 1,
+    "title": "MDN: Expressions and operators (comparison operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 2,
+    "title": "MDN: Less than (<)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Less_than"
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 3,
+    "title": "javascript.info: Comparisons",
+    "url": "https://javascript.info/comparison"
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 1,
+    "title": "MDN: Expressions and operators (logical operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 2,
+    "title": "MDN: Logical AND (&&)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND"
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 3,
+    "title": "MDN: Logical OR (||)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR"
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 4,
+    "title": "MDN: Logical NOT (!)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT"
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 5,
+    "title": "javascript.info: Logical operators",
+    "url": "https://javascript.info/logical-operators"
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 1,
+    "title": "MDN: Conditional (ternary) operator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator"
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 2,
+    "title": "MDN: Expressions and operators (conditional operator)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 3,
+    "title": "javascript.info: Conditional branching: if, '?'",
+    "url": "https://javascript.info/ifelse"
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 1,
+    "title": "MDN: Conditional (ternary) operator (conditional chains)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator"
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 2,
+    "title": "javascript.info: Conditional branching: if, '?' (multiple '?')",
+    "url": "https://javascript.info/ifelse"
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 1,
+    "title": "MDN: Grouping operator ( )",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Grouping"
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 2,
+    "title": "MDN: Expressions and operators (grouping operator)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 1,
+    "title": "MDN: Destructuring",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 2,
+    "title": "javascript.info: Destructuring assignment",
+    "url": "https://javascript.info/destructuring-assignment"
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 1,
+    "title": "MDN: Operator precedence",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 2,
+    "title": "MDN: Expressions and operators",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 1,
+    "title": "MDN: Operator precedence (precedence and associativity)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 2,
+    "title": "MDN: Expressions and operators (evaluation and nesting)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 1,
+    "title": "MDN: in",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in"
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 2,
+    "title": "MDN: Expressions and operators (relational operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 1,
+    "title": "MDN: void operator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/void"
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 2,
+    "title": "MDN: Expressions and operators (void)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 1,
+    "title": "MDN: Expressions and operators (bitwise operators)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 2,
+    "title": "MDN: Bitwise AND (&)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_AND"
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 3,
+    "title": "MDN: Unsigned right shift (>>>)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift"
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 4,
+    "title": "MDN: JavaScript data types and data structures (bit masking note)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 1,
+    "title": "MDN: Nullish coalescing operator (??)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 2,
+    "title": "MDN: Optional chaining (?.)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining"
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 3,
+    "title": "javascript.info: Nullish coalescing operator '??'",
+    "url": "https://javascript.info/nullish-coalescing-operator"
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 4,
+    "title": "javascript.info: Optional chaining '?.'",
+    "url": "https://javascript.info/optional-chaining"
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 5,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 1,
+    "title": "MDN: Object initializer",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 2,
+    "title": "MDN: Working with objects",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 3,
+    "title": "MDN: Object.create()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 4,
+    "title": "MDN: Using classes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 5,
+    "title": "javascript.info: Objects",
+    "url": "https://javascript.info/object"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 6,
+    "title": "javascript.info: Constructor, operator \"new\"",
+    "url": "https://javascript.info/constructor-new"
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 7,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "property-access",
+    "position": 1,
+    "title": "MDN: Property accessors",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors"
+  },
+  {
+    "question_ID": "property-access",
+    "position": 2,
+    "title": "MDN: Object initializer",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+  },
+  {
+    "question_ID": "property-access",
+    "position": 3,
+    "title": "javascript.info: Objects",
+    "url": "https://javascript.info/object"
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 1,
+    "title": "MDN: Object.defineProperty()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 2,
+    "title": "MDN: JavaScript data types and data structures (properties)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 3,
+    "title": "javascript.info: Property flags and descriptors",
+    "url": "https://javascript.info/property-descriptors"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 1,
+    "title": "MDN: Method definitions",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 2,
+    "title": "MDN: Object initializer (method definitions)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 3,
+    "title": "MDN: Property accessors (method binding)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 4,
+    "title": "javascript.info: Object methods, \"this\"",
+    "url": "https://javascript.info/object-methods"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 5,
+    "title": "javascript.info: Property getters and setters",
+    "url": "https://javascript.info/property-accessors"
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 6,
+    "title": "MDN: Strict mode",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 1,
+    "title": "MDN: delete",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete"
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 2,
+    "title": "MDN: Memory management",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management"
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 3,
+    "title": "MDN: JavaScript data types and data structures (objects as maps)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures"
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 1,
+    "title": "MDN: Spread syntax (...)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 2,
+    "title": "MDN: Object initializer (spread properties)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer"
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 3,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 1,
+    "title": "MDN: Object.prototype.hasOwnProperty()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 2,
+    "title": "MDN: Object.prototype.isPrototypeOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/isPrototypeOf"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 3,
+    "title": "MDN: Object.assign()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 4,
+    "title": "MDN: Object.create()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 5,
+    "title": "MDN: Object.defineProperty()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 6,
+    "title": "MDN: Object.defineProperties()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperties"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 7,
+    "title": "MDN: Object.entries()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 8,
+    "title": "MDN: Object.fromEntries()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 9,
+    "title": "MDN: Object.freeze()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze"
+  },
+  {
+    "question_ID": "classes",
+    "position": 1,
+    "title": "MDN: Classes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+  },
+  {
+    "question_ID": "classes",
+    "position": 2,
+    "title": "MDN: Using classes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes"
+  },
+  {
+    "question_ID": "classes",
+    "position": 3,
+    "title": "MDN: extends",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends"
+  },
+  {
+    "question_ID": "classes",
+    "position": 4,
+    "title": "MDN: super",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super"
+  },
+  {
+    "question_ID": "classes",
+    "position": 5,
+    "title": "MDN: static",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static"
+  },
+  {
+    "question_ID": "classes",
+    "position": 6,
+    "title": "MDN: Public class fields",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields"
+  },
+  {
+    "question_ID": "classes",
+    "position": 7,
+    "title": "MDN: Private elements",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements"
+  },
+  {
+    "question_ID": "classes",
+    "position": 8,
+    "title": "MDN: Object.preventExtensions()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions"
+  },
+  {
+    "question_ID": "classes",
+    "position": 9,
+    "title": "javascript.info: Class basic syntax",
+    "url": "https://javascript.info/class"
+  },
+  {
+    "question_ID": "classes",
+    "position": 10,
+    "title": "javascript.info: Class inheritance",
+    "url": "https://javascript.info/class-inheritance"
+  },
+  {
+    "question_ID": "classes",
+    "position": 11,
+    "title": "TC39: Finished proposals",
+    "url": "https://raw.githubusercontent.com/tc39/proposals/main/finished-proposals.md"
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 1,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 2,
+    "title": "MDN: Object.setPrototypeOf()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf"
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 3,
+    "title": "MDN: Object.preventExtensions()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions"
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 4,
+    "title": "javascript.info: Native prototypes",
+    "url": "https://javascript.info/native-prototypes"
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 5,
+    "title": "javascript.info: Prototype methods, objects without __proto__",
+    "url": "https://javascript.info/prototype-methods"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 1,
+    "title": "MDN: Inheritance and the prototype chain",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 2,
+    "title": "MDN: Object.create()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 3,
+    "title": "MDN: new.target (Reflect.construct and old-style inheritance)",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new.target"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 4,
+    "title": "MDN: Using classes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 5,
+    "title": "MDN: Private elements",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 6,
+    "title": "javascript.info: F.prototype",
+    "url": "https://javascript.info/function-prototype"
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 7,
+    "title": "javascript.info: Mixins",
+    "url": "https://javascript.info/mixins"
+  },
+  {
+    "question_ID": "new-target",
+    "position": 1,
+    "title": "MDN: new.target",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new.target"
+  },
+  {
+    "question_ID": "new-target",
+    "position": 2,
+    "title": "MDN: new",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new"
+  },
+  {
+    "question_ID": "new-target",
+    "position": 3,
+    "title": "javascript.info: Constructor, operator \"new\"",
+    "url": "https://javascript.info/constructor-new"
   }
 ]

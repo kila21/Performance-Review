@@ -1654,5 +1654,863 @@
     "position": 3,
     "kind_code": "note",
     "text": "Calling `return(value)` on a finished generator just returns `{ value, done: true }` again."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Because a variable can hold any type, check values that come from outside (form fields, JSON, URL parameters) before you use them; `\"5\" + 1` is `\"51\"`, not `6`."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Keep one variable for one kind of value. Re-using a variable for a different type is legal but makes code hard to follow."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Static type checks for JavaScript come from tools that compile to it, such as TypeScript; the language itself stays dynamically typed."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "A function that changes a property of an object argument changes the caller's object. Copy the object first if the caller must not see the change."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`{ ...obj }` and `Object.assign` are shallow: nested objects and arrays are still shared with the original."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use `structuredClone` for a deep copy of plain data; it handles circular references but throws on functions."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`typeof null === \"object\"`. Check for null with `value === null`, and for \"is a real object\" with `value !== null && typeof value === \"object\"`."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `null` when you mean \"empty on purpose\" and leave `undefined` for \"not assigned yet\", as javascript.info recommends."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Functions are objects too, but `typeof` returns `\"function\"` for them; javascript.info calls this incorrect but convenient."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Months start at 0: `new Date(2024, 1, 1)` is 1 February, not 1 January."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`new Date(\"2024-03-10\")` is read as UTC, but `new Date(\"2024-03-10T00:00\")` as local time, so the two can be different days in your time zone."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use the ISO format for strings you parse, and `toISOString()` to store or send dates; other formats are not guaranteed to work everywhere."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 4,
+    "kind_code": "best-practice",
+    "text": "Use `Date.now()` to measure time; it doesn't create a `Date` object."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 5,
+    "kind_code": "note",
+    "text": "MDN recommends the `Temporal` API for new code; `Date` is kept for compatibility."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Always pass the radix to `parseInt`, for example `parseInt(value, 10)`."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`isNaN(\"\")` and `isNaN(null)` are `false`; use `Number.isNaN` to check for `NaN` and `typeof x === \"number\"` to check for a number."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`toFixed` returns a string: `(1.5).toFixed(1) + 1` is `\"1.51\"`. Convert back with `Number()` if you keep calculating."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 4,
+    "kind_code": "pitfall",
+    "text": "Use `Number()` instead of `parseFloat` when the whole string must be a number: `parseFloat(\"12abc\")` is `12`, `Number(\"12abc\")` is `NaN`."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`\"a-b-c\".replace(\"-\", \"+\")` changes only the first `-`. Use `replaceAll` or a regex with the `g` flag to change all."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use `split(\"\")` to get characters from text that may contain emoji: it splits surrogate pairs."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Prefer `slice` over `substring` when you need indexes from the end; `slice(-3)` reads clearly."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 4,
+    "kind_code": "note",
+    "text": "`indexOf(\"\")` returns 0 (or the position you pass), not `-1`, because the empty string is found everywhere."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Declare with `const` by default and switch to `let` only when the variable must be re-assigned."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`var` inside a block or loop is visible after it, which can overwrite another variable with the same name."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`const` does not freeze the value: properties of a `const` object can still change."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Values from inputs, URLs and `localStorage` are strings: `\"5\" + 1` is `\"51\"`. Convert them explicitly with `Number()` first."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "An empty array is truthy, but `[] == false` is `true`, because `==` converts `[]` to `\"\"` and then to 0."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Give your own objects a `toString()` for readable output; avoid relying on objects in math."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Convert user input once, right where you read it, with `Number(value)` and check the result with `Number.isNaN`."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`Number(\"\")` and `Number(\" \")` are `0`, not `NaN`, so an empty field silently becomes 0."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`new Boolean(false)` is truthy. Use `Boolean(x)` without `new`."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `===` and `!==`. The one common use of `==` is `x == null`, which checks for both `null` and `undefined`."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Comparing two numeric strings with `<` or `>` compares text: `\"10\" < \"9\"` is `true`. Convert them with `Number()` first."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Check for `null` and `undefined` before using `<` or `>`: `null >= 0` is `true` and `undefined > 0` is `false`."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`value || defaultValue` also replaces `0`, `\"\"` and `false`. Use `value ?? defaultValue` when those are valid."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't compare with `== true` or `== false` to test truthiness; use `if (value)` or `Boolean(value)`."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Write `if (value)` and `if (!value)` rather than `if (value === true)`, as MDN recommends, but only when every falsy value really means \"no\"."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Don't change objects you receive as arguments; return a changed copy instead (for example with spread) so callers aren't surprised."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`Object.freeze` is shallow: freeze nested objects too if they must not change."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Outside strict mode, writes to a frozen object fail silently, so a bug can go unnoticed."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`Math.round(-3.5)` is `-3`, not `-4`: halves always round up towards positive infinity."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`Math.max()` with an array argument gives `NaN`; spread it: `Math.max(...arr)`."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`Math.random()` is not cryptographically secure; MDN: use `Crypto.getRandomValues()` for anything related to security."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`JSON.parse(JSON.stringify(obj))` is not a full copy: dates become strings and `undefined`, functions and Symbols disappear."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Wrap `JSON.parse` of data you don't control in `try...catch`; invalid JSON throws a `SyntaxError`."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use a replacer to leave sensitive fields such as passwords out of the JSON you send or log."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Declare variables at the top of their block, before any code that uses them, so you never hit the TDZ."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't reuse an outer variable's name in an inner `let` that reads the outer value: `let x = x + 1` throws."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 3,
+    "kind_code": "note",
+    "text": "The TDZ also applies to `class` declarations: using a class before its declaration throws a `ReferenceError`."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't cut user text at arbitrary indexes with `slice` or `substring`: you can split a surrogate pair and produce a broken character."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Use `[...str]` or `for...of` to go through characters by code point instead of by index."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Call `normalize()` on both strings before comparing text that may come from different sources."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Never compare decimal results with `===`; round them or compare with a tolerance."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Store money as integer cents (or use BigInt) to avoid rounding errors in sums."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`Number.MIN_VALUE` is the smallest positive number, not the most negative one; that is `-Number.MAX_VALUE`."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 4,
+    "kind_code": "note",
+    "text": "Call a method directly on an integer literal with two dots or parentheses: `255..toString(16)` or `(255).toString(16)`."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `String(x)`, `Number(x)` and `Boolean(x)` without `new` to convert values."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Never create wrappers with `new`: they are objects, so `new Boolean(false)` is truthy and `===` compares references."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Calling methods on primitives is not slow; engines optimize the temporary wrapper away."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "In Proxy traps, forward with the matching `Reflect` method and pass all arguments, including `receiver`, so getters and setters keep the right `this`."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 2,
+    "kind_code": "note",
+    "text": "Use `Reflect.ownKeys` when you need every own key; `Object.keys` skips Symbols and non-enumerable properties."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Forward to the target with `Reflect` in every trap so you only change the behavior you mean to change."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Wrapping a `Map`, `Set`, `Date` or an object with private fields in a plain Proxy breaks its methods; bind them to the target in a `get` trap."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "After wrapping, use only the proxy: code that keeps a reference to the target bypasses the traps."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 1,
+    "kind_code": "note",
+    "text": "Plural forms differ by language: in English `PluralRules` returns only `\"one\"` and `\"other\"` for cardinal numbers, other languages have more categories."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Pass `timeZone` to `DateTimeFormat` when the output must not depend on where the code runs."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Don't build number or date strings by hand for users in different countries; decimal and thousands separators, date order and plural rules differ."
+  },
+  {
+    "question_ID": "operands",
+    "position": 1,
+    "kind_code": "note",
+    "text": "An operand can itself be an expression; precedence decides how operators and operands group."
+  },
+  {
+    "question_ID": "operands",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Write unary operators directly next to their operand (`-x`, `!done`) and put spaces around binary operators (`a + b`) so the two kinds are easy to tell apart."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`\"5\" + 1` is `\"51\"` but `\"5\" - 1` is `4`; convert input strings to numbers before using `+`."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`%` is a remainder, not a modulo: MDN notes that languages such as Python use modulo, which takes the sign of the divisor, so results differ for negative numbers."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use `++`/`--` as separate statements; inside larger expressions they make code harder to read."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `??=` to fill in defaults on an options object; unlike `||=`, it keeps valid values such as `0`, `\"\"` and `false`."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`x += 1` on a string variable concatenates: `\"1\" += 1` gives `\"11\"`."
+  },
+  {
+    "question_ID": "eval",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Never pass user input, URL parameters or server data to `eval` or `new Function`: that is a code injection (XSS) hole."
+  },
+  {
+    "question_ID": "eval",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "For dynamic property access use `obj[name]`; for data use `JSON.parse`. Neither runs code."
+  },
+  {
+    "question_ID": "eval",
+    "position": 3,
+    "kind_code": "note",
+    "text": "If you really must evaluate code, prefer `new Function` with explicit parameters over direct `eval`: it can't touch local variables."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `===` and `!==` by default."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`==` makes `\"0\" == false` and `[] == false` true; these surprises are why style guides avoid it."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "You can't find `NaN` with `===`; use `Number.isNaN(x)`."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Values read from inputs are strings; `\"10\" < \"9\"` is `true`. Convert to numbers before comparing."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Check for `null`/`undefined` separately before using `<` or `>` on a variable that may be empty."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use `Intl.Collator` to sort words for people; `<` compares code units, so uppercase sorts before lowercase."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use parentheses when mixing `&&` and `||` so the grouping is obvious."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`count || 10` replaces a valid `0`; use `count ?? 10` when only `null`/`undefined` mean \"missing\"."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "Use `if` for actions; keep `&&` and `||` for computing values."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use the ternary to pick a value and `if...else` to run different code."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't write `cond ? true : false`; the condition (or `Boolean(cond)`) already gives the boolean."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Format chains with one condition per line and the default last."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Grouping a chain from the left changes its meaning: `(a ? x : b) ? y : z` is not the same as `a ? x : b ? y : z`."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Wrap an object literal returned by an arrow function in parentheses: `() => ({ ... })`."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Never put a line break right after `return`; start the expression (or an opening parenthesis) on the same line."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Destructure options objects in the parameter list with defaults, and add `= {}` so the function also works when called without arguments."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Defaults don't replace `null`: `const { size = 10 } = { size: null }` gives `null`."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "An array pattern needs an iterable: `const [a] = {}` throws a `TypeError` (\"is not iterable\")."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Add parentheses when mixing operators from different groups (for example `&&` with `||`, or `??` with anything) instead of relying on the table."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`typeof a + b` is `(typeof a) + b`, not `typeof (a + b)`."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't chain comparisons like in maths: write `a < b && b < c`, not `a < b < c`."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Avoid chained assignments such as `a = b = c = 0` for objects: all variables then share one object."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `Object.hasOwn(obj, key)` when inherited properties must not count, for example when an object is used as a dictionary."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`\"value\" in array` checks indexes and properties, not elements, so it is the wrong tool to look for a value."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write `undefined` instead of `void 0` in normal code; it is clearer."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`void` binds tightly: write `void (a === b)` if you mean the whole comparison."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Prefer an object or array of Booleans over bit masks unless storage or bandwidth is really constrained."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Bitwise tricks like `x | 0` change numbers outside the 32-bit range; use `Math.trunc` to drop the fraction."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`^` is XOR, not \"to the power of\"; use `**` for powers."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `??` for defaults when `0`, `\"\"` or `false` are valid values."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't put `?.` everywhere: if an object must exist, a `TypeError` is a useful signal, and `?.` would hide it."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`a || b ?? c` is a SyntaxError; write `(a || b) ?? c`."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use object literals for single objects and classes (or constructor functions) when you need many objects of the same shape."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Calling a constructor function without `new` doesn't create an object; `this` is not the new object."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Use `Object.create(null)` for a pure dictionary that must not inherit keys such as `toString`."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use dot notation for fixed, simple names and brackets only when the name is dynamic or not a valid identifier."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use objects as keys of a plain object: they all become `\"[object Object]\"`. Use a `Map`."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Validate property names that come from user input before using them in brackets."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "When you use `defineProperty`, list all flags you need explicitly; the `false` defaults surprise people."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Without strict mode, writes to read-only properties fail silently; enable strict mode (modules and classes have it automatically) to get errors."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 3,
+    "kind_code": "note",
+    "text": "To copy an object together with its getters, setters and flags, use `Object.defineProperties({}, Object.getOwnPropertyDescriptors(obj))`."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use the shorthand syntax `name() {}` for methods in object literals."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use arrow functions as methods that need `this`; they take `this` from the surrounding scope."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Passing `obj.method` as a callback loses `this`; wrap it in an arrow function or use `bind`."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "`delete` doesn't free memory; to let the garbage collector free a value, remove every reference to it."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Don't use `delete` on array elements; use `splice`."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 3,
+    "kind_code": "best-practice",
+    "text": "For key-value data that you add and remove at runtime, MDN recommends a `Map` over a plain object."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `{ ...obj, changed: value }` to update objects without mutating them, for example in state updates."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "Spread copies only one level; nested objects and arrays are still shared."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "A spread copy of a class instance is a plain object without its methods."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `Object.hasOwn(obj, key)` instead of `obj.hasOwnProperty(key)`; it works on every object."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "`Object.assign` and `Object.freeze` are shallow; nested objects are still shared or mutable."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "`Object.assign(obj, ...)` changes `obj`; pass `{}` as the first argument to get a new object."
+  },
+  {
+    "question_ID": "classes",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `#private` fields for real encapsulation instead of the old `_underscore` naming convention."
+  },
+  {
+    "question_ID": "classes",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "In a subclass constructor, call `super()` before touching `this`, or you get a `ReferenceError`."
+  },
+  {
+    "question_ID": "classes",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Passing a class method as a callback loses `this`; use an arrow function or `bind`."
+  },
+  {
+    "question_ID": "classes",
+    "position": 4,
+    "kind_code": "note",
+    "text": "Public instance fields are own properties of each instance, while methods are shared on the prototype."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 1,
+    "kind_code": "pitfall",
+    "text": "Don't add methods to built-in prototypes in application or library code; write a helper function instead."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 2,
+    "kind_code": "best-practice",
+    "text": "Set the prototype when the object is created (`Object.create`, `extends`) instead of changing it later."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 3,
+    "kind_code": "note",
+    "text": "Polyfills are the one accepted case for changing built-in prototypes; always check that the method is missing first."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Write new code with `class`; recognize these patterns when reading or migrating older code."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 2,
+    "kind_code": "pitfall",
+    "text": "After `Child.prototype = Object.create(Parent.prototype)`, restore `Child.prototype.constructor`, or it points to the parent."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Defining methods inside the constructor (`this.fn = function...`) creates a new function for every instance; put shared methods on the prototype."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 1,
+    "kind_code": "best-practice",
+    "text": "Use `new.target === BaseClass` checks to make a base class abstract."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 2,
+    "kind_code": "note",
+    "text": "Classes already throw when called without `new`; `new.target` checks matter mainly for constructor functions."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 3,
+    "kind_code": "pitfall",
+    "text": "Making `new` optional hides that an object is being created; javascript.info says it is not a good thing to use everywhere."
   }
 ]

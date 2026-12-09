@@ -2248,5 +2248,1485 @@
     "question_ID": "generator-error-handling",
     "position": 6,
     "text": "Breaking out of `for...of` calls `return()`, so cleanup runs."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 1,
+    "text": "Dynamic typing: the type is attached to the value at runtime, not to the variable."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 2,
+    "text": "Any variable can be re-assigned a value of another type."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 3,
+    "text": "Static typing (Java, C, C++): variable types are known at compile time."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 4,
+    "text": "`typeof` shows the type of the value a variable holds right now."
+  },
+  {
+    "question_ID": "dynamic-typing",
+    "position": 5,
+    "text": "JavaScript is also weakly typed: mixed types are converted implicitly instead of throwing."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 1,
+    "text": "7 primitives: string, number, bigint, boolean, undefined, symbol, null; everything else is an object."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 2,
+    "text": "Primitives are immutable and copied as a whole value."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 3,
+    "text": "Objects are mutable and copied by reference: two variables can share one object."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 4,
+    "text": "Primitives compare by value; objects are equal only if they are the same object."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 5,
+    "text": "`const` stops re-assignment, not changes to the object's properties."
+  },
+  {
+    "question_ID": "primitive-vs-reference",
+    "position": 6,
+    "text": "Shallow copy: `Object.assign` or spread; deep copy: `structuredClone`."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 1,
+    "text": "8 types: Number, BigInt, String, Boolean, Undefined, Null, Symbol (primitives) and Object."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 2,
+    "text": "Number: integers and decimals, plus `Infinity`, `-Infinity`, `NaN`."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 3,
+    "text": "BigInt: integers of any size, `123n`."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 4,
+    "text": "`undefined` = not assigned; `null` = empty on purpose."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 5,
+    "text": "Symbol: unique property keys."
+  },
+  {
+    "question_ID": "data-types-list",
+    "position": 6,
+    "text": "`typeof null` is `\"object\"`; test null with `=== null`."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 1,
+    "text": "A Date stores milliseconds since 1 Jan 1970 UTC (the timestamp)."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 2,
+    "text": "Months are 0–11; `getDay()` is 0 = Sunday; `getDate()` is the day of the month."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 3,
+    "text": "Getters and setters work in local time; `getUTC...` / `setUTC...` in UTC."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 4,
+    "text": "Out-of-range parts roll over, which makes date arithmetic easy."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 5,
+    "text": "`date2 - date1` gives milliseconds; `Date.now()` is the current timestamp."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 6,
+    "text": "Only the ISO format `YYYY-MM-DDTHH:mm:ss.sssZ` is guaranteed to parse."
+  },
+  {
+    "question_ID": "date-object",
+    "position": 7,
+    "text": "MDN treats `Date` as legacy; `Temporal` is recommended for new code."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 1,
+    "text": "`parseInt(str, radix)`: integer from the start of a string, stops at the first invalid character."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 2,
+    "text": "Always pass the radix; a missing radix reads `0x...` as hexadecimal."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 3,
+    "text": "`parseFloat(str)`: decimal number from the start of a string; ignores trailing characters."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 4,
+    "text": "Both return `NaN` if the string doesn't start with a number."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 5,
+    "text": "`isNaN` converts first; `Number.isNaN` tests for the real `NaN` only."
+  },
+  {
+    "question_ID": "number-methods",
+    "position": 6,
+    "text": "`toFixed(n)` returns a string, rounded or padded to `n` decimals."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 1,
+    "text": "All string methods return new values; the original string never changes."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 2,
+    "text": "`charAt(i)` returns `\"\"` out of range; `str[i]` returns `undefined`."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 3,
+    "text": "`slice` accepts negative indexes from the end; `substring` treats them as 0 and swaps start/end."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 4,
+    "text": "`indexOf` returns the first index or `-1`; it is case-sensitive."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 5,
+    "text": "`search` works with a regex and returns an index or `-1`."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 6,
+    "text": "`split` returns an array; `split(\"\")` breaks surrogate pairs."
+  },
+  {
+    "question_ID": "string-methods",
+    "position": 7,
+    "text": "`replace` with a string pattern changes only the first match; use `/g` or `replaceAll` for all."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 1,
+    "text": "`var`: function scope, hoisted as `undefined`, redeclarable, global-object property in scripts."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 2,
+    "text": "`let`: block scope, temporal dead zone, no redeclaration."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 3,
+    "text": "`const`: like `let`, but must be initialized and can't be re-assigned."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 4,
+    "text": "`const` objects and arrays can still be mutated; `Object.freeze` stops that."
+  },
+  {
+    "question_ID": "var-let-const",
+    "position": 5,
+    "text": "Prefer `const`, use `let` for re-assigned variables, avoid `var`."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 1,
+    "text": "`+` with a string concatenates; `-`, `*`, `/` convert to numbers."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 2,
+    "text": "`true` → 1, `false` → 0 in math and `==`."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 3,
+    "text": "Boolean contexts use truthiness; all objects are truthy."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 4,
+    "text": "Objects → primitive: `Symbol.toPrimitive`, then `valueOf`/`toString` (order depends on the hint)."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 5,
+    "text": "`{}` → `\"[object Object]\"`, `[]` → `\"\"`, `[1, 2]` → `\"1,2\"`."
+  },
+  {
+    "question_ID": "implicit-coercion",
+    "position": 6,
+    "text": "BigInt and Symbol throw on some implicit conversions."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 1,
+    "text": "String: `String(x)` (safe for Symbols) or `` `${x}` ``; avoid `\"\" + x`."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 2,
+    "text": "Number: `Number(x)` or `+x`; the whole string must be a number."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 3,
+    "text": "`parseInt` / `parseFloat`: read the number at the start and ignore the rest."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 4,
+    "text": "Boolean: `Boolean(x)` or `!!x`; `\"0\"` is `true`."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 5,
+    "text": "`undefined` → `NaN`, `null` → `0`, `\"\"` → `0`."
+  },
+  {
+    "question_ID": "explicit-coercion",
+    "position": 6,
+    "text": "Never use `new String/Number/Boolean` for conversion."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 1,
+    "text": "`===` / `!==`: no conversion; different types are never equal."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 2,
+    "text": "`==` converts: booleans → numbers, strings vs numbers → numbers, objects → primitives."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 3,
+    "text": "`null == undefined` is `true`, but neither is `==` to anything else."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 4,
+    "text": "`<`, `>` convert to numbers unless both sides are strings (then dictionary order)."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 5,
+    "text": "`NaN` is not equal to anything, itself included; `Object.is(NaN, NaN)` is `true`."
+  },
+  {
+    "question_ID": "comparing-different-types",
+    "position": 6,
+    "text": "Objects compare by reference, never by content."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 1,
+    "text": "Falsy: `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, `NaN` (and `document.all`)."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 2,
+    "text": "Everything else is truthy, including `\"0\"`, `\"false\"`, `[]` and `{}`."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 3,
+    "text": "`&&` and `||` return an operand, not a boolean."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 4,
+    "text": "`!!value` or `Boolean(value)` converts to a real boolean."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 5,
+    "text": "`x || default` also replaces `0` and `\"\"`; use `??` to replace only `null`/`undefined`."
+  },
+  {
+    "question_ID": "falsy-values",
+    "position": 6,
+    "text": "Truthy/falsy is not the same as `== true` / `== false`."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 1,
+    "text": "Immutable: can't change after creation. Mutable: can change in place."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 2,
+    "text": "All primitives are immutable; objects and arrays are mutable by default."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 3,
+    "text": "Re-assigning a variable is not mutating its value."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 4,
+    "text": "`Object.freeze` makes an object immutable, but only shallowly."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 5,
+    "text": "Writes to a frozen object fail silently, or throw in strict mode."
+  },
+  {
+    "question_ID": "mutable-immutable-values",
+    "position": 6,
+    "text": "Immutability: safe sharing and simpler reasoning; mutability: no copies."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 1,
+    "text": "`Math` is a namespace of static constants and functions, not a constructor."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 2,
+    "text": "Number only; no BigInt."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 3,
+    "text": "`floor` rounds down, `ceil` up, `round` to the nearest, `trunc` cuts the fraction."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 4,
+    "text": "`Math.max` / `Math.min` take any number of arguments."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 5,
+    "text": "`Math.random()` returns a number in [0, 1)."
+  },
+  {
+    "question_ID": "math-object",
+    "position": 6,
+    "text": "Trigonometric functions use radians."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 1,
+    "text": "`JSON.stringify` → string; `JSON.parse` → value."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 2,
+    "text": "JSON allows only objects, arrays, numbers, strings, booleans and `null`, with double quotes."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 3,
+    "text": "`undefined`, functions and Symbols are dropped in objects and become `null` in arrays; `NaN`/`Infinity` become `null`."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 4,
+    "text": "`toJSON()` controls how an object is serialized; dates become ISO strings."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 5,
+    "text": "Circular references and BigInt make `stringify` throw a `TypeError`."
+  },
+  {
+    "question_ID": "json-object",
+    "position": 6,
+    "text": "`replacer` / `reviver` customize the conversion; `space` indents."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 1,
+    "text": "TDZ: from the start of the block until the `let`/`const`/`class` declaration runs."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 2,
+    "text": "Accessing the variable in the TDZ throws a `ReferenceError`."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 3,
+    "text": "`typeof` also throws in the TDZ, unlike for undeclared variables."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 4,
+    "text": "It depends on execution order, not code position: calling a function later is fine."
+  },
+  {
+    "question_ID": "temporal-dead-zone",
+    "position": 5,
+    "text": "`var` has no TDZ; it reads as `undefined` before its declaration."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 1,
+    "text": "Escape sequences start with `\\`: `\\n`, `\\t`, `\\\\`, `\\\"`, `\\uXXXX`, `\\u{1F600}`."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 2,
+    "text": "Strings are sequences of 16-bit UTF-16 code units."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 3,
+    "text": "Characters beyond `U+FFFF` (most emoji) are surrogate pairs: `length` 2."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 4,
+    "text": "Indexes, `length`, `slice` and `split(\"\")` count code units."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 5,
+    "text": "`codePointAt`, `String.fromCodePoint`, `for...of` and `[...str]` work with code points."
+  },
+  {
+    "question_ID": "string-in-depth",
+    "position": 6,
+    "text": "UTF-8 uses 1–4 bytes per character; `TextEncoder` converts a string to UTF-8."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 1,
+    "text": "Numbers are 64-bit IEEE 754 doubles: about 15–17 significant digits."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 2,
+    "text": "`0.1 + 0.2 !== 0.3`; round for display or work in whole units."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 3,
+    "text": "Safe integers: up to `Number.MAX_SAFE_INTEGER` (2^53 − 1); use BigInt beyond."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 4,
+    "text": "`MAX_VALUE` ≈ 1.8e308; `MIN_VALUE` ≈ 5e-324 is the smallest positive number."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 5,
+    "text": "`Infinity`, `-Infinity`, `NaN` (never equal to itself) and `-0` are special values."
+  },
+  {
+    "question_ID": "number-in-depth",
+    "position": 6,
+    "text": "Literals: `0b`, `0o`, `0x`, `1e6`, `1_000`; `toString(base)` / `parseInt(str, base)` convert."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 1,
+    "text": "Primitives have no methods; property access auto-boxes them in a temporary wrapper."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 2,
+    "text": "Wrappers: `String`, `Number`, `Boolean`, `Symbol`, `BigInt`; none for `null`/`undefined`."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 3,
+    "text": "Methods return new primitives; the wrapper is discarded."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 4,
+    "text": "Properties set on a primitive are lost (or throw in strict mode)."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 5,
+    "text": "`String(x)`, `Number(x)`, `Boolean(x)` without `new` convert; with `new` they create objects."
+  },
+  {
+    "question_ID": "wrapper-objects",
+    "position": 6,
+    "text": "`new Boolean(false)` is truthy; avoid `new` with wrappers."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 1,
+    "text": "`Reflect` is a namespace of static functions, not a constructor."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 2,
+    "text": "It has one method per Proxy trap, with the same arguments."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 3,
+    "text": "Main use: forward the default behavior from a Proxy trap."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 4,
+    "text": "It turns operators into functions: `has` = `in`, `deleteProperty` = `delete`, `construct` = `new`."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 5,
+    "text": "`Reflect.ownKeys` returns all own keys, including Symbols and non-enumerable ones."
+  },
+  {
+    "question_ID": "reflect-object",
+    "position": 6,
+    "text": "`defineProperty`, `set` and similar return `true`/`false` for success."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 1,
+    "text": "`new Proxy(target, handler)`; traps in the handler intercept operations."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 2,
+    "text": "Without a trap, the operation goes to the target unchanged."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 3,
+    "text": "Common traps: `get`, `set` (return `true`), `has`, `deleteProperty`, `ownKeys`, `apply`, `construct`."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 4,
+    "text": "Use `Reflect` inside traps for the default behavior."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 5,
+    "text": "Uses: defaults, validation, logging, protected properties, observable objects."
+  },
+  {
+    "question_ID": "proxy-object",
+    "position": 6,
+    "text": "Limits: internal slots and private fields, no `===` trap, slower access."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 1,
+    "text": "`Intl` is a namespace object for the Internationalization API."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 2,
+    "text": "Main constructors: `NumberFormat`, `DateTimeFormat`, `Collator`, `PluralRules`, `RelativeTimeFormat`, `ListFormat`, `Segmenter`."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 3,
+    "text": "Each takes `locales` (like `\"de-DE\"`) and `options`."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 4,
+    "text": "The engine picks the best supported locale (locale negotiation)."
+  },
+  {
+    "question_ID": "intl-object",
+    "position": 5,
+    "text": "`toLocaleString` and `localeCompare` use the same machinery."
+  },
+  {
+    "question_ID": "operands",
+    "position": 1,
+    "text": "An operand is a value an operator works on."
+  },
+  {
+    "question_ID": "operands",
+    "position": 2,
+    "text": "Unary: one operand (`!x`, `-x`, `typeof x`, `x++`)."
+  },
+  {
+    "question_ID": "operands",
+    "position": 3,
+    "text": "Binary: two operands, always written infix (`a + b`)."
+  },
+  {
+    "question_ID": "operands",
+    "position": 4,
+    "text": "Ternary: only `condition ? a : b`, with three operands."
+  },
+  {
+    "question_ID": "operands",
+    "position": 5,
+    "text": "`++` and `--` are the only postfix operators."
+  },
+  {
+    "question_ID": "operands",
+    "position": 6,
+    "text": "`-` and `+` each exist as a unary and a binary operator."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 1,
+    "text": "`+` adds numbers but concatenates if either operand is a string."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 2,
+    "text": "`-`, `*`, `/`, `%`, `**` convert operands to numbers."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 3,
+    "text": "`%` keeps the sign of the dividend: `-12 % 5` is `-2`."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 4,
+    "text": "`**` is right-associative; `-2 ** 2` is a SyntaxError."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 5,
+    "text": "`x++` returns the old value, `++x` the new one."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 6,
+    "text": "Unary `+` converts to a number; unary `-` negates."
+  },
+  {
+    "question_ID": "arithmetic-operators",
+    "position": 7,
+    "text": "Division by zero gives `Infinity`; BigInt and Number can't be mixed."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 1,
+    "text": "`x op= y` means `x = x op y`, with `x` evaluated once."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 2,
+    "text": "Exists for `+ - * / % **`, shifts and bitwise `& | ^`."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 3,
+    "text": "`&&=` assigns if truthy, `||=` if falsy, `??=` if null/undefined."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 4,
+    "text": "Logical assignments short-circuit: no assignment, no evaluation of the right side."
+  },
+  {
+    "question_ID": "shorthand-assignment",
+    "position": 5,
+    "text": "The right side is evaluated first: `n *= 3 + 5` is `n *= 8`."
+  },
+  {
+    "question_ID": "eval",
+    "position": 1,
+    "text": "`eval(str)` runs a string as code and returns its completion value."
+  },
+  {
+    "question_ID": "eval",
+    "position": 2,
+    "text": "Direct `eval(...)`: local scope, can read and change local variables."
+  },
+  {
+    "question_ID": "eval",
+    "position": 3,
+    "text": "Indirect eval (alias, `eval?.()`, `(0, eval)()`): global scope only."
+  },
+  {
+    "question_ID": "eval",
+    "position": 4,
+    "text": "Risks: code injection (XSS), slow, disables optimizations, blocked by CSP."
+  },
+  {
+    "question_ID": "eval",
+    "position": 5,
+    "text": "`new Function(params..., body)` sees only globals and its parameters."
+  },
+  {
+    "question_ID": "eval",
+    "position": 6,
+    "text": "Usually you need neither: use `obj[key]` or `JSON.parse`."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 1,
+    "text": "`===` / `!==`: no type conversion; different types are never equal."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 2,
+    "text": "`==` / `!=`: convert first (booleans and strings to numbers, objects to primitives)."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 3,
+    "text": "`null == undefined`, but neither is `==` to `0`, `\"\"` or `false`."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 4,
+    "text": "`NaN` is never equal to anything, even itself."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 5,
+    "text": "Objects are equal only if they are the same object."
+  },
+  {
+    "question_ID": "comparison-operators",
+    "position": 6,
+    "text": "Prefer `===`; `x == null` is a common shortcut for \"null or undefined\"."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 1,
+    "text": "`>`, `>=`, `<`, `<=` return a boolean and share one algorithm."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 2,
+    "text": "Two strings: compared by UTF-16 code units, letter by letter."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 3,
+    "text": "Otherwise: converted to numbers (`null` → 0, `undefined` → NaN)."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 4,
+    "text": "Anything compared with `NaN` is `false`."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 5,
+    "text": "Uppercase letters sort before lowercase; `\"10\" < \"9\"`."
+  },
+  {
+    "question_ID": "relational-operators",
+    "position": 6,
+    "text": "`null >= 0` is `true` although `null == 0` is `false`."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 1,
+    "text": "`&&` returns the first falsy operand, or the last."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 2,
+    "text": "`||` returns the first truthy operand, or the last."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 3,
+    "text": "`!` returns the opposite boolean; `!!x` converts to a boolean."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 4,
+    "text": "Short-circuit: the rest isn't evaluated once the result is known."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 5,
+    "text": "Precedence: `!` > `&&` > `||`."
+  },
+  {
+    "question_ID": "logical-operators",
+    "position": 6,
+    "text": "`||` defaults replace every falsy value, including `0` and `\"\"`."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 1,
+    "text": "`condition ? a : b`: `a` if the condition is truthy, otherwise `b`."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 2,
+    "text": "The only operator with three operands."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 3,
+    "text": "Only one branch is evaluated."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 4,
+    "text": "It is an expression: usable in assignments, arguments, template literals, `return`."
+  },
+  {
+    "question_ID": "ternary-operator",
+    "position": 5,
+    "text": "Use it to choose a value; use `if` to choose an action."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 1,
+    "text": "The ternary operator is right-associative: `a ? x : b ? y : z` = `a ? x : (b ? y : z)`."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 2,
+    "text": "A chain works like `if / else if / else`: the first truthy condition wins."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 3,
+    "text": "The final value is the default."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 4,
+    "text": "Put each condition on its own line."
+  },
+  {
+    "question_ID": "ternary-chains",
+    "position": 5,
+    "text": "Use `if...else` for actions or long, complex chains."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 1,
+    "text": "`( )` groups an expression and overrides precedence."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 2,
+    "text": "It changes which operator runs first, not the left-to-right order of operands."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 3,
+    "text": "Needed for IIFEs, arrow functions returning `{...}` and `(1).toString()`."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 4,
+    "text": "`return (` on the same line prevents automatic semicolon insertion problems."
+  },
+  {
+    "question_ID": "grouping-operator",
+    "position": 5,
+    "text": "Extra parentheses can make intent clearer."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 1,
+    "text": "Arrays are destructured by position, objects by property name."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 2,
+    "text": "`const { prop: newName } = obj` renames."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 3,
+    "text": "Defaults apply for missing or `undefined` values, not for `null`."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 4,
+    "text": "`...rest` collects the remaining elements or properties (must be last)."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 5,
+    "text": "Patterns can be nested and used in parameters and loops."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 6,
+    "text": "Object assignment without a declaration needs parentheses: `({ a } = obj)`."
+  },
+  {
+    "question_ID": "destructuring-assignment",
+    "position": 7,
+    "text": "`[a, b] = [b, a]` swaps two variables."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 1,
+    "text": "Higher-precedence operators are grouped first and become operands of lower ones."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 2,
+    "text": "Rough order: grouping, member/call, postfix, prefix, `**`, `* / %`, `+ -`, shifts, relational, equality, bitwise, `&&`, `|| ??`, assignment and `?:`, comma."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 3,
+    "text": "Precedence decides grouping; operands are still evaluated left to right."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 4,
+    "text": "Short-circuiting can skip a grouped operand completely."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 5,
+    "text": "Same precedence → associativity decides."
+  },
+  {
+    "question_ID": "operator-precedence",
+    "position": 6,
+    "text": "Use parentheses when in doubt."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 1,
+    "text": "Associativity only matters for operators with the same precedence."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 2,
+    "text": "Left-associative: most binary operators; `a - b - c` = `(a - b) - c`."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 3,
+    "text": "Right-associative: `**`, assignment, `? :`."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 4,
+    "text": "`a = b = 5` assigns 5 to both because an assignment returns its value."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 5,
+    "text": "Operands are still evaluated left to right."
+  },
+  {
+    "question_ID": "operator-associativity",
+    "position": 6,
+    "text": "`3 > 2 > 1` is `false` because it is `(3 > 2) > 1`."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 1,
+    "text": "`key in obj`: `true` if the property exists, own or inherited."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 2,
+    "text": "It checks existence, not the value: a property set to `undefined` still counts."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 3,
+    "text": "For arrays, the left side is an index, not a value."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 4,
+    "text": "`Object.hasOwn(obj, key)` checks own properties only."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 5,
+    "text": "`delete` a property to make `in` return `false`."
+  },
+  {
+    "question_ID": "in-operator",
+    "position": 6,
+    "text": "`#field in obj` checks for a class's private field."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 1,
+    "text": "`void expr` evaluates `expr` and returns `undefined`."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 2,
+    "text": "`void 0` is a way to write `undefined`."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 3,
+    "text": "`void function () { ... }()` runs an IIFE and discards its result."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 4,
+    "text": "`javascript:void(0)` links do nothing instead of replacing the page."
+  },
+  {
+    "question_ID": "void-operator",
+    "position": 5,
+    "text": "High precedence: use `void (expr)` for anything bigger than one operand."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 1,
+    "text": "Operands become 32-bit integers (two's complement); results are normal numbers."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 2,
+    "text": "`&` both bits, `|` either bit, `^` different bits, `~` inverts (`~x` = `-x - 1`)."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 3,
+    "text": "`<<` shifts left; `>>` shifts right keeping the sign; `>>>` shifts right with zeros."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 4,
+    "text": "Flags: one power of two per flag, combine with `|`, test with `&`."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 5,
+    "text": "MDN: bit masks are usually bad practice; prefer objects or arrays of Booleans."
+  },
+  {
+    "question_ID": "bitwise-operators",
+    "position": 6,
+    "text": "Don't truncate with bitwise tricks; use `Math.trunc()`."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 1,
+    "text": "`a ?? b`: `b` only if `a` is `null` or `undefined`."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 2,
+    "text": "`??` keeps `0`, `\"\"` and `false`; `||` doesn't."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 3,
+    "text": "`??` can't be mixed with `&&`/`||` without parentheses."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 4,
+    "text": "`a?.b`, `a?.[k]`, `a.f?.()` return `undefined` instead of throwing on nullish values."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 5,
+    "text": "`?.` short-circuits the rest of the chain."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 6,
+    "text": "Not for assignment targets or undeclared variables; don't hide real bugs with it."
+  },
+  {
+    "question_ID": "nullish-optional-chaining",
+    "position": 7,
+    "text": "Both are ES2020; combine them: `user?.name ?? \"Guest\"`."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 1,
+    "text": "Object literal `{ key: value }` is the usual way; each evaluation makes a new object."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 2,
+    "text": "Shorthand properties `{ a }`, shorthand methods `m() {}`, computed keys `[expr]: v`."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 3,
+    "text": "`new Object()` is the same as `{}`, but `{}` is preferred."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 4,
+    "text": "`Object.create(proto)` sets the prototype; `Object.create(null)` has none."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 5,
+    "text": "Constructor functions + `new` create many similar objects; `new` makes `this` and returns it."
+  },
+  {
+    "question_ID": "object-initialization",
+    "position": 6,
+    "text": "Classes are the modern syntax for constructors."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 1,
+    "text": "Dot notation `obj.name`: name must be a valid identifier."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 2,
+    "text": "Bracket notation `obj[expr]`: any string or Symbol, from variables or expressions."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 3,
+    "text": "Keys are converted to strings: `obj[1]` is `obj[\"1\"]`."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 4,
+    "text": "Objects as keys all become `\"[object Object]\"`; use a `Map` instead."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 5,
+    "text": "Missing property → `undefined`; property of `null`/`undefined` → `TypeError`."
+  },
+  {
+    "question_ID": "property-access",
+    "position": 6,
+    "text": "Be careful with bracket keys from external input."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 1,
+    "text": "Assignment creates a property with writable, enumerable and configurable all `true`."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 2,
+    "text": "`Object.defineProperty` sets a property through a descriptor."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 3,
+    "text": "Data descriptor: `value`, `writable`; accessor descriptor: `get`, `set`."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 4,
+    "text": "Missing flags default to `false` with `defineProperty`."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 5,
+    "text": "Non-writable writes fail silently, or throw in strict mode."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 6,
+    "text": "`configurable: false` is permanent: no delete, no flag changes."
+  },
+  {
+    "question_ID": "property-definition",
+    "position": 7,
+    "text": "`Object.getOwnPropertyDescriptor` shows the flags."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 1,
+    "text": "A method is a property holding a function; it can use `this`."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 2,
+    "text": "Function value `m: function () {}` or shorthand `m() {}`."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 3,
+    "text": "Arrow functions have no own `this`, so they are poor methods when `this` is needed."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 4,
+    "text": "`get` / `set` define accessor properties."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 5,
+    "text": "Generator, async and computed-name methods exist too."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 6,
+    "text": "`this` is decided by the call: `obj.m()` → `obj`; a detached function loses it."
+  },
+  {
+    "question_ID": "method-definitions",
+    "position": 7,
+    "text": "Shorthand methods can't be used with `new` but can use `super`."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 1,
+    "text": "`delete obj.key` removes an own property and returns `true` (also for missing keys)."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 2,
+    "text": "Non-configurable properties can't be deleted (`TypeError` in strict mode)."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 3,
+    "text": "Variables and function parameters can't be deleted."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 4,
+    "text": "After deleting an own property, an inherited one with the same name shows through."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 5,
+    "text": "On arrays it leaves a hole and keeps `length`; use `splice`."
+  },
+  {
+    "question_ID": "delete-operator",
+    "position": 6,
+    "text": "It doesn't free memory; the garbage collector frees unreachable values."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 1,
+    "text": "`{ ...obj }` copies own enumerable properties into a new object."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 2,
+    "text": "Merge: later spreads and properties override earlier ones."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 3,
+    "text": "Shallow: nested objects are shared; use `structuredClone` for deep copies."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 4,
+    "text": "No prototype (so no class methods or getters), no non-enumerable properties."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 5,
+    "text": "`...(cond && { key: value })` adds a property only when `cond` is truthy."
+  },
+  {
+    "question_ID": "spread-properties",
+    "position": 6,
+    "text": "Unlike `Object.assign`, spread doesn't mutate a target or call setters."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 1,
+    "text": "`hasOwnProperty` / `Object.hasOwn`: own property only; prefer `Object.hasOwn`."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 2,
+    "text": "`isPrototypeOf`: is this object in the other's prototype chain?"
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 3,
+    "text": "`Object.assign`: copy own enumerable properties into a target (mutates it, calls setters)."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 4,
+    "text": "`Object.create`: new object with a chosen prototype."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 5,
+    "text": "`defineProperty` / `defineProperties`: properties with exact flags."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 6,
+    "text": "`Object.entries` ↔ `Object.fromEntries`: object ↔ `[key, value]` pairs."
+  },
+  {
+    "question_ID": "object-methods",
+    "position": 7,
+    "text": "`Object.freeze`: read-only, shallow."
+  },
+  {
+    "question_ID": "classes",
+    "position": 1,
+    "text": "`constructor` initializes instances through `this`; classes must be called with `new`."
+  },
+  {
+    "question_ID": "classes",
+    "position": 2,
+    "text": "Methods and `get`/`set` accessors live on the prototype and are shared."
+  },
+  {
+    "question_ID": "classes",
+    "position": 3,
+    "text": "Public fields `x = 0;` create own properties on each instance (ES2022)."
+  },
+  {
+    "question_ID": "classes",
+    "position": 4,
+    "text": "`static` members belong to the class, not instances."
+  },
+  {
+    "question_ID": "classes",
+    "position": 5,
+    "text": "`#private` members are only reachable inside the class; `#x in obj` checks for them."
+  },
+  {
+    "question_ID": "classes",
+    "position": 6,
+    "text": "`extends` makes a subclass; `super()` must run before `this`; `super.m()` calls the parent method."
+  },
+  {
+    "question_ID": "classes",
+    "position": 7,
+    "text": "Class bodies are strict mode; class declarations are in the temporal dead zone until defined."
+  },
+  {
+    "question_ID": "classes",
+    "position": 8,
+    "text": "`Object.preventExtensions(this)` / `seal` / `freeze` in the constructor lock instances."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 1,
+    "text": "`Object.setPrototypeOf` changes an existing object's prototype; `__proto__` is deprecated."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 2,
+    "text": "Changing a prototype after creation is very slow; prefer `Object.create` or `extends`."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 3,
+    "text": "Changing `Constructor.prototype` affects all existing instances."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 4,
+    "text": "Monkey patching = adding or changing methods on built-in prototypes."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 5,
+    "text": "It risks clashes with future standard methods (SmooshGate) and between libraries."
+  },
+  {
+    "question_ID": "prototype-mutation",
+    "position": 6,
+    "text": "Polyfills, guarded by a feature check, are the one accepted case."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 1,
+    "text": "Constructor function sets instance data on `this`; methods go on `Constructor.prototype`."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 2,
+    "text": "`Parent.call(this, ...)` runs the parent constructor on the child instance."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 3,
+    "text": "`Child.prototype = Object.create(Parent.prototype)` + reset `constructor` (classic)."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 4,
+    "text": "`Object.setPrototypeOf(Child.prototype, Parent.prototype)` is MDN's recommended form."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 5,
+    "text": "`Object.create(proto)` gives prototypal inheritance without constructors."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 6,
+    "text": "Mixins copy methods into a prototype with `Object.assign`."
+  },
+  {
+    "question_ID": "es5-oop-patterns",
+    "position": 7,
+    "text": "Closures or `WeakMap` emulated private data."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 1,
+    "text": "`new.target` is `undefined` in a normal call."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 2,
+    "text": "With `new`, it is the constructor that `new` was called on."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 3,
+    "text": "In a parent constructor reached via `super()`, it is still the subclass."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 4,
+    "text": "Use it to require `new`, to make `new` optional, or to forbid instantiating a base class."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 5,
+    "text": "`Reflect.construct(Target, args, newTarget)` sets it explicitly."
+  },
+  {
+    "question_ID": "new-target",
+    "position": 6,
+    "text": "Outside functions and classes it is a `SyntaxError`."
   }
 ]
